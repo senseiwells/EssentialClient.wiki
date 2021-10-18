@@ -12,6 +12,8 @@ To access the Essential Client menu you must join a world, then it will be acces
 
 Feel free to contribute by adding as many features as you want!
 
+[![Watch the video](https://imgur.com/a/PyaP3Iz)]https://www.youtube.com/watch?v=lmMkC102T24)
+
 ## Index of Client Rules
 
 * [announceAFK](#announceafk)
