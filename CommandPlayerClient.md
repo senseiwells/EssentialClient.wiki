@@ -26,7 +26,7 @@ Anything that has a [ ] should be replaced with an appropriate value
 - You do not have to specify gamemode, if you do not it will allow you to spawn the player in any gamemode,
   however if you do specify gamemode it will prevent you from spawning a player if you are in the incorrect gamemode.
 - Usage: `/playerclient add [name] spawn at [x] [y] [z] facing [yaw] [pitch] in [dimension] in [gamemode]`, `/playerclient add [name] spawn here in [gamemode]`
-- Example: `/playerclient add senseiwells spawn at 0 128 0 facing 80 -90 in minecraft:overworld in spectator`, `/playerclient add senseiwells spawn here in any`
+- Example: `/playerclient add senseiwells spawn at 0 128 0 facing 80 -90 in overworld in spectator`, `/playerclient add senseiwells spawn here in any`
 
 ### `/playerclient remove...`
 
@@ -52,7 +52,7 @@ An example config would look like this:
     "z": 3784.51,
     "yaw": -450.69,
     "pitch": 8.25,
-    "dimension": "minecraft:overworld",
+    "dimension": "overworld",
     "gamemode": "survival",
     "name": "SleepBot",
     "x": -1848.30,
@@ -62,7 +62,7 @@ An example config would look like this:
     "z": -2498.47,
     "yaw": 812.02,
     "pitch": 73.20,
-    "dimension": "minecraft:overworld",
+    "dimension": "overworld",
     "gamemode": "any",
     "name": "NetherSwitch",
     "x": -7575.70,
@@ -72,7 +72,7 @@ An example config would look like this:
     "z": 487,
     "yaw": 90,
     "pitch": 40,
-    "dimension": "minecraft:the_nether",
+    "dimension": "the_nether",
     "gamemode": "any",
     "name": "OverworldSwitch",
     "x": -14.5,
