@@ -24,7 +24,7 @@ In game, you can navigate to controls and bind `Client Script` to a keybind. Onc
 will execute, if the script fails it will notify you in game, and will give you an error of why it failed making debugging
 convenient.
 
-# What's avaiable in the language?
+# What's available in the language?
 
 ## Variables:
 
