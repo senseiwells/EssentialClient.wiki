@@ -658,10 +658,10 @@ These are functions that hook into Minecraft
 - This event gets called when the player interacts with an entity (e.g interacting with a villager), the entity gets passed in
 - Example: `fun _onInteractEntity_(entity) { message("You just interacted with " + entity); } `
 
-### `_onChatMessage_(message)`
+### `_onChatMessage_(string)`
 
 - This event gets called when a chat message is added to the chat screen, the message gets passed in
-- Example: `fun _onChatMessage_(message) { message("Message: " + message); } `
+- Example: `fun _onChatMessage_(string) { message("Message: " + string); } `
 
 ### `_onGamemodeChange_(gamemode)`
 
