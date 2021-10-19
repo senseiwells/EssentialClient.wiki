@@ -902,6 +902,8 @@ fun _onCommand_(command, arguments) {
 fun _onGamemodeChange_(gamemode) {
   messageActionBar("§6You are now in §a" +  gamemode);
 }
+
+hold();
 ```
 
 ### Infinite Trading Script
