@@ -623,6 +623,21 @@ These are functions that hook into Minecraft
 - This event gets called when a set command that you added gets called, passes in a string and a list of strings
 - Example: `fun _onCommand_(commandName, arguments) { if (commandName == "cs") { message(stringOf(arguments)); } } `
 
+### `_onKeyPress_(key)`
+
+- This event gets called when you press a key, it passes in the key you pressed as a string
+- Example: `fun _onKeyPress_(key) { message("You just pressed " + key + " on your keyboard!"); }
+
+### `_onKeyHold_(key)`
+
+- This event gets called when you hold a key - every tick, it passes in the key you are pressing as a string
+- Example: `fun _onKeyHold_(key) { message("You are pressing " + key + " on your keyboard!"); }
+
+### `_onKeyRelease_(key)`
+
+- This event gets called when you release a key, it passes in the key you released as a string
+- Example: `fun _onKeyRelease_(key) { message("You just released " + key + " on your keyboard!"); }
+
 ### `_onOpenScreen_(screen)`
 
 - This event gets called when a screen is opened and it will pass the name of the screen in
