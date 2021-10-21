@@ -96,7 +96,7 @@ There are 6 variable types that this language supports:
 
 - This is used to further evaluate a conditional statement following an `if`, can also be used in conjuction with `if`
   for an `else if` statement
-- Examples: `if (false) { print("foo"); } else if (false) { print("bar"); } else { print("baz); }`
+- Examples: `if (false) { print("foo"); } else if (false) { print("bar"); } else { print("baz"); }`
 
 ### `while`
 
@@ -132,7 +132,7 @@ Anything inside brackets are parameters and these values are used in the functio
 ### `run(filePath)`
 
 - This is used to run a `.acuras` file, you can use one script to run other scripts
-- Example: `run(E:/foo/bar.acuras);`
+- Example: `run("E:/foo/bar.acuras");`
 
 ### `stop()`
 
