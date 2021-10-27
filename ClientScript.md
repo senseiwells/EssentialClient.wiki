@@ -1,3 +1,4 @@
+
 # ClientScript
 
 ## What is it?
@@ -16,7 +17,7 @@ macros, and without having to create a whole mod for simple tasks.
 You must have [EssentialClient](https://github.com/senseiwells/EssentialClient) installed, then after you have booted the
 game, you can navigate to the Essential Client Menu (to get to this menu you must join a world and press `ESC`). Once
 you have opened this menu there will be an option to open your Script file (in the bottom right), this will open a prompt
-asking you what program to open the file with, open it with any text editor (Visual Studio Code has syntax [highlighting support](https://cdn.discordapp.com/attachments/894353843738017802/897616637832884264/arucas.zip)). You can also
+asking you what program to open the file with, open it with any text editor (Visual Studio Code has syntax [highlighting support](https://cdn.discordapp.com/attachments/559400132710236160/902694073465467000/arucas.zip)). You can also
 change the current Script file that you open, and run by changing the `clientScriptFilename` in the Client Rules Menu.
 ClientScripts are stored in `.minecraft/config/EssentialClient/Scripts`.
 
@@ -56,7 +57,7 @@ There are 6 variable types that this language supports:
 
 `//` - Used to comment
 
-`/* */` - Used for block comments
+`/* */` - Used for multiline comments
 
 ## Logical Operators:
 
@@ -123,182 +124,230 @@ There are 6 variable types that this language supports:
 - This is used after the ending of your code block to close it off
 - Example: `fun example() { print("foo"); print("bar"); print("baz"); }`
 
+### `try`
+
+- This is used for a try block which is accompanied with a `catch` keyword, used in case the block may throw an error
+- Example: `try { (-2)^0.5; } catch (error) { print("This is an imaginary number!"); }`
+
+### `catch`
+
+- This must be used with `try` at the end of the block. It has a parameter that will contain the error message, this will only catch `RuntimeError`s
+- Example: `try { (-2)^0.5; } catch (error) { print(error); }`
+
 ## Basic Functions:
 
 These are the functions that Acuras Supports:
 
 Anything inside brackets are parameters and these values are used in the function to perform an action
 
+All functions can Throw an error if you input the incorrect Value type
+
 ### `run(filePath)`
 
 - This is used to run a `.acuras` file, you can use one script to run other scripts
+- Parameter - StringValue - as a file path 
 - Example: `run("E:/foo/bar.acuras");`
 
 ### `stop()`
 
 - This is used to stop a program
 - Example: `stop();`
+
 ### `debug(boolean)`
 
 - This is used to enable debug mode, which just prints all returns to console
+- Parameter - BooleanValue
 - Example: `debug(true);`
-- 
-### `print(string)`
+
+### `print(value)`
 
 - This is used to print a string value to console
-- Example: `print("Hello World");`
+- Parameter - Value - any value that you want to print
+- Examples: `print("Hello World");`, `print(90);`
 
 ### `sleep(milliseconds)`
 
 - This pauses your program for set amount of ms
+- Parameter - NumberValue - any number that you want to sleep for in ms
 - Example: `sleep(1000);`
 
 ### `schedule(milliseconds, function)`
 
 - This schedules a function to run in set amount of ms. This also pushes the function to a separate thread.
-- The function that you pass through cannot have arguments
+- Parameters - NumberValue, FunctionValue - number of ms, a function (without brackets) it cannot have parameters
 - Example: `schedule(10000, stop);`
 
 ### `random(bound)`
 
 - This gets a pseudo random integer between 0 and the bound
-- Example: `random(10);`
+- Parameter - NumberValue - the max number you want
 - Returns NumberValue: `5`
+- Example: `random(10);`
 
 ### `round(number)`
 
 - This rounds a number to the nearest integer
-- Example: `round(99.9);`
+- Parameter - NumberValue - any number that you want to round
 - Returns NumberValue: `100`
+- Example: `round(99.9);`
 
 ### `roundUp(number)`
 
 - This rounds a number up to the next integer
-- Example: `roundUp(0.1);`
+
 - Returns NumberValue: `1`
+- Example: `roundUp(0.1);`
 
 ### `roundDown(number)`
 
 - This rounds a number down to the next integer
-- Example: `roundDown(0.9);`
+- Parameter - NumberValue - any number that you want to round down
 - Returns NumberValue: `0`
+- Example: `roundDown(0.9);`
 
 ### `modulus(num1, num2)`
 
 - This returns the remainder of num1/num2
-- Example: `modulus(9, 2);`
+- Parameters - NumberValue, NumberValue - the number that you to be divided, the number you want it to be divided by
 - Returns NumberValue: `1`
+- Example: `modulus(9, 2);`
 
 ### `len(value)`
 
 - Returns the length of a value passed in, works with strings and lists
-- Example: `len("What is the length of this string?");`
+- Parameter - StringValue/ListValue - any string or list
 - Returns NumberValue `34`
+- Example: `len("What is the length of this string?");`
 
 ### `stringToList(string)`
 
 - Returns a list of characters from the string
-- Example: `stringToList("stringToList");`
+- Parameter - StringValue - any string
 - Returns ListValue: `["s", "t", "r", "i", "n", "g", " ", "T", "o", " ", "L", "i", "s", "t"]`
+- Example: `stringToList("stringToList");`
 
 ### `stringOf(value)`
 
 - Returns string of whatever value input
-- Example: `stringOf(9008);`
+- Parameter - Value - any value that you want a string of
 - Returns StringValue: `"9008"`
+- Example: `stringOf(9008);`
 
 ### `numberOf(string)`
 
 - Returns number of a string
-- Example: `numberOf("8892");`
+- Parameter - StringValue - a number that is in string form
 - Returns NumberValue: `8892`
+- Example: `numberOf("8892");`
 
 ### `getTime()`
 
 - This gets the current time as a string
-- Example: `getTime();`
 - Returns NumberValue: `00:18`
+- Example: `getTime();`
 
 ### `isNumber(value)`
 
 - This returns a boolean based on whether value is a number
-- Example: `isNumber("this is not a number");`
+
 - Returns BooleanValue: `false`
+- Example: `isNumber("this is not a number");`
 
 ### `isString(value)`
 
 - This returns a boolean based on whether value is a string
-- Example: `isString("this is a string");`
+- Parameter - Value - any value 
 - Returns BooleanValue: `true`
+- Example: `isString("this is a string");`
 
 ### `isBoolean(value)`
 
 - This returns a boolean based on whether value is a boolean
-- Example: `isBoolean(80);`
+- Parameter - Value - any value 
 - Returns BooleanValue: `false`
+- Example: `isBoolean(80);`
 
 ### `isFunction(value)`
 
 - This returns a boolean based on whether value is a function
-- Example: `isFunction(false);`
+- Parameter - Value - any value 
 - Returns BooleanValue: `false`
+- Example: `isFunction(false);`
 
 ### `isList(value)`
 
 - This returns a boolean based on whether value is a list
-- Example: `isList(null);`
+- Parameter - Value - any value 
 - Returns BooleanValue: `false`
+- Example: `isList(null);`
 
 ### `getIndex(list, index)`
 
 - This is a list variable specific function, it returns the value at index of a list, index starts at 0
-- Example: `var stringList = ["foo", "bar", "baz"]; getIndex(stringList, 0);`
+- Parameters - ListValue, NumberValue - the list you want the index of, the index you want
 - Returns Value: `"foo"`
+- Throws `"Parameter 2 is out of bounds"`
+- Example: `var stringList = ["foo", "bar", "baz"]; getIndex(stringList, 0);`
 
 ### `removeIndex(list, index)`
 
 - This is a list variable specific function, it removes a value from a list at index
-- Example: `var stringList = ["foo", "bar", "baz"]; removeIndex(stringList, 0);`
+- Parameters - ListValue, NumberValue - the list you want to remove the index of, the index you want to remove
 - Returns Value: `"foo"`
+- Throws `"Parameter 2 is out of bounds"`
+- Example: `var stringList = ["foo", "bar", "baz"]; removeIndex(stringList, 0);`
 
 ### `append(list, value)`
 
 - This is a list variable specific function, it allows you to add a value to a list
+- Parameters - ListValue, Value - the list you want to append to, the value you want to append
 - Example: `var list = []; append(list, 3.14159);`
 
 ### `concat(list, otherList)`
 
 - This is a list variable specific function, it allows you to concatenate two lists
-- Example: `var list1 = ["foo"]; var list2 = ["bar", "baz"]; concat(list1, list2);`
+- Parameters - ListValue, ListValue - a list you want to concatenate, another list you want to concatenate
 - Returns ListValue: `["foo", "bar", "baz"]`
+- Example: `var list1 = ["foo"]; var list2 = ["bar", "baz"]; concat(list1, list2);`
 
 ## Minecraft Functions
 
 These are functions that hook into Minecraft
 
+### `addGameEvent(eventName, function)`
+
+- This allows you to add events with a function instead of declearing an event
+- Parameter - Select StringValue - any event name (with or without "_")
+- Example: `addGameEvent("onClientTick", fun () { message("client tick"); });`
+
 ### `use(type)`
 
-- This allows you to manipulate whether your player is using, pass "hold", "stop", or "once" as a parameter
+- This allows you to manipulate whether your player is using
+- Parameter - Select StringValue - "hold", "stop", or "once" - depending on what you want
 - Example: `use("once");`
 
 ### `attack(type)`
 
-- This allows you to manipulate whether your player is attacking, pass "hold", "stop", or "once" as a parameter
+- This allows you to manipulate whether your player is attacking
+- Parameter - Select StringValue - "hold", "stop", or "once" - depending on what you want
 - Example: `attack("hold");`
 
 ### `message(string)`
 
 - This allows you to send a message to your player, only they will see this
+- Parameter - Value - any value you want to message the player
 - Example: `message("Hello!");`
 
 ### `messageActionBar(string)`
 
 - This allows you to set the current message displaying on the action bar
+- Parameter - Value - any value you want to message the player
 - Example: `messageActionBar("Hello!");`
 
 ### `say(string);`
 
 - This allows you to make your player send a message in chat, this includes commands
+- Parameter - Value - any value you want the player to say
 - Examples:
     - `say("Hi :)");`
     - `say("/gamemode creative");`
@@ -306,66 +355,92 @@ These are functions that hook into Minecraft
 ### `addCommand(commandName, arguments)`
 
 - This allows you to add your own custom commands
+- Parameters - StringValue, NumberValue - the command name, the number of arguments
+- Throws `"Invalid number of arguments"`
 - Example: `addCommand("cs", 0);`
 
 ### `setSelectedSlot(slotNumber)`
 
-- This allows you to set the slot number your player is holding, slots must be between 1-9
+- This allows you to set the slot number your player is holding
+- Parameter - Select NumberValue - number must be between 1-9
 - Example: `setSelectedSlot(5);`
 
 ### `inventory(type)`
 
-- This allows you to manipulate the inventory screen, pass "open", or "close" as a parameter
+- This allows you to manipulate the inventory screen
+- Parameter - Select StringValue - "open", or "close" depending on what you want
 - Example: `inventory("close");`
 
 ### `setWalking(boolean)`
 
 - This allows you to set whether your player is holding the walk key or not
+- Parameter - BooleanValue - true or false
 - Example: `setWalking(true);`
 
 ### `setSprinting(boolean)`
 
 - This allows you to set whether your player is sprinting or not
+- Parameter - BooleanValue - true or false
 - Example: `setSprinting(false);`
 
 ### `setSneaking(boolean)`
 
 - This allows you to set whether your player is sneaking or not
+- Parameter - BooleanValue - true or false
 - Example: `setSneaking(true);`
 
 ### `dropItemInHand(boolean)`
 
 - This allows you to drop the item(s) you are currently holding, passing in true as a parameter will drop the whole stack
+- Parameter - BooleanValue - true or false
 - Example: `dropItemInHand(true);`
 
 ### `dropAll(itemType)`
 
 - This allows you to drop all of a select item type from your inventory, pass in itemType as string
+- Parameter - Select StringValue - any item id
 - Example: `dropAll("diamond_block");`
 
 ### `tradeIndex(index, boolean)`
 
 - This allows you to trade with a villager at a certain index, passing true into second parameter will drop all the traded items
+- Parameters - Select NumberValue, BooleanValue - index of the trade must be in bounds, true or false
+- Throws `"You are not in merchant GUI"`, `"That trade is out of bounds"` 
 - Example: `tradeIndex(2, true);`
 
 ### `tradeFor(itemType, boolean)`
 
 - This allows you to trade with a villager for a certain item, passing true into second parameter will drop all the traded items
+- Parameters - Select StringValue, BooleanValue - any item id, true or false
+- Throws `"You are not in merchant GUI"`, `"That trade is out of bounds"` 
 - Example: `tradeFor("quartz_block", true);`
 
 ### `swapSlots(slot1, slot2)`
 
 - This allows you to swap 2 slots with one another
+- Parameters - Select NumberValue, Select NumberValue - slot number, another slot number
+- Throws `"That slot is out of bounds"`
 - Example: `swapSlots(13, 46);`
+
+### `shiftClickSlot(slot)`
+
+- This allows you to shift click a slot
+- Parameters - Select NumberValue - slot number
+- Throws `"That slot is out of bounds"`
+- Example: `shiftClickSlot(9);`
 
 ### `dropSlot(slot)`
 
 - This allows you to drop a slot
+- Parameter - Select NumberValue - slot number
+- Throws `"That slot is out of bounds"`
 - Example: `dropSlot(14);`
 
 ### `craft(recipe)`
 
 - This allows you to craft an item, you may need a small delay after calling the craft function as there is delay in the crafting function to prevent desync
+- Parameter - Select ListValue(StringValue) - list of 9 strings that are item ids
+- Throws `"Not in handled screen"`
 - Example: `craft(["birch_planks", "air", "air", "air", "air", "air", "air", "air", "air")]);`
 - ^ This would craft birch buttons
 
@@ -377,12 +452,18 @@ These are functions that hook into Minecraft
 ### `look(yaw, pitch)`
 
 - This allows you to manipulate where your player is looking
+- Parameters - NumberValue, NumberValue - the yaw as a degree, the pitch as a degree
 - Example: `look(-76.2, 80.1);`
 
 ### `jump()`
 
 - This will make the player jump if they are on the ground
 - Example: `jump();`
+
+### `logout()`
+
+- This will logout the player from the current world
+- Example: `logout();`
 
 ### `clearChat()`
 
@@ -400,186 +481,212 @@ These are functions that hook into Minecraft
 ### `getCurrentSlot()`
 
 - This returns the current slot the player has selected as a number
-- Example: `getCurrentSlot();`
 - Returns NumberValue: `5`
+- Example: `getCurrentSlot();`
 
 ### `getHeldItem()`
 
 - This returns the current item the player is holding as a string, if player was holding a grass block it would return "grass_block"
-- Example: `getHeldItem();`
 - Returns StringValue: `"grass_block"`
+- Example: `getHeldItem();`
 
 ### `getStatusEffects()`
 
 - This returns the current status effects the player currently has
-- Example: `getStatusEffects();`
 - Returns ListValue: `["resistance", "fire_resistance", "regeneration"]`
+- Example: `getStatusEffects();`
 
 ### `getLookingAtBlock()`
 
 - This returns the block that the player is looking at as a string, if looking at nothing will return "air"
-- Example: `getLookingAtBlock();`
 - Returns StringValue: `"diamond_block"`
+- Example: `getLookingAtBlock();`
 
 ### `getLookingAtEntity()`
 
 - This returns the entity the player is looking at as a string, if looking at no entity will return "none"
-- Example: `getLookingAtEntity();`
 - Returns StringValue: `"villager"`
+- Example: `getLookingAtEntity();`
 
 ### `getHealth()`
 
 - This returns the player's current health
-- Example: `getHealth();`
 - Returns NumberValue: `18`
+- Example: `getHealth();`
 
 ### `getPos()`
 
 - This returns the position as a list containing `x`, `y`, `z`, `yaw`, `pitch`
-- Example: `getPos();`
 - Returns ListValue: `[100, 40, 200, 90, 0]`
+- Example: `getPos();`
 
 ### `getDimension()`
 
 - This returns the current dimension that the player is in as a string
-- Example: `getDimension();`
 - Returns StringValue: `"overworld"`
+- Example: `getDimension();`
 
 ### `getBlockAt(x, y, z)`
 
 - This returns the block at the position given in the parameters as a string, if it is out of render then it will return "void_air"
-- Example: `getBlockAt(getPos("x"), getPos("y") - 1, getPos("z"));`
 - Returns StringValue: `"dirt"`
+- Example: `getBlockAt(getPos("x"), getPos("y") - 1, getPos("z"));`
 
 ### `getScriptsPath()`
 
 - This returns the path that your scripts are stored as a string
-- Example: `getScriptsPath();`
 - Returns StringValue: `"C:/.minecraft/config/EssentialClient/Scripts"`
+- Example: `getScriptsPath();`
 
 ### `isTradeDisabled(itemType)` and `isTradeDisabled(index)`
 
 - This returns whether a trade is disabled as a boolean, you can either pass an index or item type as a parameter
+- Returns BooleanValue: `false`
 - Examples:
     - `isTradeDisabled("experience_bottle");`
     - `isTradeDisabled(3);`
-- Returns BooleanValue: `false`
 
 ### `getEnchantmentsForTrade(itemType)` and `getEnchatmentsForTrade(index)`
 
 - This returns the enchantments that a trade item has
+- Throws `"You are not in merchant GUI"`, `"That trade is out of bounds"`, `"Invalid GUI or invalid index"`
+- Returns ListValue: `[["efficiency", 5]. ["unbreaking", 3], ["mending", 1]]`
 - Examples:
   - `getEnchantmentsForTrade("diamond_pickaxe");`
   - `getEnchantmentsForTrade(5);`
-- Returns ListValue: `[["efficiency", 5]. ["unbreaking", 3], ["mending", 1]]`
 
 ### `doesVillagerHaveTrade(itemType)`
 
 - This returns whether a villager has a trade for an item type as a boolean
-- Example: `doesVillagerHaveTrade("green_terracotta");`
+- Throws `"You are not in merchant GUI"`, `"That trade is out of bounds"`
 - Returns BooleanValue: `true`
+- Example: `doesVillagerHaveTrade("green_terracotta");`
+
+###  `getPriceForTrade(itemType)` and `getPriceForTrade(index)`
+- This returns the price of the trade
+- Throws `"You are not in merchant GUI"`, `"That trade is out of bounds"`
+- Returns - NumberValue - number of emeralds
+- Examples:
+	- `getPriceForTrade("diamond_pickaxe");`
+	- `getPriceForTrade(5);`
 
 ### `isInventoryFull()`
 
 - This returns whether the players inventory is full as a boolean
-- Example: `isInventoryFull();`
 - Returns BooleanValue: `true`
-
-### `isInInventoryGui()`
-
-- This returns whether the player is inside an inventory Gui as a boolean
-- Example: `isInInventoryGui();`
-- Returns BooleanValue: `false`
+- Example: `isInventoryFull();`
 
 ### `isBlockEntity(blockType)`
 
 - This returns whether a block is a block entity
-- Example: `isBlockEntity("hopper");`
+- Parameter - Select StringValue - any block id
 - Returns BooleanValue: `true`
+- Example: `isBlockEntity("hopper");`
 
 ### `getSlotFor(itemType)`
 
 - This returns an integer for the item slot that wanted item type is in
-- Example: `getSlotFor("diamond_pickaxe");`
+- Parameter - Select StringValue - any item id
 - Returns NumberValue: `38`
+- Example: `getSlotFor("diamond_pickaxe");`
 
 ### `getTotalSlots()`
 
 - This returns the current number of slots that the player can access (this changes depending on container)
-- Example: `getTotalSlots();`
 - Returns NumberValue: `46`
+- Example: `getTotalSlots();`
 
 ### `getItemForSlot(slotNum)`
 
 - This returns the item and item count in a current slot
-- Example: `getItemForSlot(46);`
+- Throws `"That slot is out of bounds"`
 - Returns ListValue: `[shield, 1]`
+- Example: `getItemForSlot(46);`
 
 ### `getEnchantmentsForSlot(slotNum)`
 
 - This returns the enchantments for an item in dedicated slot
-- Example: `getEnchantmentsForSlot(38);`
+- Throws `"That slot is out of bounds"`
 - Returns ListValue: `[["efficiency", 4], ["mending", 1], ["unbeaking", 3]]`
+- Example: `getEnchantmentsForSlot(38);`
 
 ### `getDurabilityForSlot(slotNum)`
 
 - This returns the amount of durability the item in a dedicated slot has
-- Example: `getDurabilityForSlot(17);`
 - Returns NumberValue: `1300`
+- Example: `getDurabilityForSlot(17);`
 
 ### `getLatestChatMessage()`
 
 - This returns the latest chat message, it contains the creation tick of the message and the string of the message
-- Example: `getLatestChatMessage();`
 - Returns ListValue: `[1400, "<senseiwells> This was sent in chat"]`
+- Example: `getLatestChatMessage();`
 
 ### `getOnlinePlayers()`
 
 - This returns a list of the online players
-- Example: `getOnlinePlayers();`
 - Returns ListValue: `["senseiwells", "SuperSanta"]`
+- Example: `getOnlinePlayers();`
+
+### `getCurrentScreenName()`
+
+- This returns the current screen name
+- Returns StringValue: `"MerchantScreen"`
+- Example: `getCurrentScreenName()`
+
+### `getCurrentScreenTitle()`
+
+- This returns the current screen title, this will change depending if it has a custom name
+- Returns StringValue: `"Mason"`
+- Example: `getCurrentScreenTitle()`
 
 ### `getGamemode()`
 
 - This returns the current gamemode that the player is in
+- Returns StringValue: `"creative"`
 - Example: `getGamemode();`
-- Returns StringValue: `creative`
 
 ### `getPlayerName()`
 
 - This returns the players name
+- Returns StringValue: `"senseiwells"`
 - Example: `getPlayerName();`
-- Returns StringValue: `senseiwells`
 
 ### `getWeather()`
 
 - This returns the current weather in the world
+- Returns StringValue: `"rain"`
 - Example: `getWeather();`
-- Returns StringValue: `rain`
 
 ### `getTimeOfDay()`
 
 - This returns the current time of day
-- Example: `getTimeOfDay();`
 - Returns NumberValue: `1800`
+- Example: `getTimeOfDay();`
+
+### `getBiome()`
+
+- This returns the current biome you are in
+- Returns StringValue: `"jungle_edge"`
+- Example: `getBiome();`
 
 ### `isSneaking()`
 
 - This returns whether the player is sneaking
-- Example: `isSneaking();`
 - Returns BooleanValue: `false`
+- Example: `isSneaking();`
 
 ### `isSprinting()`
 
 - This returns whether the player is sprinting
-- Example: `isSprinting();`
 - Returns BooleanValue: `true`
+- Example: `isSprinting();`
 
 ### `isFalling()`
 
 - This returns whether the player is falling
-- Example: `isFalling();`
 - Returns BooleanValue: `false`
+- Example: `isFalling();`
 
 ## Minecraft Events
 
@@ -621,76 +728,91 @@ These are functions that hook into Minecraft
 ### `_onCommand_(commandName, arguments)`
 
 - This event gets called when a set command that you added gets called, passes in a string and a list of strings
+- Parameter - StringValue, ListValue - the name of the command, a list of arguments
 - Example: `fun _onCommand_(commandName, arguments) { if (commandName == "cs") { message(stringOf(arguments)); } } `
 
 ### `_onKeyPress_(key)`
 
 - This event gets called when you press a key, it passes in the key you pressed as a string
-- Example: `fun _onKeyPress_(key) { message("You just pressed " + key + " on your keyboard!"); }
+- Parameter - StringValue - the key that you pressed
+- Example: `fun _onKeyPress_(key) { message("You just pressed " + key + " on your keyboard!"); }`
 
 ### `_onKeyHold_(key)`
 
 - This event gets called when you hold a key - every tick, it passes in the key you are pressing as a string
-- Example: `fun _onKeyHold_(key) { message("You are pressing " + key + " on your keyboard!"); }
+- Parameter - StringValue - the key that you held
+- Example: `fun _onKeyHold_(key) { message("You are pressing " + key + " on your keyboard!"); }`
 
 ### `_onKeyRelease_(key)`
 
 - This event gets called when you release a key, it passes in the key you released as a string
-- Example: `fun _onKeyRelease_(key) { message("You just released " + key + " on your keyboard!"); }
+- Parameter - StringValue - the key that you released
+- Example: `fun _onKeyRelease_(key) { message("You just released " + key + " on your keyboard!"); }`
 
 ### `_onOpenScreen_(screen)`
 
 - This event gets called when a screen is opened and it will pass the name of the screen in
+- Parameter - StringValue - the name of the screen you opened
 - Example: `fun _onOpenScreen_(screen) { message("You just opened " + screen); } `
 
 ### `_onPickUp_(entity)`
 
 - This event gets called when the player picks up an item/xp, the item name/exp will get passed in
+- Parameter - StringValue - the entity that you picked up, can be item id or "experience_orb"
 - Example: `fun _onPickUp_(entity) { message("You just picked up " + entity); }`
 
 ### `_onDropItem_(item)`
 
 - This event gets called when the player drops an item, the item name gets passed in
+- Parameter - StringValue - the item you dropped as item id
 - Example: `fun _onDropItem_(item) { message("You just dropped " + item); } `
 
 ### `_onEat_(food)`
 
 - This event gets called when you eat, the food gets passed in
+- Parameter - StringValue - the food you ate as item id
 - Example: `fun _onEat_(food) { message("You just ate " + food); } `
 
 ### `_onInteractItem_(item)`
 
 - This event gets called when the player interacts with an item (e.g using an enderpearl), the item gets passed in 
+- Parameter - StringValue - the item you interacted with as item id
 - Example: `fun _onInteractItem_(item) { message("You just interacted with " + item); } `
 
 ### `_onInteractBlock_(block)`
 
 - This event gets called when the player interacts with a block (e.g opening a chest), the block gets passed in
+- Parameter - StringValue - the block you interacted with as block id
 - Example: `fun _onInteractBlock_(block) { message("You just interacted with " + block); } `
 
 ### `_onInteractEntity_(entity)`
 
 - This event gets called when the player interacts with an entity (e.g interacting with a villager), the entity gets passed in
+- Parameter - StringValue - the entity you interacted with as an entity id
 - Example: `fun _onInteractEntity_(entity) { message("You just interacted with " + entity); } `
 
 ### `_onChatMessage_(string)`
 
 - This event gets called when a chat message is added to the chat screen, the message gets passed in
+- Parameter - StringValue - the message that you send
 - Example: `fun _onChatMessage_(string) { message("Message: " + string); } `
 
 ### `_onGamemodeChange_(gamemode)`
 
 - This event gets called when the player changes gamemode
+- Parameter - StringValue - the gamemode you switched to
 - Example: `fun _onGamemodeChange_(gamemode) { message("You just changed gamemode to: " + gamemode); } `
 
 ### `_onClickSlot_(slotNum)`
 
 - This event gets called when the player clicks on an inventory slot, slot number gets passed in
+- Parameter - NumberValue - the slot you clicked on in your inventory
 - Example: `fun _onClickSlot_(slotNum) { message("You just clicked on slot: " + slotNum); } `
 
 ### `_onBlockBroken_(block, x, y, z)`
 
 - This event gets called when the player breaks a block, block name, x, y, and z gets passed in
+- Parameters - StringValue, NumberValue, NumberValue, NumberValue - block you broke as block id, the x coordinate, the y coordinate, the z coordinate
 - Example: `fun _onBlockBroken_(block, x, y ,z) { message("You just broke " + block + " at " + stringOf(x) + " " + stringOf(y) + " " + stringOf(z)); } `
 
 ## Additional Information:
@@ -701,7 +823,7 @@ Top Tip - Don't run a `while(true)` loop without at least 10ms delay :)
 
 #### VSCode
 
-VSCode syntax highlighting file can be found [here](https://cdn.discordapp.com/attachments/894353843738017802/897616637832884264/arucas.zip)
+VSCode syntax highlighting file can be found [here](https://cdn.discordapp.com/attachments/559400132710236160/902694073465467000/arucas.zip)
 
 ## Example Code
 
@@ -912,25 +1034,46 @@ This is meant to automate the process of infinite trading, you'd have a setup in
 infinitely!
 
 ```groovy
-item = "iron_axe";   // Change this depending on the item you want to trade
+wantedItems = ["golden_carrot", "apple"];
 
-// Could also use _onClientTick_() here
+fun _onInteractEntity_(entity) {
+    sleep(2500);
+    if (entity != "villager" || !isInInventoryGui()) {
+        return;
+    }
+    i = 0;
+    while (len(wantedItems) > i) {
+        item = getIndex(wantedItems, i);
+        message(item);
+        if (doesVillagerHaveTrade(item)) {
+            while (!isTradeDisabled(item)) {
+                tradeFor(item, false);
+                sleep(100);
+            }
+        }
+        lookAndDropItems(item);
+        i = i + 1;
+    }
+    sleep(100);
+    inventory("close");
+    sleep(400);
+}
+
+fun lookAndDropItems(item) {
+    //look(90, -24);
+    sleep(100);
+    dropAll(item);
+    sleep(100);
+    //look(90,0);
+}
+
 
 while (true) {
-	if (getLookingAtEntity() == "villager") {
-		if (!isInInventoryGui()) {
-			use("once");
-		}
-	}
-	else if (isInInventoryGui()) {
-		sleep(200);
-		while(!isTradeDisabled(item)) {
-			sleep(20);
-			tradeFor(item, true);
-		}
-		sleep(1000);
-		inventory("close");
-	}
-	sleep(50);
+    if (getLookingAtEntity() == "villager") {
+        if (!isInInventoryGui()) {
+            use("once");
+        }
+    }
+    sleep(20);
 }
 ```
