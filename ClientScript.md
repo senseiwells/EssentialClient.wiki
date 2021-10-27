@@ -55,6 +55,10 @@ There are 6 variable types that this language supports:
 
 `^` - Exponent of one number to another
 
+`++` - Increments the value by 1
+
+`--` - Decrements the value by 1
+
 `//` - Used to comment
 
 `/* */` - Used for multiline comments
