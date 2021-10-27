@@ -171,12 +171,6 @@ All functions can Throw an error if you input the incorrect Value type
 - Parameter - NumberValue - any number that you want to sleep for in ms
 - Example: `sleep(1000);`
 
-### `schedule(milliseconds, function)`
-
-- This schedules a function to run in set amount of ms. This also pushes the function to a separate thread.
-- Parameters - NumberValue, FunctionValue - number of ms, a function (without brackets) it cannot have parameters
-- Example: `schedule(10000, stop);`
-
 ### `random(bound)`
 
 - This gets a pseudo random integer between 0 and the bound
@@ -218,6 +212,25 @@ All functions can Throw an error if you input the incorrect Value type
 - Parameter - StringValue/ListValue - any string or list
 - Returns NumberValue `34`
 - Example: `len("What is the length of this string?");`
+
+### `replaceAll(string, regex, replacement)`
+
+- Returns a string that has had a regex been replaced
+- Parameters - StringValue, StringValue, StringValue - the string you want to modify, the regex, the replacement
+- Example: `randomString = "this/is/random"; randomString = replaceAll(randomString, "/", " ");`
+
+### `uppercase(string)`
+
+- Returns the string but uppercase
+- Parameter - StringValue - the string that you want to be converted
+- Example: `randomString = "this is random"; randomString = uppercase(randomString);`
+
+### `lowercase(string)`
+
+- Returns the string but lowercase
+- Parameter - StringValue - the string that you want to be converted
+- Example: `randomString = "THiS iS rANdOm"; randomString = lowercase(randomString);`
+
 
 ### `stringToList(string)`
 
@@ -319,6 +332,12 @@ These are functions that hook into Minecraft
 - This allows you to add events with a function instead of declearing an event
 - Parameter - Select StringValue - any event name (with or without "_")
 - Example: `addGameEvent("onClientTick", fun () { message("client tick"); });`
+
+### `schedule(milliseconds, function)`
+
+- This schedules a function to run in set amount of ms. This also pushes the function to a separate thread.
+- Parameters - NumberValue, FunctionValue - number of ms, a function (without brackets) it cannot have parameters
+- Example: `schedule(10000, stop);`
 
 ### `use(type)`
 
