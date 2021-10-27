@@ -1061,18 +1061,24 @@ wantedItems = ["golden_carrot", "apple"];
 
 fun _onInteractEntity_(entity) {
     sleep(2500);
-    if (entity != "villager" || !isInInventoryGui()) {
+    if (entity != "villager" || getCurrentScreenName() != "MerchantScreen") {
         return;
     }
     i = 0;
     while (len(wantedItems) > i) {
         item = getIndex(wantedItems, i);
         message(item);
-        if (doesVillagerHaveTrade(item)) {
-            while (!isTradeDisabled(item)) {
-                tradeFor(item, false);
-                sleep(100);
+        try {
+            if (doesVillagerHaveTrade(item)) {
+                while (!isTradeDisabled(item)) {
+                    try tradeFor(item, false);
+                    catch (error);
+                    sleep(100);
+                }
             }
+        }
+        catch (error) {
+            message(error);
         }
         lookAndDropItems(item);
         i = i + 1;
@@ -1093,7 +1099,7 @@ fun lookAndDropItems(item) {
 
 while (true) {
     if (getLookingAtEntity() == "villager") {
-        if (!isInInventoryGui()) {
+        if (getCurrentScreenName() != "MerchantScreen") {
             use("once");
         }
     }
