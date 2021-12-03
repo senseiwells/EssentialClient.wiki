@@ -1,4 +1,5 @@
 
+
 # ClientScript
 
 ## What is it?
@@ -15,326 +16,55 @@ macros, and without having to create a whole mod for simple tasks.
 ## How do you use it?
 
 You must have [EssentialClient](https://github.com/senseiwells/EssentialClient) installed, then after you have booted the
-game, you can navigate to the Essential Client Menu (to get to this menu you must join a world and press `ESC`). Once
-you have opened this menu there will be an option to open your Script file (in the bottom right), this will open a prompt
-asking you what program to open the file with, open it with any text editor (Visual Studio Code has syntax [highlighting support](https://cdn.discordapp.com/attachments/559400132710236160/902875232640061470/arucas.zip)). You can also
+game, you can navigate to the Essential Client Menu. Once you have opened this menu there will be an option to open your script file (in the bottom right), this will open a prompt asking you what program to open the file with, open it with any text editor (Visual Studio Code has syntax [highlighting support](https://cdn.discordapp.com/attachments/559400132710236160/902875232640061470/arucas.zip)). You can also
 change the current Script file that you open, and run by changing the `clientScriptFilename` in the Client Rules Menu.
 ClientScripts are stored in `.minecraft/config/EssentialClient/Scripts`.
 
-In game, you can navigate to controls and bind `Client Script` to a keybind. Once you press this key in game the script
-will execute, if the script fails it will notify you in game, and will give you an error of why it failed making debugging
-convenient.
+In game, you can navigate to controls and bind `Client Script` to a keybind. Once you press this key in game the script will execute, if the script fails it will notify you in game, and will give you an error of why it failed making debugging convenient.
 
 # What's available in the language?
 
-## Variables:
-
-There are 6 variable types that this language supports:
-
-`Double` - This stores floating point numbers, can store integers too
-
-`String` - This stores any text
-
-`Boolean` - This stores either a true or false
-
-`Functions` - This can store a function as a variable
-
-`Null` - This just means that there is no value
-
-`List` - This can store a list of any other values that the language supports
-
-## Basic Operators:
-
-`+` - Adds 2 numbers together, or concatenates 2 strings
-
-`-` - Subtracts 1 number from another
-
-`*` - Multiplies 2 numbers together
-
-`/` - Divides ` number from another
-
-`^` - Exponent of one number to another
-
-`++` - Increments the value by 1
-
-`--` - Decrements the value by 1
-
-`//` - Used to comment
-
-`/* */` - Used for multiline comments
-
-## Logical Operators:
-
-`and` or `&&` - This is the logical AND
-
-`or` or `||` - This is the logical OR
-
-`not` or `!` - This is the logical NOT
-
-## Keywords:
-
-### `var`
-
-- This is used for initialising any variables, this is not required for initialising variables, think of it as a notation
-- Examples:
-    - `var number = 0;`
-    - `var string = "foo";`
-
-### `fun`
-
-- This is used for defining functions, or for defining lambdas
-- Example: 
-  - `fun foo(bar) { print(bar); }`
-  - `fun () { print("this is a lambda"); }`
-
-### `return`
-
-- This is used for returning values in functions
-- Example: `fun example() { return "foo bar"; }`
-
-### `if`
-
-- This is used to evaluate a conditional statement
-- Examples: `if(true) { print("bar"); }`
-
-### `else`
-
-- This is used to further evaluate a conditional statement following an `if`, can also be used in conjuction with `if`
-  for an `else if` statement
-- Examples: `if (false) { print("foo"); } else if (false) { print("bar"); } else { print("baz"); }`
-
-### `while`
-
-- This is used to loop while evaluating a conditional statement
-- Example: `while (true) { print("This infinite loop with crash"); }`
-
-### `foreach`
-
-- This is used to iterate the values in a list
-- Example: `list = [1, 2, 3, 4]; number = 0; foreach(listValue : list) { number = number + listValue; }`
-
-### `continue`
-
-- This keyword is used to return to the top of the loop in a `while` loop
-- Example: `continue;`
-
-### `break`
-
-- This is used to break out of a loop
-- Example: `break;`
-
-### `{`
-
-- This is used to create a scope block that can contain multiple lines
-- Example: `fun example() { print("foo"); print("bar"); print("baz"); }`
-
-### `}`
-
-- This is used after the ending of your code block to close it off
-- Example: `fun example() { print("foo"); print("bar"); print("baz"); }`
-
-### `try`
-
-- This is used for a try block which is accompanied with a `catch` keyword, used in case the block may throw an error
-- Example: `try { (-2)^0.5; } catch (error) { print("This is an imaginary number!"); }`
-
-### `catch`
-
-- This must be used with `try` at the end of the block. It has a parameter that will contain the error message, this will only catch `RuntimeError`s
-- Example: `try { (-2)^0.5; } catch (error) { print(error); }`
-
-## Basic Functions:
-
-These are the functions that Acuras Supports:
-
-Anything inside brackets are parameters and these values are used in the function to perform an action
-
-All functions can Throw an error if you input the incorrect Value type
-
-### `run(filePath)`
-
-- This is used to run a `.acuras` file, you can use one script to run other scripts
-- Parameter - StringValue - as a file path 
-- Example: `run("E:/foo/bar.acuras");`
-
-### `stop()`
-
-- This is used to stop a program
-- Example: `stop();`
-
-### `debug(boolean)`
-
-- This is used to enable debug mode, which just prints all returns to console
-- Parameter - BooleanValue
-- Example: `debug(true);`
-
-### `print(value)`
-
-- This is used to print a string value to console
-- Parameter - Value - any value that you want to print
-- Examples: `print("Hello World");`, `print(90);`
-
-### `sleep(milliseconds)`
-
-- This pauses your program for set amount of ms
-- Parameter - NumberValue - any number that you want to sleep for in ms
-- Example: `sleep(1000);`
-
-### `random(bound)`
-
-- This gets a pseudo random integer between 0 and the bound
-- Parameter - NumberValue - the max number you want
-- Returns NumberValue: `5`
-- Example: `random(10);`
-
-### `round(number)`
-
-- This rounds a number to the nearest integer
-- Parameter - NumberValue - any number that you want to round
-- Returns NumberValue: `100`
-- Example: `round(99.9);`
-
-### `roundUp(number)`
-
-- This rounds a number up to the next integer
-
-- Returns NumberValue: `1`
-- Example: `roundUp(0.1);`
-
-### `roundDown(number)`
-
-- This rounds a number down to the next integer
-- Parameter - NumberValue - any number that you want to round down
-- Returns NumberValue: `0`
-- Example: `roundDown(0.9);`
-
-### `modulus(num1, num2)`
-
-- This returns the remainder of num1/num2
-- Parameters - NumberValue, NumberValue - the number that you to be divided, the number you want it to be divided by
-- Returns NumberValue: `1`
-- Example: `modulus(9, 2);`
-
-### `len(value)`
-
-- Returns the length of a value passed in, works with strings and lists
-- Parameter - StringValue/ListValue - any string or list
-- Returns NumberValue `34`
-- Example: `len("What is the length of this string?");`
-
-### `replaceAll(string, regex, replacement)`
-
-- Returns a string that has had a regex been replaced
-- Parameters - StringValue, StringValue, StringValue - the string you want to modify, the regex, the replacement
-- Example: `randomString = "this/is/random"; randomString = replaceAll(randomString, "/", " ");`
-
-### `uppercase(string)`
-
-- Returns the string but uppercase
-- Parameter - StringValue - the string that you want to be converted
-- Example: `randomString = "this is random"; randomString = uppercase(randomString);`
-
-### `lowercase(string)`
-
-- Returns the string but lowercase
-- Parameter - StringValue - the string that you want to be converted
-- Example: `randomString = "THiS iS rANdOm"; randomString = lowercase(randomString);`
-
-
-### `stringToList(string)`
-
-- Returns a list of characters from the string
-- Parameter - StringValue - any string
-- Returns ListValue: `["s", "t", "r", "i", "n", "g", " ", "T", "o", " ", "L", "i", "s", "t"]`
-- Example: `stringToList("stringToList");`
-
-### `stringOf(value)`
-
-- Returns string of whatever value input
-- Parameter - Value - any value that you want a string of
-- Returns StringValue: `"9008"`
-- Example: `stringOf(9008);`
-
-### `numberOf(string)`
-
-- Returns number of a string
-- Parameter - StringValue - a number that is in string form
-- Returns NumberValue: `8892`
-- Example: `numberOf("8892");`
-
-### `getTime()`
-
-- This gets the current time as a string
-- Returns NumberValue: `00:18`
-- Example: `getTime();`
-
-### `isNumber(value)`
-
-- This returns a boolean based on whether value is a number
-
-- Returns BooleanValue: `false`
-- Example: `isNumber("this is not a number");`
-
-### `isString(value)`
-
-- This returns a boolean based on whether value is a string
-- Parameter - Value - any value 
-- Returns BooleanValue: `true`
-- Example: `isString("this is a string");`
-
-### `isBoolean(value)`
-
-- This returns a boolean based on whether value is a boolean
-- Parameter - Value - any value 
-- Returns BooleanValue: `false`
-- Example: `isBoolean(80);`
-
-### `isFunction(value)`
-
-- This returns a boolean based on whether value is a function
-- Parameter - Value - any value 
-- Returns BooleanValue: `false`
-- Example: `isFunction(false);`
-
-### `isList(value)`
-
-- This returns a boolean based on whether value is a list
-- Parameter - Value - any value 
-- Returns BooleanValue: `false`
-- Example: `isList(null);`
-
-### `getIndex(list, index)`
-
-- This is a list variable specific function, it returns the value at index of a list, index starts at 0
-- Parameters - ListValue, NumberValue - the list you want the index of, the index you want
-- Returns Value: `"foo"`
-- Throws `"Parameter 2 is out of bounds"`
-- Example: `var stringList = ["foo", "bar", "baz"]; getIndex(stringList, 0);`
-
-### `removeIndex(list, index)`
-
-- This is a list variable specific function, it removes a value from a list at index
-- Parameters - ListValue, NumberValue - the list you want to remove the index of, the index you want to remove
-- Returns Value: `"foo"`
-- Throws `"Parameter 2 is out of bounds"`
-- Example: `var stringList = ["foo", "bar", "baz"]; removeIndex(stringList, 0);`
-
-### `append(list, value)`
-
-- This is a list variable specific function, it allows you to add a value to a list
-- Parameters - ListValue, Value - the list you want to append to, the value you want to append
-- Example: `var list = []; append(list, 3.14159);`
-
-### `concat(list, otherList)`
-
-- This is a list variable specific function, it allows you to concatenate two lists
-- Parameters - ListValue, ListValue - a list you want to concatenate, another list you want to concatenate
-- Returns ListValue: `["foo", "bar", "baz"]`
-- Example: `var list1 = ["foo"]; var list2 = ["bar", "baz"]; concat(list1, list2);`
-
-## Minecraft Functions
-
-These are functions that hook into Minecraft
+To see what's avaiable in this language please visit the [Arucas Wiki](https://github.com/senseiwells/Arucas/wiki/Arucas), this contains all the information you need about the base language, variable types, keywords, and syntax, and built in functions. Here you will be able to find some example scripts, showing what you are able to do with the base language.
+
+ClientScript then adds ontop of this language more functions that allow you to control Minecraft. The information about what ClientScript adds is listed below...  
+
+## New Variable types:
+ClientScript adds some new variable types for use in Minecraft.
+`MinecraftClient` - The general MinecraftClient instance
+`World` - The world that is/was loaded in Minecraft
+`Entity` - An entity in Minecraft
+`LivingEntity` - A living entity in Minecraft
+`OtherPlayer` - A player that is not the main player
+`Player` - The main player
+`Block` - A block in Minecraft
+`ItemStack` - An item in Minecraft
+`Screen` - A screen instance
+
+## General Minecraft Functions
+
+These are functions that hook into the Minecraft client allowing you to create code for the game!
+
+### `getMinecraftClient()`
+- This will return the MinecraftClient instance, this is the basic function that allows you to get other things inside Minecraft
+- Returns - MinecraftClient
+- Example: `getMinecraftClient();`
+
+### `throwUncatchableError`
+- This is mostly for debugging and shouldn't really be used in a script. `stop()` servers with purpose.
+- Throws: `NullPointerException` (Cannot be caught)
+
+### `hold()`
+- This stops the script from terminating when it finishes executing
+- Example: `hold();`
+
+### `schedule(milliseconds, function)`
+- **This function is deprecated and you should use **`runThreaded(function, list)`**  instead**
+	- an example of how to recreate schedule can be found in the example code section in the Arucas Wiki
+- This schedules a function to be run after a set amount of time. 
+- Parameters - Number, Function: The first is the number of milliseconds, second is the function you want to run
+
+
+#################################
 
 ### `addGameEvent(eventName, function)`
 
