@@ -1,5 +1,3 @@
-
-
 # ClientScript
 
 ## What is it?
@@ -45,799 +43,394 @@ ClientScript adds some new variable types for use in Minecraft.
 These are functions that hook into the Minecraft client allowing you to create code for the game!
 
 ### `getMinecraftClient()`
+
 - This will return the MinecraftClient instance, this is the basic function that allows you to get other things inside Minecraft
-- Returns - MinecraftClient
+- Returns - MinecraftClient: the minecraft client
 - Example: `getMinecraftClient();`
 
-### `throwUncatchableError`
-- This is mostly for debugging and shouldn't really be used in a script. `stop()` servers with purpose.
-- Throws: `NullPointerException` (Cannot be caught)
-
 ### `hold()`
+
 - This stops the script from terminating when it finishes executing
 - Example: `hold();`
 
 ### `schedule(milliseconds, function)`
+
 - **This function is deprecated and you should use **`runThreaded(function, list)`**  instead**
 	- an example of how to recreate schedule can be found in the example code section in the Arucas Wiki
 - This schedules a function to be run after a set amount of time. 
 - Parameters - Number, Function: The first is the number of milliseconds, second is the function you want to run
 
+## MinecraftClient Member Functions
 
-#################################
+These are functions that are linked directly into Minecraft and allow you to manipulate and get information from the game.
 
-### `addGameEvent(eventName, function)`
+### `MinecraftClient.getPlayer()`
+
+- This gets the current player on the client
+- Returns - Player: the main player
+- Example: `getMinecraftClient().getPlayer();`
+
+### `MinecraftClient.getWorld()`
+
+- This gets the current world that the client is in
+- Returns - World: the current world
+- Example: `getMinecraftClient().getWorld();`
+
+### `MinecraftClient.itemFromString(itemName)`
+
+- This gets an ItemStack from a string name
+- Parameter - String: the name of the item
+- Returns - ItemStack: the itemstack representation of the string
+- Example: `getMinecraftClient().itemFromString("diamond_pickaxe");`
+
+### `MinecraftClient.blockFromString(blockName)`  
+
+- This gets an Block from a string name
+- Parameter - String: the name of the block
+- Returns - Block: the block representation of the string
+- Example: `getMinecraftClient().blockFromString("grass_block");`
+
+### `MinecraftClient.addGameEvent(eventName, function)` 
 
 - This allows you to add events with a function instead of declearing an event
-- Parameter - Select StringValue - any event name (with or without "_")
-- Example: `addGameEvent("onClientTick", fun () { message("client tick"); });`
+- Parameters - String, Function - name of the game event, any function that you want to execute on the event, this function must also have the correct parameters, see [Events](#events) for more info 
+- Returns - Number: the eventId for that eventName, this can be used to remove a game event
+	- Examples: `3`, `14`, `54`
+- Throws: `"The event name must be a predefined event"`
+- Example: `client = getMinecraftClient(); client.addGameEvent("onClientTick", fun() { client.getPlayer().message("client tick"); });`
 
-### `schedule(milliseconds, function)`
+### `MinecraftClient.removeGameEvent(eventName, eventId)`
 
-- This schedules a function to run in set amount of ms. This also pushes the function to a separate thread.
-- Parameters - NumberValue, FunctionValue - number of ms, a function (without brackets) it cannot have parameters
-- Example: `schedule(10000, stop);`
+- This allows you to remove a game event function from running
+- Parameters - String, Number: name of the game event, the event id of the event to remove
+- Throws: `"The event name must be a predefined event"`, `"Invalid eventId"`
+- Example: `getMinecraftClient().removeGameEvent("onClientTick", 1);`
 
-### `use(type)`
+### `MinecraftClient.removeAllGameEvents()` 
 
-- This allows you to manipulate whether your player is using
-- Parameter - Select StringValue - "hold", "stop", or "once" - depending on what you want
-- Example: `use("once");`
+- This removes all game events from running
+- Example: `getMinecraftClient().removeAllGameEvents();`
 
-### `attack(type)`
+### `MinecraftClient.addCommand(commandName, arguments)` 
 
-- This allows you to manipulate whether your player is attacking
-- Parameter - Select StringValue - "hold", "stop", or "once" - depending on what you want
-- Example: `attack("hold");`
+### `MinecraftClient.pressKey(key)` 
 
-### `message(string)`
+### `MinecraftClient.releaseKey(key)` 
 
-- This allows you to send a message to your player, only they will see this
-- Parameter - Value - any value you want to message the player
-- Example: `message("Hello!");`
+### `MinecraftClient.holdKey(key, milliseconds)` 
 
-### `messageActionBar(string)`
+### `MinecraftClient.screenshot()`
 
-- This allows you to set the current message displaying on the action bar
-- Parameter - Value - any value you want to message the player
-- Example: `messageActionBar("Hello!");`
+### `MinecraftClient.playSound(soundName, volume, pitch)`
 
-### `say(string);`
+### `MinecraftClient.clearChat()`
 
-- This allows you to make your player send a message in chat, this includes commands
-- Parameter - Value - any value you want the player to say
-- Examples:
-    - `say("Hi :)");`
-    - `say("/gamemode creative");`
+### `MinecraftClient.getLatestChatMessage()` 
 
-### `addCommand(commandName, arguments)`
+### `MinecraftClient.isInSinglePlayer()`   
 
-- This allows you to add your own custom commands
-- Parameters - StringValue, NumberValue - the command name, the number of arguments
-- Throws `"Invalid number of arguments"`
-- Example: `addCommand("cs", 0);`
+### `MinecraftClient.getServerName()`
 
-### `setSelectedSlot(slotNumber)`
+### `MinecraftClient.getScriptsPath()`
 
-- This allows you to set the slot number your player is holding
-- Parameter - Select NumberValue - number must be between 1-9
-- Example: `setSelectedSlot(5);`
+### `MinecraftClient.setEssentialClientRule(ruleName, value)`
 
-### `inventory(type)`
+### `MinecraftClient.resetEssentialClientRule(ruleName)`
 
-- This allows you to manipulate the inventory screen
-- Parameter - Select StringValue - "open", or "close" depending on what you want
-- Example: `inventory("close");`
+### `MinecraftClient.getEssentialClientValue(ruleName)` 
 
-### `setWalking(boolean)`
+## Entity Member Functions
 
-- This allows you to set whether your player is holding the walk key or not
-- Parameter - BooleanValue - true or false
-- Example: `setWalking(true);`
+These are functions that can be applied to all entitys
 
-### `setSprinting(boolean)`
+### `Entity.isSneaking()`
 
-- This allows you to set whether your player is sprinting or not
-- Parameter - BooleanValue - true or false
-- Example: `setSprinting(false);`
+### `Entity.isSprinting()`
 
-### `setSneaking(boolean)`
+### `Entity.isFalling()` 
 
-- This allows you to set whether your player is sneaking or not
-- Parameter - BooleanValue - true or false
-- Example: `setSneaking(true);`
+### `Entity.isOnGround()`
 
-### `dropItemInHand(boolean)`
+### `Entity.isTouchingWater()`   
 
-- This allows you to drop the item(s) you are currently holding, passing in true as a parameter will drop the whole stack
-- Parameter - BooleanValue - true or false
-- Example: `dropItemInHand(true);`
+### `Entity.isTouchingWaterOrRain()`
 
-### `dropAll(itemType)`
+### `Entity.isSubmergedInWater()`
 
-- This allows you to drop all of a select item type from your inventory, pass in itemType as string
-- Parameter - Select StringValue - any item id
-- Example: `dropAll("diamond_block");`
+### `Entity.isInLava()`
 
-### `tradeIndex(index, boolean)`
+### `Entity.isOnFire()`
 
-- This allows you to trade with a villager at a certain index, passing true into second parameter will drop all the traded items
-- Parameters - Select NumberValue, BooleanValue - index of the trade must be in bounds, true or false
-- Throws `"You are not in merchant GUI"`, `"That trade is out of bounds"` 
-- Example: `tradeIndex(2, true);`
+### `Entity.getLookingAtBlock()`
 
-### `tradeFor(itemType, boolean)`
+### `Entity.getLookingAtPos(maxDistance)`
 
-- This allows you to trade with a villager for a certain item, passing true into second parameter will drop all the traded items
-- Parameters - Select StringValue, BooleanValue - any item id, true or false
-- Throws `"You are not in merchant GUI"`, `"That trade is out of bounds"` 
-- Example: `tradeFor("quartz_block", true);`
+### `Entity.getEntityIdNumber()`
 
-### `swapSlots(slot1, slot2)`
+### `Entity.getX()`
 
-- This allows you to swap 2 slots with one another
-- Parameters - Select NumberValue, Select NumberValue - slot number, another slot number
-- Throws `"That slot is out of bounds"`
-- Example: `swapSlots(13, 46);`
+### `Entity.getY()`
 
-### `shiftClickSlot(slot)`
+### `Entity.getZ()`
 
-- This allows you to shift click a slot
-- Parameters - Select NumberValue - slot number
-- Throws `"That slot is out of bounds"`
-- Example: `shiftClickSlot(9);`
+### `Entity.getYaw()`
 
-### `dropSlot(slot)`
+### `Entity.getPitch()`
 
-- This allows you to drop a slot
-- Parameter - Select NumberValue - slot number
-- Throws `"That slot is out of bounds"`
-- Example: `dropSlot(14);`
+### `Entity.getDimension()`
 
-### `craft(recipe)`
+### `Entity.getBiome()`
 
-- This allows you to craft an item, you may need a small delay after calling the craft function as there is delay in the crafting function to prevent desync
-- Parameter - Select ListValue(StringValue) - list of 9 strings that are item ids
-- Throws `"Not in handled screen"`
-- Example: `craft(["birch_planks", "air", "air", "air", "air", "air", "air", "air", "air")]);`
-- ^ This would craft birch buttons
+### `Entity.getEntityType()`
 
-### `screenshot()`
+### `Entity.getAge()`
 
-- This takes a screenshot
-- Example: `screenshot();`
+### `Entity.getCustomName()`
 
-### `look(yaw, pitch)`
+### `Entity.getEntityUuid()`
 
-- This allows you to manipulate where your player is looking
-- Parameters - NumberValue, NumberValue - the yaw as a degree, the pitch as a degree
-- Example: `look(-76.2, 80.1);`
+### `Entity.getDistanceTo(otherEntity)`
 
-### `jump()`
+### `Entity.getSquaredDistanceTo(otherEntity)`
 
-- This will make the player jump if they are on the ground
-- Example: `jump();`
+### `Entity.setGlowing(boolean)`
 
-### `logout()`
+## LivingEntity Member Functions
 
-- This will logout the player from the current world
-- Example: `logout();`
+These are functions that can be applied to all LivingEntities, LivingEntity extends Entity so LivingEntities can run all Entity functions too
 
-### `clearChat()`
+### `LivingEntity.getStatusEffects()`
 
-- This will clear the chat history
-- Example: `clearChat();`
+### `LivingEntity.getHealth()`
 
-### `hold()`
+### `LivingEntity.isFlyFalling()`
 
-- This stops the macro from ending after it has executed all of its code, meaning it needs to be stopped manually
-- Example: `hold();`
+## OtherPlayer
 
+These are functions that can be applied to all OtherPlayers, OtherPlayer extends LivingEntity so OtherPlayer can run all LivingEntity (and Entity) functions too
 
-## Minecraft Functions (that return values)
+### `OtherPlayer.getCurrentSlot()`
 
-### `getCurrentSlot()`
+### `OtherPlayer.getHeldItem()`
 
-- This returns the current slot the player has selected as a number
-- Returns NumberValue: `5`
-- Example: `getCurrentSlot();`
+### `OtherPlayer.isInventoryFull()`
 
-### `getHeldItem()`
+### `OtherPlayer.getPlayerName()`
 
-- This returns the current item the player is holding as a string, if player was holding a grass block it would return "grass_block"
-- Returns StringValue: `"grass_block"`
-- Example: `getHeldItem();`
+### `OtherPlayer.getGamemode()`
 
-### `getStatusEffects()`
+### `OtherPlayer.getTotalSlots()`
 
-- This returns the current status effects the player currently has
-- Returns ListValue: `["resistance", "fire_resistance", "regeneration"]`
-- Example: `getStatusEffects();`
+### `OtherPlayer.getItemForSlot(slotNum)`
 
-### `getLookingAtBlock()`
+### `OtherPlayer.getSlotFor(itemStack)`
 
-- This returns the block that the player is looking at as a string, if looking at nothing will return "air"
-- Returns StringValue: `"diamond_block"`
-- Example: `getLookingAtBlock();`
+### `OtherPlayer.getAllSlotsFor(itemStack)`
 
-### `getLookingAtEntity()`
+## Player
 
-- This returns the entity the player is looking at as a string, if looking at no entity will return "none"
-- Returns StringValue: `"villager"`
-- Example: `getLookingAtEntity();`
+These are functions that can be applied to the main Player, Player extends OtherPlayer so Player can run all OtherPlayer (LivingEntity and Entity) functions too
 
-### `getHealth()`
+### `Player.use(type)`
 
-- This returns the player's current health
-- Returns NumberValue: `18`
-- Example: `getHealth();`
+### `Player.attack(type)`
 
-### `getPos()`
+### `Player.setSelectedSlot(slotNum)`
 
-- This returns the position as a list containing `x`, `y`, `z`, `yaw`, `pitch`
-- Returns ListValue: `[100, 40, 200, 90, 0]`
-- Example: `getPos();`
+### `Player.say(message)`
 
-### `getDimension()`
+### `Player.message(message)`
 
-- This returns the current dimension that the player is in as a string
-- Returns StringValue: `"overworld"`
-- Example: `getDimension();`
+### `Player.messageActionBar(message)`
 
-### `getBlockAt(x, y, z)`
+### `Player.openInventory()`
 
-- This returns the block at the position given in the parameters as a string, if it is out of render then it will return "void_air"
-- Returns StringValue: `"dirt"`
-- Example: `getBlockAt(getPos("x"), getPos("y") - 1, getPos("z"));`
+### `Player.closeScreen()`
 
-### `getScriptsPath()`
+### `Player.setWalking(boolean)`
 
-- This returns the path that your scripts are stored as a string
-- Returns StringValue: `"C:/.minecraft/config/EssentialClient/Scripts"`
-- Example: `getScriptsPath();`
+### `Player.setSneaking(boolean)`
 
-### `isTradeDisabled(itemType)` and `isTradeDisabled(index)`
+### `Player.setSprinting(boolean)`
 
-- This returns whether a trade is disabled as a boolean, you can either pass an index or item type as a parameter
-- Returns BooleanValue: `false`
-- Examples:
-    - `isTradeDisabled("experience_bottle");`
-    - `isTradeDisabled(3);`
+### `Player.dropItemInHand(boolean)`
 
-### `getEnchantmentsForTrade(itemType)` and `getEnchatmentsForTrade(index)`
+### `Player.dropAll(itemStack)`
 
-- This returns the enchantments that a trade item has
-- Throws `"You are not in merchant GUI"`, `"That trade is out of bounds"`, `"Invalid GUI or invalid index"`
-- Returns ListValue: `[["efficiency", 5]. ["unbreaking", 3], ["mending", 1]]`
-- Examples:
-  - `getEnchantmentsForTrade("diamond_pickaxe");`
-  - `getEnchantmentsForTrade(5);`
+### `Player.look(yaw, pitch)`
 
-### `doesVillagerHaveTrade(itemType)`
+### `Player.lookAtPos(x, y, z)`
 
-- This returns whether a villager has a trade for an item type as a boolean
-- Throws `"You are not in merchant GUI"`, `"That trade is out of bounds"`
-- Returns BooleanValue: `true`
-- Example: `doesVillagerHaveTrade("green_terracotta");`
+### `Player.jump()`
 
-###  `getPriceForTrade(itemType)` and `getPriceForTrade(index)`
-- This returns the price of the trade
-- Throws `"You are not in merchant GUI"`, `"That trade is out of bounds"`
-- Returns - NumberValue - number of emeralds
-- Examples:
-	- `getPriceForTrade("diamond_pickaxe");`
-	- `getPriceForTrade(5);`
+### `Player.getLookingAtEntity()`
 
-### `isInventoryFull()`
+### `Player.swapSlots(slotNum1, slotNum2)`
 
-- This returns whether the players inventory is full as a boolean
-- Returns BooleanValue: `true`
-- Example: `isInventoryFull();`
+### `Player.shiftClickSlot(slotNum)`
 
-### `isBlockEntity(blockType)`
+### `Player.dropSlot(slotNum)`
 
-- This returns whether a block is a block entity
-- Parameter - Select StringValue - any block id
-- Returns BooleanValue: `true`
-- Example: `isBlockEntity("hopper");`
+### `Player.getCurrentScreen()`
 
-### `getSlotFor(itemType)`
+### `Player.craft(recipe)`
 
-- This returns an integer for the item slot that wanted item type is in
-- Parameter - Select StringValue - any item id
-- Returns NumberValue: `38`
-- Example: `getSlotFor("diamond_pickaxe");`
+### `Player.stonecutter(itemInput, itemOutput)`
 
-### `getTotalSlots()`
+### `Player.anvil(item1, item2, predicate1, predicate2)`
 
-- This returns the current number of slots that the player can access (this changes depending on container)
-- Returns NumberValue: `46`
-- Example: `getTotalSlots();`
+### `Player.anvil(item, name, predicate)`
 
-### `getItemForSlot(slotNum)`
+### `Player.logout(message)`
 
-- This returns the item and item count in a current slot
-- Throws `"That slot is out of bounds"`
-- Returns ListValue: `[shield, 1]`
-- Example: `getItemForSlot(46);`
+### `Player.interactWithEntity(entity)`
 
-### `getEnchantmentsForSlot(slotNum)`
+### `Player.tradeIndex(index)`
 
-- This returns the enchantments for an item in dedicated slot
-- Throws `"That slot is out of bounds"`
-- Returns ListValue: `[["efficiency", 4], ["mending", 1], ["unbeaking", 3]]`
-- Example: `getEnchantmentsForSlot(38);`
+### `Player.getIndexOfTradeItem(itemStack)`
 
-### `getDurabilityForSlot(slotNum)`
+### `Player.getTradeItemForIndex(index)`
 
-- This returns the amount of durability the item in a dedicated slot has
-- Returns NumberValue: `1300`
-- Example: `getDurabilityForSlot(17);`
+### `Player.doesVillageHaveTrade(itemStack)`
 
-### `getLatestChatMessage()`
+### `Player.isTradeDisabled(index)`
 
-- This returns the latest chat message, it contains the creation tick of the message and the string of the message
-- Returns ListValue: `[1400, "<senseiwells> This was sent in chat"]`
-- Example: `getLatestChatMessage();`
+### `Player.getPriceForIndex(index)`
 
-### `getOnlinePlayers()`
+## World Member Functions
 
-- This returns a list of the online players
-- Returns ListValue: `["senseiwells", "SuperSanta"]`
-- Example: `getOnlinePlayers();`
+These are functions that can be applied to Worlds
 
-### `getCurrentScreenName()`
+### `World.getBlockAt(x, y, z)`
 
-- This returns the current screen name
-- Returns StringValue: `"MerchantScreen"`
-- Example: `getCurrentScreenName()`
+### `World.getAllEntities()`
 
-### `getCurrentScreenTitle()`
+### `World.getEntityFromId(entityId)`
 
-- This returns the current screen title, this will change depending if it has a custom name
-- Returns StringValue: `"Mason"`
-- Example: `getCurrentScreenTitle()`
+### `World.getOtherPlayer(playerName)`
 
-### `getGamemode()`
+### `World.getAllOtherPlayers()`
 
-- This returns the current gamemode that the player is in
-- Returns StringValue: `"creative"`
-- Example: `getGamemode();`
+### `World.getClosestPlayer(entity, maxDistance)`
 
-### `getPlayerName()`
+### `World.getDimensionName()`
 
-- This returns the players name
-- Returns StringValue: `"senseiwells"`
-- Example: `getPlayerName();`
+### `World.isRaining()`
 
-### `getWeather()`
+### `World.isThundering()`
 
-- This returns the current weather in the world
-- Returns StringValue: `"rain"`
-- Example: `getWeather();`
+### `World.getTimeOfDay()`
 
-### `getTimeOfDay()`
+### `World.renderParticle(particleName, x, y, z)`
 
-- This returns the current time of day
-- Returns NumberValue: `1800`
-- Example: `getTimeOfDay();`
+### `World.setGhostBlock(block, x, y ,z)`
 
-### `getBiome()`
 
-- This returns the current biome you are in
-- Returns StringValue: `"jungle_edge"`
-- Example: `getBiome();`
+## ItemStack Member Functions
 
-### `isSneaking()`
+These are functions that can be applied to all ItemStacks
 
-- This returns whether the player is sneaking
-- Returns BooleanValue: `false`
-- Example: `isSneaking();`
+### `ItemStack.getItemId()`
 
-### `isSprinting()`
+### `ItemStack.getCount()`
 
-- This returns whether the player is sprinting
-- Returns BooleanValue: `true`
-- Example: `isSprinting();`
+### `ItemStack.getDurability()`
 
-### `isFalling()`
+### `ItemStack.getEnchantments()`
 
-- This returns whether the player is falling
-- Returns BooleanValue: `false`
-- Example: `isFalling();`
+### `ItemStack.isBlockItem()`
 
-## Minecraft Events
+### `ItemStack.asBlock()`
 
-### `_onClientTick_()`
+### `ItemStack.isStackable()`
 
-- This event gets called every client tick
-- Example: `fun _onClientTick() { message("Hi"); }`
+### `ItemStack.getItemName()`
 
-### `_onHealthUpdate_()`
+### `ItemStack.isNbtEqual(otherItemStack)`
 
-- This event gets called when the players health changes
-- Example: `fun _onHealthUpdate_() { message("Health Update"); }`
+## Block Member Functions
 
-### `_onTotem_()`
+These are functions that can be applied to all Blocks
 
-- This event gets called when the player activates a totem
-- Example: `fun _onTotem_() { message("You just used a totem"); }`
+### `Block.getBlockId()`
 
-### `_onAttack_()`
+### `Block.isBlockEntity()`
 
-- This event gets called when the player attacks
-- Example: `fun _onAttack_() { message("You just attacked") } `
+### `Block.isTransparent()`
 
-### `_onUse_()`
+### `Block.asItemStack()`
 
-- This event gets called when the player uses
-- Example: `fun _onUse_() { message("You just used"); }`
+### `Block.getBlackResistance()`
 
-### `_onPickBlock_()`
+### `Block.getBlockProperties()`
 
-- This event gets called when the player picks block
-- Example: `fun _onPickBlock_() { message("You just picked a block"); }`
+## Screen Member Functions
 
-### `_onCloseScreen_()`
+These are functions that can be applied to Screens
 
-- This event gets called when the player closes a screen
-- Example: `fun _onCloseScreen_() { message("You just closed screen"); } `
+### `Screen.getScreenName()`
 
-### `_onCommand_(commandName, arguments)`
+### `Screen.getTitle()`
 
-- This event gets called when a set command that you added gets called, passes in a string and a list of strings
-- Parameter - StringValue, ListValue - the name of the command, a list of arguments
-- Example: `fun _onCommand_(commandName, arguments) { if (commandName == "cs") { message(stringOf(arguments)); } } `
 
-### `_onKeyPress_(key)`
 
-- This event gets called when you press a key, it passes in the key you pressed as a string
-- Parameter - StringValue - the key that you pressed
-- Example: `fun _onKeyPress_(key) { message("You just pressed " + key + " on your keyboard!"); }`
+## Events
 
-### `_onKeyHold_(key)`
+### `onClientTick`
 
-- This event gets called when you hold a key - every tick, it passes in the key you are pressing as a string
-- Parameter - StringValue - the key that you held
-- Example: `fun _onKeyHold_(key) { message("You are pressing " + key + " on your keyboard!"); }`
+### `onHealthUpdate`
 
-### `_onKeyRelease_(key)`
+### `onTotem`
 
-- This event gets called when you release a key, it passes in the key you released as a string
-- Parameter - StringValue - the key that you released
-- Example: `fun _onKeyRelease_(key) { message("You just released " + key + " on your keyboard!"); }`
+### `onAttack`
 
-### `_onOpenScreen_(screen)`
+### `onUse`
 
-- This event gets called when a screen is opened and it will pass the name of the screen in
-- Parameter - StringValue - the name of the screen you opened
-- Example: `fun _onOpenScreen_(screen) { message("You just opened " + screen); } `
+### `onPickBlock`
 
-### `_onPickUp_(entity)`
+### `onCloseScreen`
 
-- This event gets called when the player picks up an item/xp, the item name/exp will get passed in
-- Parameter - StringValue - the entity that you picked up, can be item id or "experience_orb"
-- Example: `fun _onPickUp_(entity) { message("You just picked up " + entity); }`
+### `onOpenScreen`
 
-### `_onDropItem_(item)`
+### `onCommand`
 
-- This event gets called when the player drops an item, the item name gets passed in
-- Parameter - StringValue - the item you dropped as item id
-- Example: `fun _onDropItem_(item) { message("You just dropped " + item); } `
+### `onKeyPress`
 
-### `_onEat_(food)`
+### `onKeyRelease`
 
-- This event gets called when you eat, the food gets passed in
-- Parameter - StringValue - the food you ate as item id
-- Example: `fun _onEat_(food) { message("You just ate " + food); } `
+### `onPickUpItem`
 
-### `_onInteractItem_(item)`
+### `onDeath`
 
-- This event gets called when the player interacts with an item (e.g using an enderpearl), the item gets passed in 
-- Parameter - StringValue - the item you interacted with as item id
-- Example: `fun _onInteractItem_(item) { message("You just interacted with " + item); } `
+### `onRespawn`
 
-### `_onInteractBlock_(block)`
+### `onDropItem`
 
-- This event gets called when the player interacts with a block (e.g opening a chest), the block gets passed in
-- Parameter - StringValue - the block you interacted with as block id
-- Example: `fun _onInteractBlock_(block) { message("You just interacted with " + block); } `
+### `onEat`
 
-### `_onInteractEntity_(entity)`
+### `onInteractItem`
 
-- This event gets called when the player interacts with an entity (e.g interacting with a villager), the entity gets passed in
-- Parameter - StringValue - the entity you interacted with as an entity id
-- Example: `fun _onInteractEntity_(entity) { message("You just interacted with " + entity); } `
+### `onInteractBlock`
 
-### `_onChatMessage_(string)`
+### `onInteractEntity`
 
-- This event gets called when a chat message is added to the chat screen, the message gets passed in
-- Parameter - StringValue - the message that you send
-- Example: `fun _onChatMessage_(string) { message("Message: " + string); } `
+### `onSendMessage`
 
-### `_onGamemodeChange_(gamemode)`
+### `onReceiveMessage`
 
-- This event gets called when the player changes gamemode
-- Parameter - StringValue - the gamemode you switched to
-- Example: `fun _onGamemodeChange_(gamemode) { message("You just changed gamemode to: " + gamemode); } `
+### `onGamemodeChange`
 
-### `_onClickSlot_(slotNum)`
+### `onClickSlot`
 
-- This event gets called when the player clicks on an inventory slot, slot number gets passed in
-- Parameter - NumberValue - the slot you clicked on in your inventory
-- Example: `fun _onClickSlot_(slotNum) { message("You just clicked on slot: " + slotNum); } `
+### `onBlockBroken`
 
-### `_onBlockBroken_(block, x, y, z)`
+### `onDimensionChange`
 
-- This event gets called when the player breaks a block, block name, x, y, and z gets passed in
-- Parameters - StringValue, NumberValue, NumberValue, NumberValue - block you broke as block id, the x coordinate, the y coordinate, the z coordinate
-- Example: `fun _onBlockBroken_(block, x, y ,z) { message("You just broke " + block + " at " + stringOf(x) + " " + stringOf(y) + " " + stringOf(z)); } `
+### `onPlayerJoin`
 
-## Additional Information:
+### `onPlayerLeave`
 
-I will probably upload a video about this shortly, if I have it will be linked here.
-
-Top Tip - Don't run a `while(true)` loop without at least 10ms delay :)
-
-#### VSCode
-
-VSCode syntax highlighting file can be found [here](https://cdn.discordapp.com/attachments/559400132710236160/902875232640061470/arucas.zip)
 
 ## Example Code
 
-### Iterating through a list
-
-For loops are useless, we have to work with while loops, thankfully it's still very simple to iterate through a list
-
-```groovy
-// Lets sort this list for only strings
-
-valueList = ["foo", 89, true, "bar", null, false, 3.14, "baz"];
-stringList = [];
-iterator = 0;
-
-while (len(valueList) > iterator) {
-    value = getIndex(valueList, iterator);
-    if (isString(value)) { 
-        append(stringList, value);
-    }
-    iterator = iterator + 1;
-}
-print(stringList);
-
-//Expected list for stringList is ["foo", "bar", "baz"]
-```
-
-### Running multiple scripts at once
-
-Yes this is possible, however for them to not interfere with eachother you need to put each one on its own thread.
-This is possible by using the `schedule()` function. We also need to use `hold()` as otherwise the script will end
-automatically as the main code has finished.
-
-Here's an example:
-
-```groovy
-// Here we must define our functions, remember that schedule() cannot take functions with arguments
-
-fun runScript1() {
-    run(getScriptsPath() + "/script1.arucas");
-}
-
-fun runScript2() {
-    run(getScriptsPath() + "/script2.arucas");
-}
-
-// Here we can schedule both scripts to run
-// I have staggered their start as to not cause any conflicts initialising
-
-schedule(20, runScript1);
-schedule(40, runScript2);
-
-// Here the main script ends, and once it ends it will turn the script off automatically
-// This would stop the other 2 scripts from running, so we need to call hold();
-
-hold();
-
-// Now the script will only end when the player toggles it off
-
-```
-
-### Are you looking at a shulker box?
-
-Let's create a simple function that will send you a message if you are looking at a shulker box, this isn't practical
-at all but this is for example purpose.
-
-```groovy
-fun isLookingAtBlockShulker() {
-
-    // I know this doesn't look amazing but it works
-    
-    block = getLookingAtBlock();
-    if (
-    block == "shulker_box" ||
-    block == "white_shulker_box" ||
-    block == "orange_shulker_box" ||
-    block == "magenta_shulker_box" ||
-    block == "light_blue_shulker_box" ||
-    block == "yellow_shulker_box" ||
-    block == "lime_shulker_box" || 
-    block == "pink_shulker_box" ||
-    block == "gray_shulker_box" ||
-    block == "light_gray_shulker_box" ||
-    block == "cyan_shulker_box" ||
-    block == "purple_shulker_box" ||
-    block == "blue_shulker_box" ||
-    block == "brown_shulker_box" || 
-    block == "red_shulker_box" ||
-    block == "black_shulker_box"
-        ) { return true; } 
-    return false;
-}
-
-while (true) {
-
-    // The sleep statement here means that this will loop every 0.2 seconds
-    
-    sleep(200);
-    if (isLookingAtBlockShulker()) { message("you are looking at a shulker"); }
-    
-    // This sends a message to the client if they are looking at a shulker
-    
-}
-```
-
-### Minecraft challenge idea: "I get every block I look at"
-
-Let's create a simple script that will give us a block if we are looking at it
-
-```groovy
-fun giveBlock() {
-    block = getLookingAtBlock();
-    
-    // We can't give the player "air", "water", or "lava", so we ignore those
-    
-    if (
-    block == "air" ||
-    block == "water" || 
-    block == "lava" || 
-        ) { return; }
-    say("/give senseiwells " + block);
-}
-
-while (true) {
-    giveBlock();
-    sleep(50);
-    
-    // This will execute every tick
-    
-}
-
-```
-
-### CommandCameraMode clientside!
-
-This obviously requires you to have OP on the server as it relies on using vanilla commands, but it stores all the information on the client
-essentially allowing you to use CommandCameraMode on any Server as long as you have the permissions :)
-
-```groovy
-prevGamemode = null;
-location = null;
-
-// Inner scope just for adding commands, not needed but looks less messy
-
-{
-    // adds the command you want and the number of arguments you can have
-  
-    addCommand("cs", 0);
-    addCommand("c", 0);
-    addCommand("s", 0);
-}
-
-fun listString(list, index) {
-    return stringOf(list, index);
-}
-
-// This is the onCommand event, which gets called everytime you send a command with the name that you added previously
-
-fun _onCommand_(command, arguments) {
-    if (command == "cs") {
-        if (getGamemode() != "spectator") {
-            prevGamemode = getGamemode();
-            location = getPos();
-            append(location, getDimension());
-            say("/gamemode spectator");
-            return;
-        }
-        if (prevGamemode == null) {
-            prevGamemode = getGamemode();
-            say("/gamemode survival");
-        }
-        else { 
-            say("/gamemode " + prevGamemode); 
-        }
-      
-        // This is restoring the location  
-      
-        if (location != null) {
-            say(
-                "/execute in " + getIndex(location, 5) + 
-                " run tp @s " + listString(location, 0) + " " + 
-                listString(location, 1) + " " + 
-                listString(location, 2) + " " + 
-                listString(location, 3) + " " + 
-                listString(location, 4)
-            );
-        }
-    }
-    else if (command == "c") {
-        say("/gamemode spectator");
-    }
-    else if (command == "s") {
-        say("/gamemode survival");
-    }
-}
-
-// Add a nice touch by letting the user know their gamemode :)
-
-fun _onGamemodeChange_(gamemode) {
-  messageActionBar("§6You are now in §a" +  gamemode);
-}
-
-hold();
-```
-
-### Infinite Trading Script
-
-This is meant to automate the process of infinite trading, you'd have a setup in the end in Minecraft and run this script and it should trade automatically for you
-infinitely!
-
-```groovy
-wantedItems = ["golden_carrot", "apple"];
-
-fun _onInteractEntity_(entity) {
-    sleep(2500);
-    if (entity != "villager" || getCurrentScreenName() != "MerchantScreen") {
-        return;
-    }
-    i = 0;
-    while (len(wantedItems) > i) {
-        item = getIndex(wantedItems, i);
-        message(item);
-        try {
-            if (doesVillagerHaveTrade(item)) {
-                while (!isTradeDisabled(item)) {
-                    try tradeFor(item, false);
-                    catch (error);
-                    sleep(100);
-                }
-            }
-        }
-        catch (error) {
-            message(error);
-        }
-        lookAndDropItems(item);
-        i = i + 1;
-    }
-    sleep(100);
-    inventory("close");
-    sleep(400);
-}
-
-fun lookAndDropItems(item) {
-    //look(90, -24);
-    sleep(100);
-    dropAll(item);
-    sleep(100);
-    //look(90,0);
-}
-
-
-while (true) {
-    if (getLookingAtEntity() == "villager") {
-        if (getCurrentScreenName() != "MerchantScreen") {
-            use("once");
-        }
-    }
-    sleep(20);
-}
-```
+WIP
