@@ -28,14 +28,23 @@ ClientScript then adds ontop of this language more functions that allow you to c
 
 ## New Variable types:
 ClientScript adds some new variable types for use in Minecraft.
+
 `MinecraftClient` - The general MinecraftClient instance
+
 `World` - The world that is/was loaded in Minecraft
+
 `Entity` - An entity in Minecraft
+
 `LivingEntity` - A living entity in Minecraft
+
 `OtherPlayer` - A player that is not the main player
+
 `Player` - The main player
+
 `Block` - A block in Minecraft
+
 `ItemStack` - An item in Minecraft
+
 `Screen` - A screen instance
 
 ## General Minecraft Functions
