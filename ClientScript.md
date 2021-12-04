@@ -1,3 +1,4 @@
+
 # ClientScript
 
 ## What is it?
@@ -90,6 +91,7 @@ These are functions that are linked directly into Minecraft and allow you to man
 - This gets an ItemStack from a string name
 - Parameter - String: the name of the item
 - Returns - ItemStack: the itemstack representation of the string
+- Throws: `"Invalid identifier name"`
 - Example: `getMinecraftClient().itemFromString("diamond_pickaxe");`
 
 ### `MinecraftClient.blockFromString(blockName)`  
@@ -97,7 +99,16 @@ These are functions that are linked directly into Minecraft and allow you to man
 - This gets an Block from a string name
 - Parameter - String: the name of the block
 - Returns - Block: the block representation of the string
+- Throws: `"Invalid identifier name"`
 - Example: `getMinecraftClient().blockFromString("grass_block");`
+
+### `MinecraftClient.entityFromString(entityName)`
+
+- Tgus gets an Entity from a string name
+- Parameter - String: the entity representation
+- Returns - Entity: the entity representation of the string
+- Throws: `"Invalid identifier name"`
+- Example: `getMineraftClient().entityFromString("zombie_villager");`
 
 ### `MinecraftClient.addGameEvent(eventName, function)` 
 
@@ -106,7 +117,13 @@ These are functions that are linked directly into Minecraft and allow you to man
 - Returns - Number: the eventId for that eventName, this can be used to remove a game event
 	- Examples: `3`, `14`, `54`
 - Throws: `"The event name must be a predefined event"`
-- Example: `client = getMinecraftClient(); client.addGameEvent("onClientTick", fun() { client.getPlayer().message("client tick"); });`
+- Example: 
+```kt
+client = getMinecraftClient(); 
+client.addGameEvent("onClientTick", fun() { 
+	client.getPlayer().message("client tick"); 
+});
+```
 
 ### `MinecraftClient.removeGameEvent(eventName, eventId)`
 
@@ -122,31 +139,109 @@ These are functions that are linked directly into Minecraft and allow you to man
 
 ### `MinecraftClient.addCommand(commandName, arguments)` 
 
+- This allows you to register your own command in the game
+- Parameters - String, List: the name of your command, a list of lists, the nested lists are the suggested arguments for that position
+- Throws: `"You must pass in a list of lists as parameter 2 for addCommand()"`
+- Example:
+```kt
+client = getMinecraftClient();
+client.addCommand("mycommand", [
+	["foo", "bar"],	// Argument 1
+	["1", "2", "3"]	// Argument 2... etc.
+]);
+```
+
 ### `MinecraftClient.pressKey(key)` 
+
+- This allows you to simulate a key press inside of Minecraft, this will only press the key down
+- Parameter - String: the key you want to press
+- Throws: `"Tried to press unknown key"`
+- Example: `getMinecraftClient().pressKey("p");`
 
 ### `MinecraftClient.releaseKey(key)` 
 
+- This allows you to simulate a key release inside Minecraft, this is useful for keys that only work on release. For example: `f3`
+- Parameter - String: the key you want to press
+- Throws: `"Tried to press unknown key"`
+- Example: `getMinecraftClient().releaseKey("f3");`
+
 ### `MinecraftClient.holdKey(key, milliseconds)` 
+
+- This allows you to simulate a key being held inside Minecraft, this will press, and release the key
+- Parameters - String, Number: the key you want to hold, the number of milliseconds you want it held for
+- Throws: `"Tried to press unknown key"`
+- Example: `getMinecraftClient().holdKey("w", 2000);`
 
 ### `MinecraftClient.screenshot()`
 
+- This allows you to take a screenshot of the game
+- Example: `getMinecraftClient().screenshot();`
+
 ### `MinecraftClient.playSound(soundName, volume, pitch)`
+
+- This allows you to play a sound around the player
+- Parameters - String, Number, Number: the name of the sound you want to play (list of sounds [here]()), the volume of the sound, the pitch of the sound
+- Throws: `"Invalid identifier name"`
+- Example: `getMinecraftClient().playSound("entity.lightning_bolt.thunder");`
 
 ### `MinecraftClient.clearChat()`
 
+- This allows you to clear the chat hud
+- Example: `getMinecraftClient().clearChat();`
+
 ### `MinecraftClient.getLatestChatMessage()` 
+
+- This returns the latest chat message
+- Returns - String: the latest chat message
+	- Example: `"<senseiwells> o/"`
+- Example: `getMinecraftClient().getLatestChatMessage();`
 
 ### `MinecraftClient.isInSinglePlayer()`   
 
+- Determines whether the players is in a singleplayer world
+- Returns - Boolean: whether the player is in singleplayer
+- Example: `getMinecraftClient().isInSinglePlayer();`
+
 ### `MinecraftClient.getServerName()`
+
+- This gets the current connected server's name that is set in the multiplayer screen
+- Returns - String: the server name
+	- Example: `"Minecraft Server"`
+- Throws: `"Failed to get server name"`
+- Example: `getMinecraftClient().getServerName();`
 
 ### `MinecraftClient.getScriptsPath()`
 
+- This gets the script path, where all other scripts are stored.
+- Returns - String: the path of all scripts
+	- Example: `"C:\Users\acer\AppData\Roaming\.minecraft\config\EssentialClient\Scripts"`
+- Example: `getMinecraftClient().getScriptsPath();`
+
 ### `MinecraftClient.setEssentialClientRule(ruleName, value)`
+
+- This sets the value of an EssentialClient Rule
+- Parameters - String, Value: the name of the rule you want to set, the value you want to set it to
+- Throws: `"Invalid ClientRule name"` and `"Cannot set that value"`
+- Example: 
+```kt
+client = getMinecraftClient();
+client.setEssentialClientRule("highlightLavaSources", false); // Can also do "false"
+client.setEssentialClientRule("customClientCape", "Minecon 2011");
+```
 
 ### `MinecraftClient.resetEssentialClientRule(ruleName)`
 
+- This resets the value of an EssentialClient Rule
+- Parameter - String: the name of the rule you want to reset
+- Throws: `"Invalid ClientRule name"`
+- Example: `getMinecraftClient().resetEssentialClientRule("disableBossBar");`
+
 ### `MinecraftClient.getEssentialClientValue(ruleName)` 
+
+- This gets the value of an EssentialClient Rule
+- Parameter - String: the name of the rule you want to get the value of
+- Throws: `"Invalid ClientRule name"`
+- Example: `getMinecraftClient().getEssentialClientValue("overrideCreativeWalkSpeed");`
 
 ## Entity Member Functions
 
@@ -334,6 +429,9 @@ These are functions that can be applied to Worlds
 
 ### `World.setGhostBlock(block, x, y ,z)`
 
+### `World.spawnGhostEntity(entity, x, y, z, yaw, pitch, bodyYaw)`
+
+### `World.removeGhostEntity(entityId)`
 
 ## ItemStack Member Functions
 
@@ -345,6 +443,8 @@ These are functions that can be applied to all ItemStacks
 
 ### `ItemStack.getDurability()`
 
+### `ItemStack.getMaxDurability()`
+
 ### `ItemStack.getEnchantments()`
 
 ### `ItemStack.isBlockItem()`
@@ -352,6 +452,8 @@ These are functions that can be applied to all ItemStacks
 ### `ItemStack.asBlock()`
 
 ### `ItemStack.isStackable()`
+
+### `ItemStack.getMaxCount()`
 
 ### `ItemStack.getItemName()`
 
@@ -369,7 +471,7 @@ These are functions that can be applied to all Blocks
 
 ### `Block.asItemStack()`
 
-### `Block.getBlackResistance()`
+### `Block.getBlockResistance()`
 
 ### `Block.getBlockProperties()`
 
@@ -380,7 +482,6 @@ These are functions that can be applied to Screens
 ### `Screen.getScreenName()`
 
 ### `Screen.getTitle()`
-
 
 
 ## Events
