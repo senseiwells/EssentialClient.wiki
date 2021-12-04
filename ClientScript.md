@@ -1,4 +1,3 @@
-
 # ClientScript
 
 ## What is it?
@@ -74,17 +73,22 @@ These are functions that hook into the Minecraft client allowing you to create c
 
 These are functions that are linked directly into Minecraft and allow you to manipulate and get information from the game.
 
+This will be used for examples:
+```kt
+client = getMinecraftClient();
+```
+
 ### `MinecraftClient.getPlayer()`
 
 - This gets the current player on the client
 - Returns - Player: the main player
-- Example: `getMinecraftClient().getPlayer();`
+- Example: `client.getPlayer();`
 
 ### `MinecraftClient.getWorld()`
 
 - This gets the current world that the client is in
 - Returns - World: the current world
-- Example: `getMinecraftClient().getWorld();`
+- Example: `client.getWorld();`
 
 ### `MinecraftClient.itemFromString(itemName)`
 
@@ -92,7 +96,7 @@ These are functions that are linked directly into Minecraft and allow you to man
 - Parameter - String: the name of the item
 - Returns - ItemStack: the itemstack representation of the string
 - Throws: `"Invalid identifier name"`
-- Example: `getMinecraftClient().itemFromString("diamond_pickaxe");`
+- Example: `client.itemFromString("diamond_pickaxe");`
 
 ### `MinecraftClient.blockFromString(blockName)`  
 
@@ -100,7 +104,7 @@ These are functions that are linked directly into Minecraft and allow you to man
 - Parameter - String: the name of the block
 - Returns - Block: the block representation of the string
 - Throws: `"Invalid identifier name"`
-- Example: `getMinecraftClient().blockFromString("grass_block");`
+- Example: `client.blockFromString("grass_block");`
 
 ### `MinecraftClient.entityFromString(entityName)`
 
@@ -108,7 +112,7 @@ These are functions that are linked directly into Minecraft and allow you to man
 - Parameter - String: the entity representation
 - Returns - Entity: the entity representation of the string
 - Throws: `"Invalid identifier name"`
-- Example: `getMineraftClient().entityFromString("zombie_villager");`
+- Example: `client.entityFromString("zombie_villager");`
 
 ### `MinecraftClient.addGameEvent(eventName, function)` 
 
@@ -119,7 +123,6 @@ These are functions that are linked directly into Minecraft and allow you to man
 - Throws: `"The event name must be a predefined event"`
 - Example: 
 ```kt
-client = getMinecraftClient(); 
 client.addGameEvent("onClientTick", fun() { 
 	client.getPlayer().message("client tick"); 
 });
@@ -130,12 +133,12 @@ client.addGameEvent("onClientTick", fun() {
 - This allows you to remove a game event function from running
 - Parameters - String, Number: name of the game event, the event id of the event to remove
 - Throws: `"The event name must be a predefined event"`, `"Invalid eventId"`
-- Example: `getMinecraftClient().removeGameEvent("onClientTick", 1);`
+- Example: `client.removeGameEvent("onClientTick", 1);`
 
 ### `MinecraftClient.removeAllGameEvents()` 
 
 - This removes all game events from running
-- Example: `getMinecraftClient().removeAllGameEvents();`
+- Example: `client.removeAllGameEvents();`
 
 ### `MinecraftClient.addCommand(commandName, arguments)` 
 
@@ -144,7 +147,6 @@ client.addGameEvent("onClientTick", fun() {
 - Throws: `"You must pass in a list of lists as parameter 2 for addCommand()"`
 - Example:
 ```kt
-client = getMinecraftClient();
 client.addCommand("mycommand", [
 	["foo", "bar"],	// Argument 1
 	["1", "2", "3"]	// Argument 2... etc.
@@ -156,51 +158,51 @@ client.addCommand("mycommand", [
 - This allows you to simulate a key press inside of Minecraft, this will only press the key down
 - Parameter - String: the key you want to press
 - Throws: `"Tried to press unknown key"`
-- Example: `getMinecraftClient().pressKey("p");`
+- Example: `client.pressKey("p");`
 
 ### `MinecraftClient.releaseKey(key)` 
 
 - This allows you to simulate a key release inside Minecraft, this is useful for keys that only work on release. For example: `f3`
 - Parameter - String: the key you want to press
 - Throws: `"Tried to press unknown key"`
-- Example: `getMinecraftClient().releaseKey("f3");`
+- Example: `client.releaseKey("f3");`
 
 ### `MinecraftClient.holdKey(key, milliseconds)` 
 
 - This allows you to simulate a key being held inside Minecraft, this will press, and release the key
 - Parameters - String, Number: the key you want to hold, the number of milliseconds you want it held for
 - Throws: `"Tried to press unknown key"`
-- Example: `getMinecraftClient().holdKey("w", 2000);`
+- Example: `client.holdKey("w", 2000);`
 
 ### `MinecraftClient.screenshot()`
 
 - This allows you to take a screenshot of the game
-- Example: `getMinecraftClient().screenshot();`
+- Example: `client.screenshot();`
 
 ### `MinecraftClient.playSound(soundName, volume, pitch)`
 
 - This allows you to play a sound around the player
 - Parameters - String, Number, Number: the name of the sound you want to play (list of sounds [here]()), the volume of the sound, the pitch of the sound
 - Throws: `"Invalid identifier name"`
-- Example: `getMinecraftClient().playSound("entity.lightning_bolt.thunder");`
+- Example: `client.playSound("entity.lightning_bolt.thunder");`
 
 ### `MinecraftClient.clearChat()`
 
 - This allows you to clear the chat hud
-- Example: `getMinecraftClient().clearChat();`
+- Example: `client.clearChat();`
 
 ### `MinecraftClient.getLatestChatMessage()` 
 
 - This returns the latest chat message
 - Returns - String: the latest chat message
 	- Example: `"<senseiwells> o/"`
-- Example: `getMinecraftClient().getLatestChatMessage();`
+- Example: `client.getLatestChatMessage();`
 
 ### `MinecraftClient.isInSinglePlayer()`   
 
 - Determines whether the players is in a singleplayer world
 - Returns - Boolean: whether the player is in singleplayer
-- Example: `getMinecraftClient().isInSinglePlayer();`
+- Example: `client.isInSinglePlayer();`
 
 ### `MinecraftClient.getServerName()`
 
@@ -208,14 +210,14 @@ client.addCommand("mycommand", [
 - Returns - String: the server name
 	- Example: `"Minecraft Server"`
 - Throws: `"Failed to get server name"`
-- Example: `getMinecraftClient().getServerName();`
+- Example: `client.getServerName();`
 
 ### `MinecraftClient.getScriptsPath()`
 
 - This gets the script path, where all other scripts are stored.
 - Returns - String: the path of all scripts
 	- Example: `"C:\Users\acer\AppData\Roaming\.minecraft\config\EssentialClient\Scripts"`
-- Example: `getMinecraftClient().getScriptsPath();`
+- Example: `client.getScriptsPath();`
 
 ### `MinecraftClient.setEssentialClientRule(ruleName, value)`
 
@@ -224,7 +226,6 @@ client.addCommand("mycommand", [
 - Throws: `"Invalid ClientRule name"` and `"Cannot set that value"`
 - Example: 
 ```kt
-client = getMinecraftClient();
 client.setEssentialClientRule("highlightLavaSources", false); // Can also do "false"
 client.setEssentialClientRule("customClientCape", "Minecon 2011");
 ```
@@ -234,172 +235,593 @@ client.setEssentialClientRule("customClientCape", "Minecon 2011");
 - This resets the value of an EssentialClient Rule
 - Parameter - String: the name of the rule you want to reset
 - Throws: `"Invalid ClientRule name"`
-- Example: `getMinecraftClient().resetEssentialClientRule("disableBossBar");`
+- Example: `client.resetEssentialClientRule("disableBossBar");`
 
 ### `MinecraftClient.getEssentialClientValue(ruleName)` 
 
 - This gets the value of an EssentialClient Rule
 - Parameter - String: the name of the rule you want to get the value of
 - Throws: `"Invalid ClientRule name"`
-- Example: `getMinecraftClient().getEssentialClientValue("overrideCreativeWalkSpeed");`
+- Example: `client.getEssentialClientValue("overrideCreativeWalkSpeed");`
 
 ## Entity Member Functions
 
 These are functions that can be applied to all entitys
 
+This will be used for all examples:
+
+```kt
+client = getMinecraftClient();
+entity = client.entityFromString("item_frame");
+```
+
 ### `Entity.isSneaking()`
+
+- This returns whether the entity is sneaking
+- Returns - Boolean: whether the entitiy is sneakng
+- Example: `entity.isSneaking()`
 
 ### `Entity.isSprinting()`
 
+- This returns whether the entity is sprinting
+- Returns - Boolean: whether the entitiy is sprinting
+- Example: `entity.isSprinting()`
+
 ### `Entity.isFalling()` 
+
+- This returns whether the entity is falling 
+- Returns - Boolean: whether the entitiy is falling 
+- Example: `entity.isFalling()`
 
 ### `Entity.isOnGround()`
 
+- This returns whether the entity is on the ground
+- Returns - Boolean: whether the entitiy is on the ground
+- Example: `entity.isOnGround()`
+
 ### `Entity.isTouchingWater()`   
+
+- This returns whether the entity is touching water
+- Returns - Boolean: whether the entitiy is touching water
+- Example: `entity.isTouchingWater()`
 
 ### `Entity.isTouchingWaterOrRain()`
 
+- This returns whether the entity is touching water or rain
+- Returns - Boolean: whether the entitiy is touching water or rain
+- Example: `entity.isTouchingWaterOrRain()`
+
 ### `Entity.isSubmergedInWater()`
+
+- This returns whether the entity is submerged in water
+- Returns - Boolean: whether the entitiy is submerged in water
+- Example: `entity.isSubmergedInWater()`
 
 ### `Entity.isInLava()`
 
+- This returns whether the entity is in lava
+- Returns - Boolean: whether the entitiy is in lava
+- Example: `entity.isInLava()`
+
 ### `Entity.isOnFire()`
+
+- This returns whether the entity is on fire
+- Returns - Boolean: whether the entitiy is on fire
+- Example: `entity.isOnFire()`
 
 ### `Entity.getLookingAtBlock()`
 
+- This gets the block that the entity is currently looking at
+- Returns - Block: the block the entity is looking at
+- Example: `entity.getLookingAtBlock();`
+
 ### `Entity.getLookingAtPos(maxDistance)`
+
+- This gets the position that the entity is looking at, 
+- Parameter - Number: the max distance you want to get the pos
+- Returns - List: a list of the x, y, and z positions
+- Example: 
+```kt
+posList = entity.getLookingAtPos(10);
+posX = posList.get(0);
+posY = posList.get(1);
+posZ = posList.get(2);
+```
 
 ### `Entity.getEntityIdNumber()`
 
+- This gets the entityId of the entity
+- Returns - Number: the entityId
+- Example: `entity.getEntityIdNumber();`
+
 ### `Entity.getX()`
+
+- This gets the entity's current x position
+- Returns - Number: the x position
+- Example: `entity.getX();`
 
 ### `Entity.getY()`
 
+- This gets the entity's current y position
+- Returns - Number: the y position
+- Example: `entity.getY();`
+
 ### `Entity.getZ()`
+
+- This gets the entity's current z position
+- Returns - Number: the z position
+- Example: `entity.getZ();`
 
 ### `Entity.getYaw()`
 
+- This gets the entity's current yaw
+- Returns - Number: the yaw
+- Example: `entity.getYaw();`
+
 ### `Entity.getPitch()`
+
+- This gets the entity's current pitch
+- Returns - Number: the pitch
+- Example: `entity.getPitch();`
 
 ### `Entity.getDimension()`
 
+- This gets the entity's current dimension
+- Returns - String: the dimension
+- Example: `entity.getDimension();`
+
 ### `Entity.getBiome()`
+
+- This gets the entity's current main biome, this doesn't include modifiers (e.g. `"shattered_savanna_plateau"` would return `savanna`)
+- Returns - String: the biome
+	- Examples: `extreme_hills`, `savanna`
+- Example: `entity.getBiome();`
 
 ### `Entity.getEntityType()`
 
+- This gets the entity's type as a string representation
+- Returns - String: the entity type
+	- Examples: `"armor_stand"`, `"item_frame"`, `"pig"`
+- Example: `entity.getEntityType();`
+
 ### `Entity.getAge()`
+
+- This gets the entity's age
+- Returns - Number: the entities age
+- Example: `entity.getAge();`
 
 ### `Entity.getCustomName()`
 
+- This gets the entity's custom name if it has one
+- Returns - String / Null: the entities custom name, null if it has none
+- Example: `entity.getCustomName();` 
+
 ### `Entity.getEntityUuid()`
+
+- This gets the entity's Uuid
+- Returns - String: the entities Uuid
+- Example: `entity.getEntityUuid();`
 
 ### `Entity.getDistanceTo(otherEntity)`
 
+- This gets the entity's distance to another entity
+- Returns - Number: the distance between the two entities
+- Example:
+```kt
+world = client.getWorld();
+player = client.getPlayer();
+otherPlayer = world.getClosestPlayerEntity(player);
+distance = player.getDistanceTo(otherPlayer);
+```
+
 ### `Entity.getSquaredDistanceTo(otherEntity)`
 
+- This gets the entity's squared distance to another entity
+- Parameter - Entity: another entity
+- Returns - Number: the squared distance between the two entities
+- Example:
+```kt
+world = client.getWorld();
+player = client.getPlayer();
+otherPlayer = world.getClosestPlayerEntity(player);
+squaredDistance = player.getSquaredDistanceTo(otherPlayer);
+```
+
 ### `Entity.setGlowing(boolean)`
+
+- This sets the entity to glowing, giving it the glowing effect on the client
+- Parameter - Boolean: whether you want to disable/enable the glow effect
+- Example: `entity.setGlowing(true);`
 
 ## LivingEntity Member Functions
 
 These are functions that can be applied to all LivingEntities, LivingEntity extends Entity so LivingEntities can run all Entity functions too
 
+This will be used for all examples:
+
+```kt
+client = getMinecraftClient();
+livingEntity = client.entityFromString("pig");
+```
+
 ### `LivingEntity.getStatusEffects()`
+
+- This gets the LivingEntity's status effects
+- Returns - List: a list of all the status effects as strings, list can contain Null
+	- Example: `["regeneration", "resistance", "fire_resistance"]`
+- Example: `livingEntity.getStatusEffects();`
 
 ### `LivingEntity.getHealth()`
 
+- This gets the LivingEntity's current health
+- Returns - Number: the health of the entity
+	- Examples: `20`, `10`
+- Example: `livingEntity.getHealth();`
+
 ### `LivingEntity.isFlyFalling()`
+
+- This checks whether the LivingEntity is fly falling (gliding with an elytra)
+- Returns - Boolean: whether the entity is fly falling
+- Example: `livingEntity.isFlyFalling();`
 
 ## OtherPlayer
 
 These are functions that can be applied to all OtherPlayers, OtherPlayer extends LivingEntity so OtherPlayer can run all LivingEntity (and Entity) functions too
 
+```kt
+client = getMinecraftClient();
+player = client.getPlayer();
+// I am using the main player here but these functions work for otherPlayers too
+```
+
 ### `OtherPlayer.getCurrentSlot()`
+
+- This gets the player's current slot
+- Returns - Number: the current slot number
+	- Example: `0`, `4`, `8`
+- Example: `player.getCurrentSlot();`
 
 ### `OtherPlayer.getHeldItem()`
 
+- This gets the player's current held item
+- Returns - ItemStack: the ItemStack the player is holding in their main hand
+- Example: `player.getCurrentSlot();`
+
 ### `OtherPlayer.isInventoryFull()`
+
+- This checks whether the player's inventory is full
+- Returns - Boolean: whether the player's inventory is full
+- Example: `player.isInventoryFull();`
 
 ### `OtherPlayer.getPlayerName()`
 
+- This gets the player's name
+- Returns - String: the player's name
+	- Example: `senseiwells`
+- Example: `player.getPlayerName();`
+
 ### `OtherPlayer.getGamemode()`
+
+- This gets the player's current gamemode
+- Returns - String: the gamemode
+	- Examples: `"survival"`, `"creative"`
+- Example: `player.getGamemode();`
 
 ### `OtherPlayer.getTotalSlots()`
 
+- This gets the total number of slots in the player's screen
+- Returns - Number: the total number of slots
+- Example: `player.getTotalSlots();`
+
 ### `OtherPlayer.getItemForSlot(slotNum)`
+
+- This gets an item for a slot in the player's inventory
+- Parameter - Number: the slot number you want to find the item for
+- Returns - ItemStack: the item in that slot
+- Throws: `"That slot is out of bounds"`
+- Example: `player.getItemForSlot(10);`
 
 ### `OtherPlayer.getSlotFor(itemStack)`
 
+- This gets a slot for an item in the player's inventory
+- Parameter - ItemStack: the ItemStack you want to search for
+- Returns - Number / Null: the slot of that ItemStack, returns null if it cannot find a slot
+- Example: `player.getSlotFor(client.itemFromString("diamond"))`
+
 ### `OtherPlayer.getAllSlotsFor(itemStack)`
+
+- This gets a list of all the slots for an item in the player's inventory
+- Parameter - ItemStack: the ItemStack you want to search for
+- Returns - List: a list with all the slots of that ItemStack
+- Example: `player.getAllSlotsFor(client.itemFromString("diamond"))`
+
+### `OtherPlayer.getAbilities()`
+
+- This gets a map of all the player's abilities
+- Returns - Map: a map of the abilities
+	- Example: `{"invulnerable" : false, "canFly" : false, "canBreakBlocks" : true, "isCreative" : false, "walkSpeed" : 1.0, "flySpeed" : 1.2}`
+- Example: `player.getAbilities();`
+
+### `OtherPlayer.getLevels()`
+
+- This gets the amount of levels the player has
+- Returns - Number: the amount of levels
+- Example: `player.getLevels();`
 
 ## Player
 
 These are functions that can be applied to the main Player, Player extends OtherPlayer so Player can run all OtherPlayer (LivingEntity and Entity) functions too
 
+```kt
+client = getMinecraftClient();
+player = client.getPlayer();
+```
+
 ### `Player.use(type)`
+
+- This allows you to make your player use
+- Parameter - String: this must be one of three: "hold", "stop", or "once" 
+- Throws: `"Must pass "hold", "stop" or "once" into use()"`
+- Example: `player.use("once");`
 
 ### `Player.attack(type)`
 
-### `Player.setSelectedSlot(slotNum)`
-
-### `Player.say(message)`
-
-### `Player.message(message)`
-
-### `Player.messageActionBar(message)`
-
-### `Player.openInventory()`
-
-### `Player.closeScreen()`
-
-### `Player.setWalking(boolean)`
-
-### `Player.setSneaking(boolean)`
-
-### `Player.setSprinting(boolean)`
-
-### `Player.dropItemInHand(boolean)`
-
-### `Player.dropAll(itemStack)`
-
-### `Player.look(yaw, pitch)`
-
-### `Player.lookAtPos(x, y, z)`
+- This allows you to make your player attack
+- Parameter - String: this must be one of three: "hold", "stop", or "once" 
+- Throws: `"Must pass "hold", "stop" or "once" into use()"`
+- Example: `player.attack("hold");`
 
 ### `Player.jump()`
 
-### `Player.getLookingAtEntity()`
+- This will make the player jump if they are on the ground
+- Example: `player.jump();`
 
+### `Player.setSelectedSlot(slotNum)`
+
+- This allows you to set the slot number your player is holding
+- Parameter - Number: number must be between 0 - 8
+- Throws: `"Number must be between 0 - 8"`
+- Example: `player.setSelectedSlot(5);`
+
+### `Player.say(message)`
+
+- This allows you to make your player send a message in chat, this includes commands
+- Parameter - Value: any value you want the player to say
+- Examples: `player.say("hi");`, `player.say("/gamemode creative");`
+
+### `Player.message(message)`
+
+- This allows you to send a message to your player, only they will see this
+- Parameter - Value: any value you want to message the player
+- Example: `player.message("Hello!");`
+
+### `Player.messageActionBar(message)`
+
+- This allows you to set the current message displaying on the action bar
+- Parameter - Value: any value you want to message the player
+- Example: `player.messageActionBar("Hello!");`
+
+### `Player.openInventory()`
+
+- This opens the player's inventory screen
+- Example: `player.openInventory();`
+
+### `Player.closeScreen()`
+
+- This closes the player's current screen and returns them to the game
+- Example: `player.closeScreen();`
+
+### `Player.setWalking(boolean)`
+
+- This allows you to set whether your player is holding the walk key or not
+- Parameter - Boolean: whether you want them to walk
+- Example: `player.setWalking(true);`
+
+### `Player.setSneaking(boolean)`
+
+- This allows you to set whether your player is holding the sneak key or not
+- Parameter - Boolean: whether you want them to sneak
+- Example: `player.setSneaking(true);`
+
+### `Player.setSprinting(boolean)`
+
+- This allows you to set whether your player is holding the sprinting key or not
+- Parameter - Boolean: whether you want them to sprint
+- Example: `player.setSprinting(true);`
+
+### `Player.dropItemInHand(boolean)`
+
+- This allows you to drop the item(s) you are currently holding in your main hand
+- Parameter - Boolean: whether you want to drop the whole stack
+- Example: `player.dropItemInHand(true);`
+
+### `Player.dropAll(itemStack)`
+
+- This allows you to drop all of a select item type from your inventory
+- Parameter - ItemStack: the ItemStack you want to drop
+- Example: `player.dropAll(client.itemFromString("diamond_block"));`
+- 
 ### `Player.swapSlots(slotNum1, slotNum2)`
+
+- This allows you to swap 2 slots with one another
+- Parameters - Number, Number: slot number, another slot number
+- Throws `"That slot is out of bounds"`
+- Example: `player.swapSlots(13, 46);`
 
 ### `Player.shiftClickSlot(slotNum)`
 
-### `Player.dropSlot(slotNum)`
+- This allows you to shift click a slot
+- Parameters - Select Number: a slot number
+- Throws `"That slot is out of bounds"`
+- Example: `player.shiftClickSlot(9);`
 
 ### `Player.getCurrentScreen()`
 
+- This gets the current screen the player is in
+- Returns - Screen / Null: the screen that the player is in, if the player is not in a screen, returns Null
+- Example: `player.getCurrentScreen();`
+
+### `Player.dropSlot(slotNum)`
+
+- This allows you to drop the items in a slot
+- Parameter - Number: a slot number
+- Example: `player.dropSlot(14);`
+
+### `Player.look(yaw, pitch)`
+
+- This allows you to manipulate where your player is looking
+- Parameters - Number, Number: the yaw (between -180 - 180), and the pitch (between -90 - 90)
+- Example: `player.look(-76.2, 80.1);`
+
+### `Player.lookAtPos(x, y, z)`
+
+- This makes your player look towards a block position
+- Parameters - Number, Number, Number: x position, y position, and z position
+- Example: `player.lookAtPos(0.0, 0.0, 0.0);`
+
 ### `Player.craft(recipe)`
+
+- This allows you to craft a recipe, this can be 2x2 or 3x3
+- Parameter - List: a list of ItemStacks making up the recipe you want to craft (must include air)
+- Throws: `"Recipe must either be 3x3 or 2x2"` or `"The recipe must only include items"` or `"You must be in a crafting table to craft a 3x3"`
+- Example:
+```kt
+oakItem = client.itemFromString("oak_planks");
+airItem = client.itemFromString("air");
+player.craft([
+	oakItem, oakItem, oakItem,
+	oakItem, airItem, oakItem,
+	oakItem, oakItem, oakItem
+	// Chest crafting recipe
+]);
+```
 
 ### `Player.stonecutter(itemInput, itemOutput)`
 
-### `Player.anvil(item1, item2, predicate1, predicate2)`
+- This allows you to use the stonecutter
+- Parameters - ItemStack, ItemStack: the item you want to input, the item you want to output
+- Returns - Boolean: returns false if the player doesn't have the inputItem, returns true if crafting was successful
+- Throws: `"Not in stonecutter gui"` or `"Recipe does not exist"`
+- Example: `player.stonecutter(client.itemFromString("stone"), client.itemFromString("stone_bricks"));`
 
-### `Player.anvil(item, name, predicate)`
+### `Player.anvil(predicate1, predicate2)`
+
+- This allows you to combine two items in an anvil
+- Parameters - Function, Function: a function determining whether the first ItemStack meets a criteria, function determining whether the second ItemStack meets a criteria
+- Returns - Boolean / Number: whether the anvilling was successful, if the player doesn't have enough levels it will return the cost of the anvilling
+- Throws: `Not in anvil gui"` or `""Invalid function parameter""`
+- Example:
+```kt
+// Enchant a pickaxe with mending
+player.anvil(
+	// Predicate for pick
+	fun(item) {
+		// We want a netherite pickaxe without mending
+		if (item.getItemId() == "netherite_pickaxe") {
+			hasMending = item.getEnchantments().getKeys().contains("mending");
+			return !hasMending;
+		}
+		return false;
+	},
+	// Predicate for book
+	fun(item) {
+		// We want a book with mending
+		if (item.getItemId() == "enchanted_book") {
+			hasMending = item.getEnchantments().getKeys().contains("mending");
+			return hasMending;
+		}
+		return false;
+	}
+);
+```
+
+### `Player.anvil(name, predicate)`
+
+- This allows you to name an item in an anvil
+- Parameters - String, Function: the name you want to name it to, function determining whether the ItemStack meets a criteria
+- Returns - Boolean / Number: whether the anvilling was successful, if the player doesn't have enough levels it will return the cost of the anvilling
+- Throws: `"Not in anvil gui"` or `"Invalid function parameter"`
+- Example: 
+```kt
+// Rename any shulker box
+player.anvil("Rocket Box",
+	fun(item) {
+		isShulker = item.getItemId().containsString("shulker_box"));
+		return isShulker;
+	}
+);
+```
 
 ### `Player.logout(message)`
 
+- This forces the player to leave the world
+- Parameter - String: the message you display on the disconnect screen
+- Example: `player.logout("You've been lazy!")`
+
 ### `Player.interactWithEntity(entity)`
+
+- This allows a player to interact with an entity without have to click on the entity
+- Parameter - Entity: the entity you want to interact with
+- Example: 
+```kt
+allEntities = client.getWorld().getAllEntities();
+foreach (entity : allEntities) {
+	if (entity.getEntityType() == "villager" && player.getSquaredDistanceTo(entity) < 5) {
+		player.interactWithEntity(entity);
+	}
+}
+```
+
+### `Player.getLookingAtEntity()`
+
+- This gets the entity that the player is currently looking at
+- Returns - Entity / Null: the entity that the player is currently looking at, can be Null if there is no Entity
+- Example: `player.getLookingAtEntity();`
 
 ### `Player.tradeIndex(index)`
 
+- This allows you to trade with a villager at a certain index
+- Parameter - Number: the index of the trade you want to trade
+- Throws: `"Not in merchant gui"`
+- Example: `player.tradeIndex(2);`
+
 ### `Player.getIndexOfTradeItem(itemStack)`
+
+- This gets the index of an ItemStack in a villagers trade list
+- Parameter - ItemStack: the ItemStack that you want the index of
+- Returns - Number / Null: the index of the trade, can return null if the villager doesn't have the trade
+- Throws: `"Not in merchant gui"` 
 
 ### `Player.getTradeItemForIndex(index)`
 
+- This gets an ItemStack of an index in a villagers trade list
+- Parameter - Number: the index of the trade you want the ItemStack for
+- Returns ItemStack: the ItemStack at the index
+- Throws: `"That trade is out of bounds"` or `"Not in merchant gui"`
+
 ### `Player.doesVillageHaveTrade(itemStack)`
+
+- This checks whether a villager has a trade or not
+- Parameter - ItemStack: the ItemStack that you want to check
+- Returns - Boolean: whether the villager has a trade for that ItemStack
+- Throws: `"Not in merchant gui"` or `"That trade is out of bounds"`
+- Example: `player.doesVillagerHaveTrade(client.itemFromString("diamond_pickaxe"));`
 
 ### `Player.isTradeDisabled(index)`
 
+- This checks whether a villager's trade is disabled
+- Parameter - Number: the index of the trade you want to check
+- Returns - Boolean: whether the trade is disabled
+- Throws: `"Not in merchant gui"` or `"That trade is out of bounds"`
+- Example: `player.isTradeDisabled(4);`
+
 ### `Player.getPriceForIndex(index)`
+
+- This gets the price of the trade at an index
+- Parameter - Number: the index of the trade
+- Returns - Number: the price of the trade
+- Throws: `"Not in merchant gui"` or `"That trade is out of bounds"`
+- Example: `player.getPriceForIndex(1);`
 
 ## World Member Functions
 
