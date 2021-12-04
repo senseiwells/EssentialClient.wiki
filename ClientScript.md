@@ -124,7 +124,7 @@ client = getMinecraftClient();
 - Example: 
 ```kt
 client.addGameEvent("onClientTick", fun() { 
-	client.getPlayer().message("client tick"); 
+    client.getPlayer().message("client tick"); 
 });
 ```
 
@@ -148,8 +148,8 @@ client.addGameEvent("onClientTick", fun() {
 - Example:
 ```kt
 client.addCommand("mycommand", [
-	["foo", "bar"],	// Argument 1
-	["1", "2", "3"]	// Argument 2... etc.
+    ["foo", "bar"],	// Argument 1
+    ["1", "2", "3"]	// Argument 2... etc.
 ]);
 ```
 
@@ -689,10 +689,10 @@ player = client.getPlayer();
 oakItem = client.itemFromString("oak_planks");
 airItem = client.itemFromString("air");
 player.craft([
-	oakItem, oakItem, oakItem,
-	oakItem, airItem, oakItem,
-	oakItem, oakItem, oakItem
-	// Chest crafting recipe
+    oakItem, oakItem, oakItem,
+    oakItem, airItem, oakItem,
+    oakItem, oakItem, oakItem
+    // Chest crafting recipe
 ]);
 ```
 
@@ -714,24 +714,24 @@ player.craft([
 ```kt
 // Enchant a pickaxe with mending
 player.anvil(
-	// Predicate for pick
-	fun(item) {
-		// We want a netherite pickaxe without mending
-		if (item.getItemId() == "netherite_pickaxe") {
-			hasMending = item.getEnchantments().getKeys().contains("mending");
-			return !hasMending;
-		}
-		return false;
-	},
-	// Predicate for book
-	fun(item) {
-		// We want a book with mending
-		if (item.getItemId() == "enchanted_book") {
-			hasMending = item.getEnchantments().getKeys().contains("mending");
-			return hasMending;
-		}
-		return false;
-	}
+    // Predicate for pick
+    fun(item) {
+        // We want a netherite pickaxe without mending
+        if (item.getItemId() == "netherite_pickaxe") {
+            hasMending = item.getEnchantments().getKeys().contains("mending");
+            return !hasMending;
+        }
+        return false;
+    },
+    // Predicate for book
+    fun(item) {
+        // We want a book with mending
+        if (item.getItemId() == "enchanted_book") {
+            hasMending = item.getEnchantments().getKeys().contains("mending");
+            return hasMending;
+        }
+        return false;
+    }
 );
 ```
 
@@ -745,10 +745,10 @@ player.anvil(
 ```kt
 // Rename any shulker box
 player.anvil("Rocket Box",
-	fun(item) {
-		isShulker = item.getItemId().containsString("shulker_box"));
-		return isShulker;
-	}
+    fun(item) {
+        isShulker = item.getItemId().containsString("shulker_box"));
+        return isShulker;
+    }
 );
 ```
 
@@ -766,9 +766,9 @@ player.anvil("Rocket Box",
 ```kt
 allEntities = client.getWorld().getAllEntities();
 foreach (entity : allEntities) {
-	if (entity.getEntityType() == "villager" && player.getSquaredDistanceTo(entity) < 5) {
-		player.interactWithEntity(entity);
-	}
+    if (entity.getEntityType() == "villager" && player.getSquaredDistanceTo(entity) < 5) {
+        player.interactWithEntity(entity);
+    }
 }
 ```
 
@@ -827,141 +827,575 @@ foreach (entity : allEntities) {
 
 These are functions that can be applied to Worlds
 
+```kt
+client = getMinecraftClient();
+world = client.getWorld();
+```
+
 ### `World.getBlockAt(x, y, z)`
+
+- This gets the Block in a World at set coordinates
+- Parameters - Number, Number, Number: x position, y position, z position
+- Returns - Block: the block at that position
+- Example: `world.getBlockAt(0, 100, 0);`
 
 ### `World.getAllEntities()`
 
+- This gets all of the Entities in a World
+- Returns - List: a list of all the Entities in a World
+- Example: `world.getAllEntities();`
+
 ### `World.getEntityFromId(entityId)`
+
+- This gets an Entity from an entityId
+- Parameter - Number: an entityId
+- Returns - Entity / Null: the Entity from the entityId, if no entity exists under that Id then it returns Null
+- Example: `world.getEntityFromId(12);`
 
 ### `World.getOtherPlayer(playerName)`
 
+- This gets a OtherPlayer from their username
+- Parameter - String: the player's username
+- Returns - OtherPlayer / Null: the OtherPlayer under the playerName, if the OtherPlayer doesn't exist then it will return Null
+- Example: `world.getOtherPlayer("senseiwells");`
+
 ### `World.getAllOtherPlayers()`
+
+- This will get all OtherPlayers in the world
+- Returns - List: a list of all OtherPlayers
+- Example: `world.getAllOtherPlayers();`
 
 ### `World.getClosestPlayer(entity, maxDistance)`
 
+- This will get the closest player to another entity in the world
+- Parameters - Entity, Number: the entity you want to check from, the max distance you want to check (in blocks)
+- Returns - OtherPlayer / Player / Null: it will get the closest player, if it's the main player it will return Player, if there are no players it can return Null
+- Example: `world.getClosestPlayer(client.getPlayer(), 20);`
+
 ### `World.getDimensionName()`
+
+- This will get the dimension name of the world
+- Returns - String: the dimension name
+	- Example: `"overworld"`, `"the_nether"`, `"the_end"`
+- Example: `world.getDimensionName();`
 
 ### `World.isRaining()`
 
+- This will check whether it is raining in the world
+- Returns - Boolean: whether it is raining
+- Example: `world.isRaining();`
+
 ### `World.isThundering()`
+
+- This will check whether it is thundering in the world
+- Returns - Boolean: whether it is thundering 
+- Example: `world.isThundering();`
 
 ### `World.getTimeOfDay()`
 
+- This will get the time of day 
+- Returns - Number: the time of day (0 - 23999)
+- Example: `world.getTimeOfDay();`
+
 ### `World.renderParticle(particleName, x, y, z)`
+
+- This will render a partilce in the world
+- Parameters - String, Number, Number, Number: the name of the particle, x position, y position, z position
+- Throws: `"Particle Invalid"` or `"Invalid identifier name"`
+- Example: `world.renderParticle("end_rod", 0, 100, 0);`
 
 ### `World.setGhostBlock(block, x, y ,z)`
 
+- **This function is deprecated, this is a dangerous function be careful with how you use it...**
+- This sets a ghost block in the world
+- Parameters - Block, Number, Number, Number: the block you want to set, x position, y position, z position
+- Example: `world.setGhostBlock(client.blockFromString("bedrock"), 0, 100, 0);`
+
 ### `World.spawnGhostEntity(entity, x, y, z, yaw, pitch, bodyYaw)`
 
+- This spawns a ghost entity in the world
+- Parameters - Entity, Number, Number, Number, Number, Number: the entity you want to spawn, x position, y position, z position, head yaw (changes looking direction), pitch, body yaw (changes body direction)
+- Returns - Number / Null: the ghost entity's id, if the spawn was unsuccessful it will return Null
+- Example: 
+```kt
+pig = client.entityFromString("pig");
+entityId = world.spawnGhostEntity(pig, 0, 100, 0, 80, 10, 80);
+```
+
 ### `World.removeGhostEntity(entityId)`
+
+- This removes a ghost entity in the world
+- Parameter - Number: the entityId of the ghost entity you want to remove
+- Throws: `"No such fake entity exists"`
+- Example:
+```kt
+pig = client.entityFromString("pig");
+entityId = world.spawnGhostEntity(pig, 0, 100, 0, 80, 10, 80);
+sleep(1000);
+world.removeGhostEntity(entityId);
+```
 
 ## ItemStack Member Functions
 
 These are functions that can be applied to all ItemStacks
 
+```kt
+client = getMinecraftClient();
+itemStack = client.itemFromString("grass_block");
+```
+
 ### `ItemStack.getItemId()`
+
+- This gets the item id (name) of the ItemStack
+- Returns - String: the id of the ItemStack
+	- Example: `"grass_block"`, `"diamond_pickaxe"`
+- Example: `itemStack.getItemId();`
 
 ### `ItemStack.getCount()`
 
+- This gets the number of items in the stack
+- Returns - Number: the amount of items in the stack
+- Example: `itemStack.getCount();`
+
 ### `ItemStack.getDurability()`
+
+- This gets the durability of the ItemStack
+- Returns - Number: the durability, this will return 0 if it doesn't have durability
+- Example: `itemStack.getDurability();`
 
 ### `ItemStack.getMaxDurability()`
 
+- This gets the maximum possible durability for that ItemStack
+- Returns - Number: the max durability
+- Example: `itemStack.getMaxDurability();`
+
 ### `ItemStack.getEnchantments()`
+
+- This gets the enchantments of an ItemStack
+- Returns - Map: a map of the enchantments and there levels (String : Number), will return an empty map if there are no enchantments
+	- Example: `{"mending" : 1, "unbreaking" : 2}`
+- Example: `itemStack.getEnchantments();`
 
 ### `ItemStack.isBlockItem()`
 
+- This checks if the item is a block item (can be placed as a block)
+- Returns - Boolean: whether it is a block item
+- Example: `itemStack.isBlockItem();`
+
 ### `ItemStack.asBlock()`
+
+- This gets the Block from an ItemStack
+- Returns - Block: the block of the ItemStack
+- Throws: `"Item cannot be converted to block"`
+- Example: `itemStack.asBlock();`
 
 ### `ItemStack.isStackable()`
 
+- This checks whether the ItemStack is stackable
+- Returns - Boolean: whether it's stackable
+- Example: `itemStack.isStackable();`
+
 ### `ItemStack.getMaxCount()`
+
+- This gets the maximum stack count that ItemStack can hold
+- Returns - Number: the max count
+- Example: `itemStack.getMaxCount();`
 
 ### `ItemStack.getItemName()`
 
+- This gets the custom name for the ItemStack
+- Returns - String: the custom name
+- Example: `itemStack.getItemName();`
+
 ### `ItemStack.isNbtEqual(otherItemStack)`
+
+- This checks whether the NBT tags of an ItemStack is equal to another
+- Returns - Boolean: whether the NBT is equal
+- Example: `itemStack.isNbtEqual(client.itemFromString("grass_block"));`
 
 ## Block Member Functions
 
 These are functions that can be applied to all Blocks
 
+```kt
+client = getMinecraftClient();
+block = client.blockFromString("grass_block");
+```
+
 ### `Block.getBlockId()`
+
+- This gets the block id (name) of the Block
+- Returns - String: the id of the Block
+	- Example: `"grass_block"`, `"diamond_block"`
+- Example: `block.getBlockId();`
 
 ### `Block.isBlockEntity()`
 
+- This checks whether the block is a block entity
+- Returns - Boolean: whether it is a block entity
+- Example: `block.isBlockEntity();`
+
 ### `Block.isTransparent()`
+
+- This checks if the block is transparent
+- Returns - Boolean: whether the block is transparent
+- Example: `block.isTransparent();`
 
 ### `Block.asItemStack()`
 
-### `Block.getBlockResistance()`
+- This gets the ItemStack representation of the block
+- Returns - ItemStack: the ItemStack representation of the block
+- Example: `block.asItemStack();`
+
+### `Block.getBlastResistance()`
+
+- This gets the Blocks blast resistance
+- Returns - Number: the blast resistance of the block
+- Example: `block.getBlastResistance();`
 
 ### `Block.getBlockProperties()`
+
+- This gets the block properties of the Block
+- Returns - Map: map of properties, empty map if there are no properties
+	- Example: `{"waterlogged" : "true", "age" : "25", "type" : "double"}`
+- Example: `block.getBlockProperties();`
 
 ## Screen Member Functions
 
 These are functions that can be applied to Screens
 
+```kt
+client = getMinecraftClient();
+player = client.getPlayer();
+screen = player.getCurrentScreen();
+```
+
 ### `Screen.getScreenName()`
+
+- This gets the Screen's name
+- Returns - String: the screen's name
+	- Examples: `"Anvil"`, `"Furnace"`, `"Credits"`, `"Merchant"`
+- Throws: `"Screen was null"`
+- Example: `screen.getScreenName();`
 
 ### `Screen.getTitle()`
 
+- This gets the Screen's title
+- Returns - String: the screen's title
+	- Example: `"Crafting"`, `"Ender Chest"`, `"Cleric"`
+- Throws: `"Screen was null"`
+- Example: `screen.getTitle();`
 
 ## Events
 
+All events are registered using the `addGameEvent(...)` function, here's an example: 
+
+```kt
+getMinecraftClient().addGameEvent(eventName, fun(anyParameters) {
+    // Code
+}); 
+```
+
 ### `onClientTick`
+
+- This event gets called every tick
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onClientTick", fun() {
+    // Code
+}); 
+```
 
 ### `onHealthUpdate`
 
+- This event gets called when the player's health get's updated
+- Parsed Parameter - Number: the Player's health
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onHealthUpdate", fun(health) {
+    // Code
+}); 
+```
+
 ### `onTotem`
+
+- This event gets called when a totem gets activated
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onTotem", fun() {
+    // Code
+}); 
+```
 
 ### `onAttack`
 
+- This event gets called when the Player attacks
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onAttack", fun() {
+    // Code
+}); 
+```
+
 ### `onUse`
+
+- This event gets called when the Player uses
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onUse", fun() {
+    // Code
+}); 
+```
 
 ### `onPickBlock`
 
+- This event gets called when you pick block
+- Parsed Parameter - ItemStack: the ItemStack that is being picked
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onPickBlock", fun(item) {
+    // Code
+}); 
+```
+
 ### `onCloseScreen`
+
+- This event gets called when a screen is closed 
+- Parsed Parameter - Screen: the Screen that is being closed
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onCloseScreen", fun(screen) {
+    // Code
+}); 
+```
 
 ### `onOpenScreen`
 
+- This event gets called when a screen is opened
+- Parsed Parameter - Screen: the screen being opened
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onOpenScreen", fun(screen) {
+    // Code
+}); 
+```
+
 ### `onCommand`
+
+- This event gets called when a command is executed
+- Parsed Parameters - String, List: the name of the command, list of following arguments
+	- Example: `"myCommand", ["foo", "2"]`
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onCommand", fun(command, arguments) {
+    // Code
+}); 
+```
 
 ### `onKeyPress`
 
+- This event gets called when a key is pressed
+- Parsed Parameter - String: the key being pressed
+	- Example: `"left_control"`, `"w"`, `"tab"`, `"f4"`
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onKeyPress", fun(key) {
+    // Code
+}); 
+```
+
 ### `onKeyRelease`
+
+- This event is called when a key is released
+- Parsed Parameter - String: the key being released
+	- Example: `"left_control"`, `"w"`, `"tab"`, `"f4"`
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onKeyRelease", fun(key) {
+    // Code
+}); 
+```
 
 ### `onPickUpItem`
 
+- This event is called when the Player picks up an item
+- Parsed Parameter - ItemStack: the ItemStack that is being picked up
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onPickUpItem", fun(item) {
+    // Code
+}); 
+```
+
 ### `onDeath`
+
+- This event gets called when the Player dies
+- Parsed Parameters - Entity, String: the entity that killed you (can be Null), the damage source
+	- Example (damage source): `"starve"`, `"fall"`, `"generic"`
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onDeath", fun(entity, source) {
+    // Code
+}); 
+```
 
 ### `onRespawn`
 
+- This event gets called when the Player respawns
+- Parsed Parameter - Player: the new respawned Player 
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onRespawn", fun(newPlayer) {
+    // Code
+}); 
+```
+
 ### `onDropItem`
+
+- This event gets called when the Player drops items
+- Parsed Parameter - ItemStack: the ItemStack that is being dropped
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onDropItem", fun(item) {
+    // Code
+}); 
+```
 
 ### `onEat`
 
+- This event gets called when you eat
+- Parsed Parameter - ItemStack: the ItemStack being eaten
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onEat", fun(item) {
+    // Code
+}); 
+```
+
 ### `onInteractItem`
+
+- This event gets called when you interact with an item
+- Parsed Parameter - ItemStack: the ItemStack that is being interacted with
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onInteractItem", fun(item) {
+    // Code
+}); 
+```
 
 ### `onInteractBlock`
 
+- This event gets called when you interact with a block
+- Parsed Parameter - Block: the Block that is being interacted with
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onInteractBlock", fun(block) {
+    // Code
+}); 
+```
+
 ### `onInteractEntity`
+
+- This event gets called when you interact with an entity
+- Parsed Parameter - Entity: the Entity that is being interacted with
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onInteractEntity", fun(entity) {
+    // Code
+}); 
+```
 
 ### `onSendMessage`
 
+- This event gets called when you send a message
+- Parsed Parameter - String: the message being sent
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onSendMessage", fun(message) {
+    // Code
+}); 
+```
+
 ### `onReceiveMessage`
+
+- This event gets called when you receive a message
+- Parsed Parameter - String: the message being received
+	- Example: `"<senseiwells> o/"`
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onReceiveMessage", fun(message) {
+    // Code
+}); 
+```
 
 ### `onGamemodeChange`
 
+- This event gets called when you change gamemode
+- Parsed Parameter - String: the name of the gamemode
+	- Examples: `"survival"`, `"creative"`
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onGamemodeChange", fun(gamemode) {
+    // Code
+}); 
+```
+
 ### `onClickSlot`
+
+- This event gets called when you click on a slot
+- Parsed Parameter - Number: the slot number being clicked
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onClickSlot", fun(slotNum) {
+    // Code
+}); 
+```
 
 ### `onBlockBroken`
 
+- This event gets called when you break a block
+- Pareed Parameters - Block, Number, Number, Number: the block being broken, x position, y position, z position
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onBlockBroken", fun(block, x, y, z) {
+    // Code
+}); 
+```
+
 ### `onDimensionChange`
+
+- This event gets called for when you change dimensions
+- Parsed Parameter - World: the new world you are joining
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onDimensionChange", fun(newWorld) {
+    // Code
+}); 
+```
 
 ### `onPlayerJoin`
 
+- This event gets called when another player joins
+- Parsed Parameter - String: the name of the player
+	- Example: `"sensewells"`
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onPlayerJoin", fun(playerName) {
+    // Code
+}); 
+```
+
 ### `onPlayerLeave`
 
+- This event gets called when another player leaves
+- Parsed Parameter - String: the name of the player
+	- Example: `"sensewells"`
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onPlayerLeave", fun(playerName) {
+    // Code
+}); 
+```
 
 ## Example Code
 
