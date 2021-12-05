@@ -219,6 +219,15 @@ client.addCommand("mycommand", [
 	- Example: `"C:\Users\acer\AppData\Roaming\.minecraft\config\EssentialClient\Scripts"`
 - Example: `client.getScriptsPath();`
 
+### `MinecraftClient.importUtils(util)`
+
+- This allows you to import a map of functions from built in utils, see [here](https://github.com/senseiwells/EssentialClient/wiki/ClientScript---Example-Code#here-are-some-built-in-utils) for the built in utils
+- Parameter - String: the name of the util you want to import
+- Returns - Map: a map of name of value and value, can return numbers or functions
+	- Example: `{"concat" : fun(s1, s2) { return s1 + s2 }, "pi" : 3.14159}`
+- Throws: `"That util does not exist"`, `"Failed to run Util file"`, `"Invalid identifier name"`
+- Example: `stringUtils = client.importUtils("StringUtils");`
+
 ### `MinecraftClient.setEssentialClientRule(ruleName, value)`
 
 - This sets the value of an EssentialClient Rule
