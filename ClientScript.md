@@ -184,7 +184,7 @@ client.addCommand("mycommand", [
 - This allows you to play a sound around the player
 - Parameters - String, Number, Number: the name of the sound you want to play (list of sounds [here]()), the volume of the sound, the pitch of the sound
 - Throws: `"Invalid identifier name"`
-- Example: `client.playSound("entity.lightning_bolt.thunder");`
+- Example: `client.playSound("entity.lightning_bolt.thunder", 1, 1);`
 
 ### `MinecraftClient.clearChat()`
 
