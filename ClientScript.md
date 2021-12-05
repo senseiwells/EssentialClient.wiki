@@ -14,7 +14,7 @@ macros, and without having to create a whole mod for simple tasks.
 ## How do you use it?
 
 You must have [EssentialClient](https://github.com/senseiwells/EssentialClient) installed, then after you have booted the
-game, you can navigate to the Essential Client Menu. Once you have opened this menu there will be an option to open your script file (in the bottom right), this will open a prompt asking you what program to open the file with, open it with any text editor (Visual Studio Code has syntax [highlighting support](https://cdn.discordapp.com/attachments/559400132710236160/902875232640061470/arucas.zip)). You can also
+game, you can navigate to the Essential Client Menu. Once you have opened this menu there will be an option to open your script file (in the bottom right), this will open a prompt asking you what program to open the file with, open it with any text editor (Visual Studio Code has syntax highlighting support, you can find this extension on my discord server). You can also
 change the current Script file that you open, and run by changing the `clientScriptFilename` in the Client Rules Menu.
 ClientScripts are stored in `.minecraft/config/EssentialClient/Scripts`.
 
@@ -92,7 +92,7 @@ client = getMinecraftClient();
 
 ### `MinecraftClient.itemFromString(itemName)`
 
-- This gets an ItemStack from a string name
+- This gets an ItemStack from a string name, you can find all itemNames on [Joa's Item Property Encyclopedia](https://joakimthorsen.github.io/MCPropertyEncyclopedia/items.html)
 - Parameter - String: the name of the item
 - Returns - ItemStack: the itemstack representation of the string
 - Throws: `"Invalid identifier name"`
@@ -100,7 +100,7 @@ client = getMinecraftClient();
 
 ### `MinecraftClient.blockFromString(blockName)`  
 
-- This gets an Block from a string name
+- This gets an Block from a string name, you can find all blockNames on [Joa's Item Property Encyclopedia](https://joakimthorsen.github.io/MCPropertyEncyclopedia/items.html)
 - Parameter - String: the name of the block
 - Returns - Block: the block representation of the string
 - Throws: `"Invalid identifier name"`
@@ -108,7 +108,7 @@ client = getMinecraftClient();
 
 ### `MinecraftClient.entityFromString(entityName)`
 
-- Tgus gets an Entity from a string name
+- Tgus gets an Entity from a string name, you can find all entityNames on [Joa's Entity Property Encyclopedia](https://joakimthorsen.github.io/MCPropertyEncyclopedia/entities.html)
 - Parameter - String: the entity representation
 - Returns - Entity: the entity representation of the string
 - Throws: `"Invalid identifier name"`
@@ -182,7 +182,7 @@ client.addCommand("mycommand", [
 ### `MinecraftClient.playSound(soundName, volume, pitch)`
 
 - This allows you to play a sound around the player
-- Parameters - String, Number, Number: the name of the sound you want to play (list of sounds [here]()), the volume of the sound, the pitch of the sound
+- Parameters - String, Number, Number: the name of the sound you want to play (list of sounds [here](https://minecraft.fandom.com/wiki/Sounds.json#Sound_events), click [show] for Java edition values, all valid sounds are in the far left column), the volume of the sound, the pitch of the sound
 - Throws: `"Invalid identifier name"`
 - Example: `client.playSound("entity.lightning_bolt.thunder", 1, 1);`
 
@@ -368,18 +368,19 @@ posZ = posList.get(2);
 
 - This gets the entity's current dimension
 - Returns - String: the dimension
+	- Examples: `"overworld"`, `"the_nether"`, `"the_end"`
 - Example: `entity.getDimension();`
 
 ### `Entity.getBiome()`
 
-- This gets the entity's current main biome, this doesn't include modifiers (e.g. `"shattered_savanna_plateau"` would return `savanna`)
+- This gets the entity's current biome (a list of all the biome ids can be found [here](https://minecraft.fandom.com/wiki/Java_Edition_data_values#Biomes))
 - Returns - String: the biome
-	- Examples: `extreme_hills`, `savanna`
+	- Examples: `plains`, `tall_birch_hills`
 - Example: `entity.getBiome();`
 
 ### `Entity.getEntityType()`
 
-- This gets the entity's type as a string representation
+- This gets the entity's type as a string representation, you can find all entityNames on [Joa's Entity Property Encyclopedia](https://joakimthorsen.github.io/MCPropertyEncyclopedia/entities.html)
 - Returns - String: the entity type
 	- Examples: `"armor_stand"`, `"item_frame"`, `"pig"`
 - Example: `entity.getEntityType();`
@@ -446,7 +447,7 @@ livingEntity = client.entityFromString("pig");
 
 ### `LivingEntity.getStatusEffects()`
 
-- This gets the LivingEntity's status effects
+- This gets the LivingEntity's status effects, you can find a list of all the ids of status effects [here](https://minecraft.fandom.com/wiki/Java_Edition_data_values#Effects)
 - Returns - List: a list of all the status effects as strings, list can contain Null
 	- Example: `["regeneration", "resistance", "fire_resistance"]`
 - Example: `livingEntity.getStatusEffects();`
@@ -893,13 +894,13 @@ world = client.getWorld();
 
 ### `World.getTimeOfDay()`
 
-- This will get the time of day 
+- This will get the time of day, info on the time of day [here](https://minecraft.fandom.com/wiki/Daylight_cycle)
 - Returns - Number: the time of day (0 - 23999)
 - Example: `world.getTimeOfDay();`
 
 ### `World.renderParticle(particleName, x, y, z)`
 
-- This will render a partilce in the world
+- This will render a partilce in the world, you can find a list of all the particle ids [here](https://minecraft.fandom.com/wiki/Java_Edition_data_values#Particles)
 - Parameters - String, Number, Number, Number: the name of the particle, x position, y position, z position
 - Throws: `"Particle Invalid"` or `"Invalid identifier name"`
 - Example: `world.renderParticle("end_rod", 0, 100, 0);`
@@ -946,7 +947,7 @@ itemStack = client.itemFromString("grass_block");
 
 ### `ItemStack.getItemId()`
 
-- This gets the item id (name) of the ItemStack
+- This gets the item id (name) of the ItemStack, you can find all itemNames on [Joa's Item Property Encyclopedia](https://joakimthorsen.github.io/MCPropertyEncyclopedia/items.html)
 - Returns - String: the id of the ItemStack
 	- Example: `"grass_block"`, `"diamond_pickaxe"`
 - Example: `itemStack.getItemId();`
@@ -971,7 +972,7 @@ itemStack = client.itemFromString("grass_block");
 
 ### `ItemStack.getEnchantments()`
 
-- This gets the enchantments of an ItemStack
+- This gets the enchantments of an ItemStack, you can find a list of all the ids of enchantments [here](https://minecraft.fandom.com/wiki/Java_Edition_data_values#Enchantments)
 - Returns - Map: a map of the enchantments and there levels (String : Number), will return an empty map if there are no enchantments
 	- Example: `{"mending" : 1, "unbreaking" : 2}`
 - Example: `itemStack.getEnchantments();`
@@ -1055,9 +1056,9 @@ block = client.blockFromString("grass_block");
 
 ### `Block.getBlockProperties()`
 
-- This gets the block properties of the Block
+- This gets the block properties of the Block, you can find a list of all block properties [here](https://minecraft.fandom.com/wiki/Java_Edition_data_values#Block_states)
 - Returns - Map: map of properties, empty map if there are no properties
-	- Example: `{"waterlogged" : "true", "age" : "25", "type" : "double"}`
+	- Example: `{"waterlogged" : true, "age" : 25, "type" : "double"}`
 - Example: `block.getBlockProperties();`
 
 ## Screen Member Functions
@@ -1087,6 +1088,10 @@ screen = player.getCurrentScreen();
 - Example: `screen.getTitle();`
 
 
+## Events
+
+Events are on a separate wiki page, see [here](https://github.com/senseiwells/EssentialClient/wiki/ClientScript---Events)
+
 ## Example Code
 
-WIP
+Example Code is on a separate wiki page, see [here](https://github.com/senseiwells/EssentialClient/wiki/ClientScript---Example-Code)
