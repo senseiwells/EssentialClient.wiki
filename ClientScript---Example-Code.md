@@ -4,6 +4,134 @@
 
 <img src="https://cdn.discordapp.com/attachments/474164964924588034/917142082752241684/ezgif.com-gif-maker.gif">
 
+```kt
+client = getMinecraftClient();
+player = client.getPlayer();
+world = client.getWorld();
+
+fun isSlotAir(id) {
+    return player.getItemForSlot(id).getItemId() == "air";
+}
+
+fun getItemsInChest() {
+    if (player.getLookingAtBlock().getBlockId() == "chest") {
+        player.use("once");
+        sleep(200);
+    }
+    if (player.getCurrentScreen() != null) {
+        slot = 0;
+        itemsClicked = 0;
+        while (itemsClicked < 9) {
+            if (slot > 53) {
+                player.say("No more items :(");
+                stop();
+            }
+            if (!isSlotAir(slot)) {
+                player.shiftClickSlot(slot);
+                itemsClicked++;
+            }
+            slot++;
+        }
+        player.closeScreen();
+    }
+    else stop();
+}
+
+fun putInChest() {
+    if (player.getLookingAtBlock().getBlockId() == "chest") {
+        player.use("once");
+        sleep(200);
+    }
+    if (player.getCurrentScreen() != null) {
+        slot = 81;
+        while (slot < 90) {
+            player.shiftClickSlot(slot);
+            slot++;
+        }
+        player.closeScreen();
+    }
+    else stop();
+}
+
+fun hasExactEnchantment(item, wantedEnchantsMap) {
+    enchantMap = item.getEnchantments();
+    if (len(enchantMap) != len(wantedEnchantsMap)) {
+        return false;
+    }
+    wantedEnchants = wantedEnchantsMap.getKeys();
+    foreach (enchant : enchantMap.getKeys()) {
+        if (wantedEnchants.contains(enchant) && wantedEnchantsMap.get(enchant) == enchantMap.get(enchant)) {
+            continue;
+        }
+        return false;
+    }
+    return true;
+}
+
+fun doAnvil(pred1, pred2) {
+    if (player.getLookingAtBlock().getBlockId() == "anvil") {
+        player.use("once");
+        sleep(200);
+    }
+    if (player.getCurrentScreen() != null) {
+        i = 0;
+        while (i < 9) {
+            player.anvil(pred1, pred2);
+            i++;
+        }
+        player.closeScreen();
+    }
+    else stop();
+}
+
+fun isWantedItem(item, itemName, enchantments) {
+    return item.getItemId() == itemName && hasExactEnchantment(item, enchantments);
+}
+
+fun lookAndSleep(yaw, pitch, ms) {
+    player.look(yaw, pitch);
+    sleep(ms);
+}
+
+rows = 0;
+while (rows < 6) {
+    lookAndSleep(160, 30, 50);
+    getItemsInChest();
+    lookAndSleep(-160, 30, 50);
+    getItemsInChest();
+    lookAndSleep(180, 30, 50);
+    doAnvil(
+        fun(item) { return isWantedItem(item, "enchanted_book", {"mending" : 1}); },
+        fun(item) { return isWantedItem(item, "enchanted_book", {"unbreaking" : 3}); }
+    );
+    lookAndSleep(160, 0, 50);
+    getItemsInChest();
+    lookAndSleep(-160, 0, 50);
+    getItemsInChest();
+    lookAndSleep(180, 30, 50);
+    doAnvil(
+        fun(item) { return isWantedItem(item, "enchanted_book", {"efficiency" : 5}); },
+        fun(item) { return isWantedItem(item, "enchanted_book", {"silk_touch" : 1}); }
+    );
+    sleep(50);
+    doAnvil(
+        fun(item) { return isWantedItem(item, "enchanted_book", {"efficiency" : 5, "silk_touch" : 1}); },
+        fun(item) { return isWantedItem(item, "enchanted_book", {"mending" : 1, "unbreaking" : 3}); }
+    );
+    lookAndSleep(-160, -30, 50);
+    getItemsInChest();
+    lookAndSleep(180, 30, 50);
+    doAnvil(
+        fun(item) { return isWantedItem(item, "diamond_pickaxe", {}); },
+        fun(item) { return isWantedItem(item, "enchanted_book", {"efficiency" : 5, "silk_touch" : 1, "mending" : 1, "unbreaking" : 3}); }
+    );
+    lookAndSleep(160, -30, 50);
+    putInChest();
+    
+    rows++;
+}
+```
+
 # Here are some Built-in Utils
 
 ## ListUtils
