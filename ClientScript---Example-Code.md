@@ -2,7 +2,7 @@
 
 ## Anvilling some Pickaxes
 
-<img src="https://cdn.discordapp.com/attachments/474164964924588034/917142082752241684/ezgif.com-gif-maker.gif">
+![](https://cdn.discordapp.com/attachments/474164964924588034/917177281565294592/ezgif.com-gif-maker_1.gif)
 
 ```kt
 client = getMinecraftClient();
