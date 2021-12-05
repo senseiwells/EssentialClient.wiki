@@ -2,7 +2,7 @@
 
 ## Anvilling some Pickaxes
 
-![](https://cdn.discordapp.com/attachments/474164964924588034/917177281565294592/ezgif.com-gif-maker_1.gif)
+![](https://github.com/senseiwells/EssentialClient/blob/master/resources/SpeedyAnvil.gif)
 
 ```kt
 client = getMinecraftClient();
