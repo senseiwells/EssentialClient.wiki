@@ -2,7 +2,7 @@
 
 ## Anvilling some Pickaxes
 
-![](https://cdn.discordapp.com/attachments/474164964924588034/917142082752241684/ezgif.com-gif-maker.gif)
+<img src="https://cdn.discordapp.com/attachments/474164964924588034/917142082752241684/ezgif.com-gif-maker.gif">
 
 # Here are some Built-in Utils
 
