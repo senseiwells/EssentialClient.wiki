@@ -1,6 +1,26 @@
 # Example Code
 
+## Mining Junk
+
+This is a very simple script that throws out all the junk items you don't wank to pick up when you are mining
+
+```kt
+client = getMinecraftClient();
+
+itemsToThrow = ["stone", "dirt", "cobblestone", "gravel"]; // List of item names you want to throw away
+
+while (true) {
+    foreach (itemName : itemsToThrow) {
+        itemStack = client.itemFromString(itemName);
+        client.getPlayer().dropAll(itemStack);
+    }
+    sleep(50); // looping every 50 ms is a bit overkill, you can tone this down
+}
+```
+
 ## Anvilling some Pickaxes
+
+This is a more advanced script that allows you to enchant a double chest of pickaxes fully, for this to work you must have the exact same setup as in this video:
 
 ![](https://github.com/senseiwells/EssentialClient/blob/master/resources/SpeedyAnvil.gif)
 
@@ -88,27 +108,26 @@ fun isWantedItem(item, itemName, enchantments) {
     return item.getItemId() == itemName && hasExactEnchantment(item, enchantments);
 }
 
-fun lookAndSleep(yaw, pitch, ms) {
+fun lookAndSleep(yaw, pitch, ms, func) {
     player.look(yaw, pitch);
     sleep(ms);
+    if (func != null) {
+        func();
+    }
 }
 
 rows = 0;
 while (rows < 6) {
-    lookAndSleep(160, 30, 50);
-    getItemsInChest();
-    lookAndSleep(-160, 30, 50);
-    getItemsInChest();
-    lookAndSleep(180, 30, 50);
+    lookAndSleep(160, 30, 50, getItemsInChest);
+    lookAndSleep(-160, 30, 50, getItemsInChest);
+    lookAndSleep(180, 30, 50, null);
     doAnvil(
         fun(item) { return isWantedItem(item, "enchanted_book", {"mending" : 1}); },
         fun(item) { return isWantedItem(item, "enchanted_book", {"unbreaking" : 3}); }
     );
-    lookAndSleep(160, 0, 50);
-    getItemsInChest();
-    lookAndSleep(-160, 0, 50);
-    getItemsInChest();
-    lookAndSleep(180, 30, 50);
+    lookAndSleep(160, 0, 50, getItemsInChest);
+    lookAndSleep(-160, 0, 50, getItemsInChest);
+    lookAndSleep(180, 30, 50, null);
     doAnvil(
         fun(item) { return isWantedItem(item, "enchanted_book", {"efficiency" : 5}); },
         fun(item) { return isWantedItem(item, "enchanted_book", {"silk_touch" : 1}); }
@@ -118,16 +137,14 @@ while (rows < 6) {
         fun(item) { return isWantedItem(item, "enchanted_book", {"efficiency" : 5, "silk_touch" : 1}); },
         fun(item) { return isWantedItem(item, "enchanted_book", {"mending" : 1, "unbreaking" : 3}); }
     );
-    lookAndSleep(-160, -30, 50);
-    getItemsInChest();
-    lookAndSleep(180, 30, 50);
+    lookAndSleep(-160, -30, 50, getItemsInChest);
+    lookAndSleep(180, 30, 50, null);
     doAnvil(
         fun(item) { return isWantedItem(item, "diamond_pickaxe", {}); },
         fun(item) { return isWantedItem(item, "enchanted_book", {"efficiency" : 5, "silk_touch" : 1, "mending" : 1, "unbreaking" : 3}); }
     );
-    lookAndSleep(160, -30, 50);
-    putInChest();
-    
+    lookAndSleep(160, -30, 50, putInChest);
+
     rows++;
 }
 ```
