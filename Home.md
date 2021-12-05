@@ -60,6 +60,7 @@ Feel free to contribute by adding as many features as you want!
 * [musicTypes](#musictypes)
 * [overrideCreativeWalkSpeed](#overridecreativewalkspeed)
 * [permanentChatHud](#permanentchathud)
+* [quickLockRecipe](#quicklockrecipe)
 * [removeWarnReceivedPassengers](#removewarnreceivedpassengers)
 * [soulSpeedFovMultiplier](#soulspeedfovmultiplier)
 * [stackableShulkerInPlayerInventories](#stackableshulkersinplayerinventories)
@@ -326,6 +327,11 @@ This prevents chat from being cleared, this also prevents chat from being cleare
 * Extra Info:
   * This means you can swap worlds and still have the same chat :)
 
+## quickLockRecipe
+When you middle click a recipe it searches it essentially locking it inplace, middle click empty space or another recipe to change it
+* Type: `Boolean`
+* Default Value: `false`
+
 ## removeWarnReceivedPassengers
 "This removes the 'Received passengers for unknown entity' warning on the client
 * Type: `Boolean`
@@ -334,7 +340,7 @@ This prevents chat from being cleared, this also prevents chat from being cleare
   * This warning just clogs up logs when arround Minecarts
 
   
-##  soulSpeedFovMultiplier
+## soulSpeedFovMultiplier
 
 Determines the percentage of Fov scaling when walking on soil soul or soul sand
 * Type: `Integer`
