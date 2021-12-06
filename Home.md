@@ -15,7 +15,7 @@ This mod is currently supporting 1.16.5 and 1.17.1
 1.18 requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) v0.44.0+ and [Carpet Mod](https://www.curseforge.com/minecraft/mc-mods/carpet) v1.4.56+.
 
 To access the Essential Client menu you must join a world, then it will be accessible to you when you press
-`ESC`, you can enable menu access from the title screen by enabling [essentialClientMainMenu](#essentialclientmainmenu).
+`ESC`, you can enable menu access from the title screen by enabling [essentialClientMainMenu](#essentialclientbutton).
 
 Feel free to contribute by adding as many features as you want!
 
