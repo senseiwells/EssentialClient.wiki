@@ -264,10 +264,10 @@ getMinecraftClient().addGameEvent("onClickSlot", fun(slotNum) {
 ### `onBlockBroken`
 
 - This event gets called when you break a block
-- Pareed Parameters - Block, Number, Number, Number: the block being broken, x position, y position, z position
+- Pareed Parameters - Block: the block being broken
 - Example: 
 ```kt
-getMinecraftClient().addGameEvent("onBlockBroken", fun(block, x, y, z) {
+getMinecraftClient().addGameEvent("onBlockBroken", fun(block) {
     // Code
 }); 
 ```
@@ -303,6 +303,17 @@ getMinecraftClient().addGameEvent("onPlayerJoin", fun(playerName) {
 - Example: 
 ```kt
 getMinecraftClient().addGameEvent("onPlayerLeave", fun(playerName) {
+    // Code
+}); 
+```
+
+### `onFishBite`
+
+- This event gets called when a fish bites on your fishing rod
+- Parsed Parameter - Entity: the fishing bobber entity
+- Example: 
+```kt
+getMinecraftClient().addGameEvent("onFishBite", fun(bobber) {
     // Code
 }); 
 ```
