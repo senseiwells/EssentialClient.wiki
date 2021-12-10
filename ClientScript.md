@@ -1,3 +1,4 @@
+
 # ClientScript
 
 ## What is it?
@@ -44,6 +45,8 @@ ClientScript adds some new variable types for use in Minecraft.
 `Block` - A block in Minecraft
 
 `ItemStack` - An item in Minecraft
+
+`Text` - Strings that can be formatted for Minecraft
 
 `Screen` - A screen instance
 
@@ -108,11 +111,18 @@ client = getMinecraftClient();
 
 ### `MinecraftClient.entityFromString(entityName)`
 
-- Tgus gets an Entity from a string name, you can find all entityNames on [Joa's Entity Property Encyclopedia](https://joakimthorsen.github.io/MCPropertyEncyclopedia/entities.html)
+- This gets an Entity from a string name, you can find all entityNames on [Joa's Entity Property Encyclopedia](https://joakimthorsen.github.io/MCPropertyEncyclopedia/entities.html)
 - Parameter - String: the entity representation
 - Returns - Entity: the entity representation of the string
 - Throws: `"Invalid identifier name"`
 - Example: `client.entityFromString("zombie_villager");`
+
+### `MinecraftClient.textFromString(string)`
+
+- This gets the text representation of a string, text can be formatted with colours and click events for the player to interact with
+- Parameter - String: the string of the text you want
+- Returns - Text: the text representation of the string
+- Example: `client.textFromString("CLICK ME");`
 
 ### `MinecraftClient.addGameEvent(eventName, function)` 
 
@@ -562,6 +572,8 @@ player = client.getPlayer();
 
 These are functions that can be applied to the main Player, Player extends OtherPlayer so Player can run all OtherPlayer (LivingEntity and Entity) functions too
 
+This will be used for all examples:
+
 ```kt
 client = getMinecraftClient();
 player = client.getPlayer();
@@ -602,14 +614,20 @@ player = client.getPlayer();
 ### `Player.message(message)`
 
 - This allows you to send a message to your player, only they will see this
-- Parameter - Value: any value you want to message the player
+- Parameter - Value: any value you want to message the player, if you pass in Text it will be formatted
 - Example: `player.message("Hello!");`
 
 ### `Player.messageActionBar(message)`
 
 - This allows you to set the current message displaying on the action bar
-- Parameter - Value: any value you want to message the player
+- Parameter - Value: any value you want to message the player, if you pass in Text it will be formatted
 - Example: `player.messageActionBar("Hello!");`
+
+### `Player.showTitle(title, subtitle)`
+
+- This allows you to show a title and a subtitle to the player
+- Parameter - Value / Null, Value / Null: any value you want to display to the player, pass null if you don't want to diplay one of them, if you pass in Text it will be formatted
+- Example: `Player.showTitle("WOW", "subtitle");`
 
 ### `Player.openInventory()`
 
@@ -837,6 +855,8 @@ foreach (entity : allEntities) {
 
 These are functions that can be applied to Worlds
 
+This will be used for all examples:
+
 ```kt
 client = getMinecraftClient();
 world = client.getWorld();
@@ -949,6 +969,8 @@ world.removeGhostEntity(entityId);
 
 These are functions that can be applied to all ItemStacks
 
+This will be used for all examples:
+
 ```kt
 client = getMinecraftClient();
 itemStack = client.itemFromString("grass_block");
@@ -1023,9 +1045,18 @@ itemStack = client.itemFromString("grass_block");
 - Returns - Boolean: whether the NBT is equal
 - Example: `itemStack.isNbtEqual(client.itemFromString("grass_block"));`
 
+### `getNbt()`
+
+- This will get a map of the Nbt of the item
+- Returns - Map: a map of all the item Nbt
+	- Example: `{"BlockEntityTag" : {"Items" : [ {"Slot" : 0, "id" : "minecraft:spruce_planks", "Count" : 64} ] } }`
+- Example: `itemStack.getNbt();`
+
 ## Block Member Functions
 
 These are functions that can be applied to all Blocks
+
+This will be used for all examples:
 
 ```kt
 client = getMinecraftClient();
@@ -1070,9 +1101,70 @@ block = client.blockFromString("grass_block");
 	- Example: `{"waterlogged" : true, "age" : 25, "type" : "double"}`
 - Example: `block.getBlockProperties();`
 
+### `hasBlockPosition()`
+
+- This will return whether the block has a block position or not
+- Returns - Boolean: whether the block has a position
+- Example: `block.hasBlockPosition();`
+
+### `getBlockX()`
+
+- This will get the x position of the block
+- Returns - Number / Null: the x position of the block, Null if it doesn't have a position
+- Example: `block.getBlockX();`
+
+### `getBlockY()`
+
+- This will get the y position of the block
+- Returns - Number / Null: the y position of the block, Null if it doesn't have a position
+- Example: `block.getBlockY();`
+
+### `getBlockZ()`
+
+- This will get the z position of the block
+- Returns - Number / Null: the z position of the block, Null if it doesn't have a position
+- Example: `block.getBlockZ();`
+
+## Text Member Functions
+
+These are functions that can be applied to Text
+
+This will be used for all examples:
+
+```kt
+client = getMinecraftClient();
+text = client.textFromString("CLICK ME");
+```
+
+### `Text.formatText(formatting)`
+
+- This allows you to format text for Minecraft, list of formatting names can be found [here](https://minecraft.fandom.com/wiki/Formatting_codes)
+- Parameter - String: the formatting name, it must be the name of the format
+- Returns - Text: the formatted text
+- Throws: `"Invalid formatting: ..."`
+- Example: `text.formatText("DARK_RED").formatText("BOLD");`
+
+### `Text.withClickEvent(event, string)`
+
+- This allows you to style your text with a click event
+- Parameters - String, String: the event name, the value associated with the event
+	- Examples: `"open_url", "https://google.com"`, `"open_file", "C:/Users/user/Desktop/thing.txt"`, `"run_command", "/gamemode creative"`, `"suggest_command", "/gamemode survival"`, `"copy_to_clipboard", "This is your clipboard now :)"`
+- Throws: `"Invalid action: ..."`
+- Returns - Text: the styled text
+- Example: `text.withClickEvent("open_url", "https://youtu.be/dQw4w9WgXcQ");`
+
+### `Text.appendText(otherText)`
+
+- This allows you to append two texts together
+- Parameter - Text: a different text you want to append
+- Returns - Text: the appended text
+- Example: `text.append(client.textFromString(" NOW!"));`
+
 ## Screen Member Functions
 
 These are functions that can be applied to Screens
+
+This will be used for all examples:
 
 ```kt
 client = getMinecraftClient();
