@@ -763,7 +763,7 @@ player.anvil(
 );
 ```
 
-### `Player.anvil(name, predicate)`
+### `Player.anvilRename(name, predicate)`
 
 - This allows you to name an item in an anvil
 - Parameters - String, Function: the name you want to name it to, function determining whether the ItemStack meets a criteria
@@ -772,7 +772,7 @@ player.anvil(
 - Example: 
 ```kt
 // Rename any shulker box
-player.anvil("Rocket Box",
+player.anvilRename("Rocket Box",
     fun(item) {
         isShulker = item.getItemId().containsString("shulker_box"));
         return isShulker;
