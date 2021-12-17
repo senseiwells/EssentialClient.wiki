@@ -1,4 +1,3 @@
-
 # ClientScript
 
 ## What is it?
@@ -49,6 +48,8 @@ ClientScript adds some new variable types for use in Minecraft.
 `Text` - Strings that can be formatted for Minecraft
 
 `Screen` - A screen instance
+
+`FakeInventoryScreen` - A fake inventory screen instance
 
 ## General Minecraft Functions
 
@@ -123,6 +124,14 @@ client = getMinecraftClient();
 - Parameter - String: the string of the text you want
 - Returns - Text: the text representation of the string
 - Example: `client.textFromString("CLICK ME");`
+
+### `MinecraftClient.createFakeScreen(titleName, rows)`
+
+- This will create a fake screen instance
+- Parameter - String, Number: the title of the screen, the number of rows of slots
+- Returns - FakeInvenotryScreen: the fake screen instance
+- Throws: `"Invalid number of rows"`
+- Example: `client.createFakeScreen("Fake", 3);`
 
 ### `MinecraftClient.addGameEvent(eventName, function)` 
 
@@ -222,6 +231,12 @@ client.addCommand("mycommand", [
 - Throws: `"Failed to get server name"`
 - Example: `client.getServerName();`
 
+### `MinecraftClient.getPing()`
+
+- This gets your current ping to the server
+- Returns - Number: your ping in ms
+- Example: `client.getPing();`
+
 ### `MinecraftClient.getScriptsPath()`
 
 - This gets the script path, where all other scripts are stored.
@@ -262,6 +277,13 @@ client.setEssentialClientRule("customClientCape", "Minecon 2011");
 - Parameter - String: the name of the rule you want to get the value of
 - Throws: `"Invalid ClientRule name"`
 - Example: `client.getEssentialClientValue("overrideCreativeWalkSpeed");`
+
+### `MinecraftClient.stripFormatting(string)`
+
+- This removes all `§` codes from the string
+- Parameter - String: the string you want to string
+- Returns - String: the stripped string
+- Example: `client.stripFormatting("§dHi")`
 
 ## Entity Member Functions
 
@@ -397,12 +419,13 @@ posZ = posList.get(2);
 	- Examples: `plains`, `tall_birch_hills`
 - Example: `entity.getBiome();`
 
-### `Entity.getEntityType()`
+### `Entity.getId()` or ~~`Entity.getEntityId()`~~
 
 - This gets the entity's type as a string representation, you can find all entityNames on [Joa's Entity Property Encyclopedia](https://joakimthorsen.github.io/MCPropertyEncyclopedia/entities.html)
 - Returns - String: the entity type
 	- Examples: `"armor_stand"`, `"item_frame"`, `"pig"`
-- Example: `entity.getEntityType();`
+- Note: this used ot be ~~`Entity.getEntityType()`~~
+- Example: `entity.getId();`
 
 ### `Entity.getAge()`
 
@@ -633,6 +656,17 @@ player = client.getPlayer();
 
 - This opens the player's inventory screen
 - Example: `player.openInventory();`
+
+### `Player.openScreen(screen)`
+
+- This opens a screen for the player
+- Parameter - Screen: any screen that isn't handled server side
+- Throws: `"Opening handled screens is unsafe"`
+- Example: 
+```kt
+fakeScreen = client.createFakeScreen("fake", 1);
+player.openScreen(fakeScreen);
+```
 
 ### `Player.closeScreen()`
 
@@ -976,12 +1010,12 @@ client = getMinecraftClient();
 itemStack = client.itemFromString("grass_block");
 ```
 
-### `ItemStack.getItemId()`
+### `ItemStack.getId()` or ~~`ItemStack.getItemId()`~~
 
 - This gets the item id (name) of the ItemStack, you can find all itemNames on [Joa's Item Property Encyclopedia](https://joakimthorsen.github.io/MCPropertyEncyclopedia/items.html)
 - Returns - String: the id of the ItemStack
 	- Example: `"grass_block"`, `"diamond_pickaxe"`
-- Example: `itemStack.getItemId();`
+- Example: `itemStack.getId();`
 
 ### `ItemStack.getCount()`
 
@@ -1033,24 +1067,40 @@ itemStack = client.itemFromString("grass_block");
 - Returns - Number: the max count
 - Example: `itemStack.getMaxCount();`
 
-### `ItemStack.getItemName()`
+### `ItemStack.getCustomName()` or ~~`ItemStack.getItemName()`~~
 
 - This gets the custom name for the ItemStack
 - Returns - String: the custom name
-- Example: `itemStack.getItemName();`
+- Example: `itemStack.getCustomName();`
 
 ### `ItemStack.isNbtEqual(otherItemStack)`
 
 - This checks whether the NBT tags of an ItemStack is equal to another
+- Parameter - ItemStack: the ItemStack you want to compare
 - Returns - Boolean: whether the NBT is equal
 - Example: `itemStack.isNbtEqual(client.itemFromString("grass_block"));`
 
-### `getNbt()`
+### `ItemStack.getNbt()`
 
 - This will get a map of the Nbt of the item
 - Returns - Map: a map of all the item Nbt
 	- Example: `{"BlockEntityTag" : {"Items" : [ {"Slot" : 0, "id" : "minecraft:spruce_planks", "Count" : 64} ] } }`
 - Example: `itemStack.getNbt();`
+
+### `ItemStack.setCustomName(name)`
+
+- This allows you to set a custom name for an ItemStack
+- Parameter - String / Text: the string you want to set the name as, or the text which allows you to format it
+- Returns - ItemStack: the ItemStack but with the custom name
+- Example: `itemStack.setItemLore("Custom Name!")`
+
+### `ItemStack.setItemLore(textList)`
+
+- This allows you to set lore for an ItemStack
+- Parameter - List: a list of text you want to add, each index in the list will be a new line in the lore
+- Returns - ItemStack: the ItemStack but with the lore
+- Throws: `"List must contain only Text"`
+- Example: `itemStack.setItemLore(client.textFromString("Fancy"))`
 
 ## Block Member Functions
 
@@ -1136,13 +1186,13 @@ client = getMinecraftClient();
 text = client.textFromString("CLICK ME");
 ```
 
-### `Text.formatText(formatting)`
+### `Text.format(formatting)`
 
 - This allows you to format text for Minecraft, list of formatting names can be found [here](https://minecraft.fandom.com/wiki/Formatting_codes)
 - Parameter - String: the formatting name, it must be the name of the format
 - Returns - Text: the formatted text
 - Throws: `"Invalid formatting: ..."`
-- Example: `text.formatText("DARK_RED").formatText("BOLD");`
+- Example: `text.format("DARK_RED").format("BOLD");`
 
 ### `Text.withClickEvent(event, string)`
 
@@ -1153,7 +1203,7 @@ text = client.textFromString("CLICK ME");
 - Returns - Text: the styled text
 - Example: `text.withClickEvent("open_url", "https://youtu.be/dQw4w9WgXcQ");`
 
-### `Text.appendText(otherText)`
+### `Text.append(otherText)`
 
 - This allows you to append two texts together
 - Parameter - Text: a different text you want to append
@@ -1172,13 +1222,13 @@ player = client.getPlayer();
 screen = player.getCurrentScreen();
 ```
 
-### `Screen.getScreenName()`
+### `Screen.getName()` or ~~`Screen.getScreenName()`~~
 
 - This gets the Screen's name
-- Returns - String: the screen's name
+- Returns - String: the screen's name, if you are in the creative menu it will return the name of the tab you are on
 	- Examples: `"Anvil"`, `"Furnace"`, `"Credits"`, `"Merchant"`
 - Throws: `"Screen was null"`
-- Example: `screen.getScreenName();`
+- Example: `screen.getName();`
 
 ### `Screen.getTitle()`
 
@@ -1187,6 +1237,45 @@ screen = player.getCurrentScreen();
 	- Example: `"Crafting"`, `"Ender Chest"`, `"Cleric"`
 - Throws: `"Screen was null"`
 - Example: `screen.getTitle();`
+
+## FakeInventoryScreen Member Functions
+
+These are functions that can be applied to FakeInvenotryScreen , FakeInvenotryScreen extends Screen so FakeInvenotryScreen can run all Screen Member Functions too
+
+This will be used for all examples:
+
+```kt
+client = getMinecraftClient();
+fakeScreen = client.createFakeScreen("example", 3);
+```
+
+### `FakeInventoryScreen.onClick(function)`
+
+- This lets you define what happens when the player clicks inside of this gui
+- Parameter - Function: the function that you want to happen when the player clicks
+	- this functions has Parameters - ItemStack, Number, String: the item that was clicked, the slot that was clicked, and the action
+- Example:
+```kt
+fakeScreen.onClick(fun(item, slot, action) {
+   print("Item: %S, Slot: %s, Action: %s".formatted([item, slot, action]);
+});
+```
+
+### `FakeInventoryScreen.setStackForSlot(slotNum, itemStack)`
+
+- This lets you set the ItemStack for a slot in the FakeScreen
+- Parameters - Number, ItemStack: the slot number, the item you want to put there
+- Example: 
+```kt
+customItem = client.itemFromString("oak_planks").setCustomName("Cool");
+fakeScreen.setStackForSlot(0, customItem);
+```
+
+### `FakeInventoryScreen.getStackForSlot(slotNum)`
+
+- This lets you get the ItemStack that is in a slot
+- Paramter - Number: the slot number
+- Example: `fakeScreen.getStackForSlot(0);`
 
 
 ## Events
