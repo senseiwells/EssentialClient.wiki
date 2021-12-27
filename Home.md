@@ -1,4 +1,3 @@
-
 # EssentialClient
 
 [![Discord](https://badgen.net/discord/online-members/7R9SfktZxH?icon=discord&label=Discord&list=what)](https://discord.gg/7R9SfktZxH)
@@ -12,7 +11,7 @@ This mod is currently supporting 1.16.5, 1.17.1, and 1.18
 
 1.17.1 requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) v0.40.1+ and [Carpet Mod](https://www.curseforge.com/minecraft/mc-mods/carpet) v1.4.44+.
 
-1.18 requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) v0.44.0+ and [Carpet Mod](https://www.curseforge.com/minecraft/mc-mods/carpet) v1.4.56+.
+1.18.1 requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) v0.44.0+ and [Carpet Mod](https://www.curseforge.com/minecraft/mc-mods/carpet) v1.4.56+.
 
 To access the Essential Client menu you must join a world, then it will be accessible to you when you press
 `ESC`, you can enable menu access from the title screen by enabling [essentialClientButton](#essentialclientbutton).
@@ -29,6 +28,7 @@ Feel free to contribute by adding as many features as you want!
 * [autoWalk](#autowalk)
 * [betterAccurateBlockPlacement](#betteraccurateblockplacement)
 * [betterPingDisplay](#betterpingdisplay)
+* [chunkDebugMinimapBackground](#chunkdebugminimapbackground)
 * [clientScriptFileName](#clientscriptfilename)
 * [commandAlternateDimension](#commandalternatedimension)
 * [commandClientNick](#commandclientnick)
@@ -123,6 +123,11 @@ This is the same as accurate block placement in tweakeroo, it allows you to plac
 This will show the ping in milliseconds in the tab list
 * Type: `Boolean`
 * Default Value: `false`
+
+## chunkDebugMinimapBackground
+This toggles whether a background will be rendered for the chunk debug minimap
+* Type: `Boolean`
+* Default Value: `true`
 
 ## clientScriptFilename
 This allows you to choose the file you want to use for your script
@@ -397,9 +402,10 @@ Determines the percentage of Fov scaling when fully submerged in water
 # Other Features
 
 ## carpetClient
-This is the code that was left over from the carpet client 1.15.2 version, this allows you to use a GUI to modify carpet rules instead of having to use commands, this only works in singleplayer.
+CarpetClient allows you to modify Carpet rules with a GUI. This only works if you have carpet installed on the server you are playing on.
 
-You can find more about it on the original github: [here](https://github.com/gnembon/carpet-client)
+## chunkDebug
+ChunkDebug was originally for [CarpetClient 1.12](https://github.com/X-com/CarpetClient). This tool allows you to monitor chunk loading, you must have my [ChunkDebug](https://github.com/senseiwells/ChunkDebug) server side mod also installed on the server (or singleplayer) to be able to use this mod.
 
 ## clientScripts
 This is a mini scripting language that allows you to make simple scripts directly in minecraft without any external programs.
