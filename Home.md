@@ -21,64 +21,25 @@ Feel free to contribute by adding as many features as you want!
 ## Here is a link to my YouTube video about the mod
 [![Image](https://cdn.discordapp.com/attachments/559400132710236160/899739577995108372/EssentialClient480.jpg)](https://youtu.be/lmMkC102T24)
 
-## Index of Client Rules
-* [afkLogout](#afklogout)
-* [announceAFK](#announceafk)
-* [announceAFKMessage](#announceafkmessage)
-* [autoWalk](#autowalk)
-* [betterAccurateBlockPlacement](#betteraccurateblockplacement)
-* [betterPingDisplay](#betterpingdisplay)
-* [chunkDebugMinimapBackground](#chunkdebugminimapbackground)
-* [clientScriptFileName](#clientscriptfilename)
-* [commandAlternateDimension](#commandalternatedimension)
-* [commandClientNick](#commandclientnick)
-* [commandMusic](#commandmusic)
-* [commandPlayerClient](#commandplayerclient)
-* [commandPlayerList](#commandplayerlist)
-* [commandRegion](#commandregion)
-* [commandSuggestorIgnoresSpaces](#commandsuggestorignoresspaces)
-* [commandTravel](#commandtravel)
-* [commandUpdateClient](#commandupdateclient)
-* [customClientCape](#customclientcape)
-* [disableBobViewWhenHurt](#disablebobviewwhenhurt)
-* [disableBossBar](#disablebossbar)
-* [disableFovChangeInWater](#disablefovchangeinwater)
-* [disableHotbarScrolling](#disablehotbarscrolling)
-* [disableJoinLeaveMessages](#disablejoinleavemessages)
-* [disableMapRendering](#disablemaprendering)
-* [disableNarrator](#disablenarrator)
-* [disableNightVisionFlash](#disablenightvisionflash)
-* [disableOpMessages](#disableopmessages)
-* [disableRecipeNotifications](#disablerecipenotifications)
-* [disableTutorialNotifications](#disabletutorialnotifications)
-* [displayRuleType](#displayruletype)
-* [displayTimePlayed](#displaytimeplayed)
-* [enableScriptOnJoin](#enablescriptonjoin)
-* [essentialClientButton](#essentialclientbutton)
-* [highlightLavaSources](#highlightlavasource)
-* [increaseSpectatorScrollSensitivity](#increasespectatorscrollsensitivity)
-* [increaseSpectatorScrollSpeed](#increasespectatorscrollspeed)
-* [missingTools](#missingtools)
-* [musicInterval](#musicinterval)
-* [musicTypes](#musictypes)
-* [overrideCreativeWalkSpeed](#overridecreativewalkspeed)
-* [permanentChatHud](#permanentchathud)
-* [quickLockRecipe](#quicklockrecipe)
-* [removeWarnReceivedPassengers](#removewarnreceivedpassengers)
-* [soulSpeedFovMultiplier](#soulspeedfovmultiplier)
-* [stackableShulkerInPlayerInventories](#stackableshulkersinplayerinventories)
-* [stackableShulkersWithItems](#stackableshulkerswithitems)
-* [switchToTotem](#switchtototem)
-* [toggleTab](#toggletab)
-* [unlockAllRecipesOnJoin](#unlockallrecipesonjoin)
-* [waterFovMultiplier](#waterfovmultiplier)
+# Features
 
-# Index of Other Features:
+## clientScript
+This is a mini scripting language that allows you to make simple scripts directly in minecraft without any external programs.
 
-* [carpetClient](#carpetclient)
-* [clientScripts](#clientscripts)
-* [gameruleScreen](#gamerulescreen)
-* [rebindF3](#rebindf3)
+Documentation and how to use can be found: [here](https://github.com/senseiwells/EssentialClient/wiki/ClientScript)
+
+## chunkDebug
+ChunkDebug allows you to monitor currently loaded chunks in the world. See the [ChunkDebug wiki](https://github.com/senseiwells/ChunkDebug/wiki) for more information.
+
+
+![2021-12-28_00 16 50](https://user-images.githubusercontent.com/66843746/147515139-4c2d4bbb-d8e4-416c-9933-eecc2a957a91.png)
+![2021-12-28_00 17 04](https://user-images.githubusercontent.com/66843746/147515143-7b08b16f-e5de-412e-a31f-b2c7f60af582.png)
+
+## carpetClient
+CarpetClient allows you to modify Carpet rules with a GUI. This only works if you have carpet installed on the server you are playing on.
+
+## gameruleScreen
+This is a GUI that allows you to modify gamerules in singleplayer, it is accessible from the Essential Client menu.
 
 # Client Rules:
 
@@ -342,6 +303,13 @@ This prevents chat from being cleared, this also prevents chat from being cleare
 * Extra Info:
   * This means you can swap worlds and still have the same chat :)
 
+## permanentTime
+This sets the time to a set value and visually the time will not change on the client
+* Type: `Integer`
+* Default Value: `-1`
+* Extra Info:
+	* This works on in-game time, so between 0 - 23999 is an appropriate value
+
 ## quickLockRecipe
 When you middle click a recipe it searches it essentially locking it inplace, middle click empty space or another recipe to change it
 * Type: `Boolean`
@@ -354,7 +322,6 @@ When you middle click a recipe it searches it essentially locking it inplace, mi
 * Extra Info:
   * This warning just clogs up logs when arround Minecarts
 
-  
 ## soulSpeedFovMultiplier
 
 Determines the percentage of Fov scaling when walking on soil soul or soul sand
@@ -398,22 +365,3 @@ Determines the percentage of Fov scaling when fully submerged in water
 
 * Type: `Integer`
 * Default Value: `0`
-
-# Other Features
-
-## carpetClient
-CarpetClient allows you to modify Carpet rules with a GUI. This only works if you have carpet installed on the server you are playing on.
-
-## chunkDebug
-ChunkDebug was originally for [CarpetClient 1.12](https://github.com/X-com/CarpetClient). This tool allows you to monitor chunk loading, you must have my [ChunkDebug](https://github.com/senseiwells/ChunkDebug) server side mod also installed on the server (or singleplayer) to be able to use this mod.
-
-## clientScripts
-This is a mini scripting language that allows you to make simple scripts directly in minecraft without any external programs.
-
-Documentation and how to use can be found: [here](https://github.com/senseiwells/EssentialClient/wiki/ClientScript)
-
-## gameruleScreen
-This is a GUI that allows you to modify gamerules in singleplayer, it is accessible from the Essential Client menu
-
-## rebindF3
-This allows you to rebind the F3 key, the option for this is in controls under "EssentialClient"
