@@ -1,319 +1,379 @@
-
 # Events
 
-Events are triggers for certain events that happen in the game, ClientScript provides a way to hook into these events run your code.  You can register multiple fuctions to an event and they will all get called [[see here]](https://github.com/senseiwells/EssentialClient/wiki/ClientScript#minecraftclientaddgameeventeventname-function) on how to register a function to an event, you also have the ability to remove events in your code [[see here]](https://github.com/senseiwells/EssentialClient/wiki/ClientScript#minecraftclientremovegameeventeventname-eventid). Each event doesn't interact with eachother and will run async (If you have two or more functions registered to an event they will execute at the same time). 
+Events are triggers for certain events that happen in the game. ClientScript provides a way to hook into these triggers to be able to run your code. You can register multiple functions to an event and they will all get called. [See here]() on how to register and unregister events. Each event will run async by default but you are able to run it on the main game thread.
 
-All the current events that are implemented are listed below:
+## Available Events
 
-
-### `onClientTick`
-
-- This event gets called every tick
-- Example: 
+This will be used for examples:
 ```kt
-getMinecraftClient().addGameEvent("onClientTick", fun() {
-    // Code
-}); 
+client = MinecraftClient.getClient();
 ```
 
-### `onHealthUpdate`
+### `"onClientTick"`
 
-- This event gets called when the player's health get's updated
-- Parsed Parameter - Number: the Player's health
-- Example: 
+- This event gets called every client tick
+- Cancellable: false
+- Example:
 ```kt
-getMinecraftClient().addGameEvent("onHealthUpdate", fun(health) {
+onTickEvent = new GameEvent("onClientTick", fun() {
     // Code
-}); 
+});
 ```
 
-### `onTotem`
+### `"onHealthUpdate"`
 
-- This event gets called when a totem gets activated
-- Example: 
+- This event gets called when the player's health is updated
+- Parameter - Number: the players health
+- Cancellable: false
+- Example:
 ```kt
-getMinecraftClient().addGameEvent("onTotem", fun() {
+onHealthEvent = new GameEvent("onHealthUpdate", fun(health) {
     // Code
-}); 
+});
 ```
 
-### `onAttack`
+### `"onTotem"`
 
-- This event gets called when the Player attacks
-- Example: 
+- This event gets called when a totem is used
+- Cancellable: false
+- Example:
 ```kt
-getMinecraftClient().addGameEvent("onAttack", fun() {
+onTotemEvent = new GameEvent("onTotem", fun() {
     // Code
-}); 
+});
 ```
 
-### `onUse`
+### `"onPickBlock"`
 
-- This event gets called when the Player uses
-- Example: 
+- This event gets called when you pick a block (middle click)
+- Parameter - ItemStack: the item you picked
+- Cancellable: false
+- Example:
 ```kt
-getMinecraftClient().addGameEvent("onUse", fun() {
+onPickBlockEvent = new GameEvent("onPickBlock", fun(itemStack) {
     // Code
-}); 
+});
 ```
 
-### `onPickBlock`
+### `"onCloseScreen"`
 
-- This event gets called when you pick block
-- Parsed Parameter - ItemStack: the ItemStack that is being picked
-- Example: 
+- This event gets called when you close a screen
+- Parameter - Screen: the screen you closed
+- Cancellable: false
+- Example:
 ```kt
-getMinecraftClient().addGameEvent("onPickBlock", fun(item) {
+onCloseScreenEvent = new GameEvent("onCloseScreen", fun(screen) {
     // Code
-}); 
+});
 ```
 
-### `onCloseScreen`
+### `"onConnect"`
 
-- This event gets called when a screen is closed 
-- Parsed Parameter - Screen: the Screen that is being closed
-- Example: 
+- This event gets called when you connect to a world
+- Parameter - Player, World: the main player, the current world
+- Cancellable: false
+- Example:
 ```kt
-getMinecraftClient().addGameEvent("onCloseScreen", fun(screen) {
+onConnectEvent = new GameEvent("onConnect", fun(player, world) {
     // Code
-}); 
+});
 ```
 
-### `onOpenScreen`
+### `"onDisconnect"`
 
-- This event gets called when a screen is opened
-- Parsed Parameter - Screen: the screen being opened
-- Example: 
+- This event gets called when you disconnect a world
+- Cancellable: false
+- Example:
 ```kt
-getMinecraftClient().addGameEvent("onOpenScreen", fun(screen) {
+onDisconnectEvent = new GameEvent("onDisconnect", fun() {
     // Code
-}); 
+});
 ```
 
-### `onCommand`
+### ~~`"onCommand"`~~
 
-- This event gets called when a command is executed
-- Parsed Parameters - String, List: the name of the command, list of following arguments
-	- Example: `"myCommand", ["foo", "2"]`
-- Example: 
+- **This event is deprecated and will be removed in a future release**, the old command system has now been replace with the `CommandBuilder`
+- This event gets called when you enter a command
+- Parameter - String, List: the name of the command, the command arguments
+- Cancellable: false
+- Example:
 ```kt
-getMinecraftClient().addGameEvent("onCommand", fun(command, arguments) {
+onCommandEvent = new GameEvent("onCommand", fun(command, args) {
     // Code
-}); 
+});
 ```
 
-### `onKeyPress`
+### `"onOpenScreen"`
 
-- This event gets called when a key is pressed
-- Parsed Parameter - String: the key being pressed
-	- Example: `"left_control"`, `"w"`, `"tab"`, `"f4"`
-- Example: 
+- This event gets called when you open a screen
+- Parameter - Screen: the opened screen
+- Cancellable: false
+- Example:
 ```kt
-getMinecraftClient().addGameEvent("onKeyPress", fun(key) {
+onOpenScreenEvent = new GameEvent("onOpenScreen", fun(screen) {
     // Code
-}); 
+});
 ```
 
-### `onKeyRelease`
+### `"onPickUpItem"`
 
-- This event is called when a key is released
-- Parsed Parameter - String: the key being released
-	- Example: `"left_control"`, `"w"`, `"tab"`, `"f4"`
-- Example: 
+- This event gets called when you pick up an item
+- Parameter - ItemStack: the item you picked up
+- Cancellable: false
+- Example:
 ```kt
-getMinecraftClient().addGameEvent("onKeyRelease", fun(key) {
+onPickUpItemEvent = new GameEvent("onPickUpItem", fun(itemStack) {
     // Code
-}); 
+});
 ```
 
-### `onPickUpItem`
+### `"onFishBite"`
 
-- This event is called when the Player picks up an item
-- Parsed Parameter - ItemStack: the ItemStack that is being picked up
-- Example: 
+- This event gets called when a fish bites your fishing rod
+- Parameter - Entity: the fishing bobber
+- Cancellable: false
+- Example:
 ```kt
-getMinecraftClient().addGameEvent("onPickUpItem", fun(item) {
+onFishBiteEvent = new GameEvent("onFishBite", fun(fishBobber) {
     // Code
-}); 
+});
 ```
 
-### `onDeath`
+### `"onDeath"`
 
-- This event gets called when the Player dies
-- Parsed Parameters - Entity, String: the entity that killed you (can be Null), the damage source
-	- Example (damage source): `"starve"`, `"fall"`, `"generic"`
-- Example: 
+- This event gets called when you die
+- Parameter - Entity / Null, String: the entity that killed you, null if none, the name of the source that killed you
+- Cancellable: false
+- Example:
 ```kt
-getMinecraftClient().addGameEvent("onDeath", fun(entity, source) {
+onDeathEvent = new GameEvent("onDeath", fun(entity, source) {
     // Code
-}); 
+});
 ```
 
-### `onRespawn`
+### `"onRespawn"`
 
-- This event gets called when the Player respawns
-- Parsed Parameter - Player: the new respawned Player 
-- Example: 
+- This event gets called when you respawn
+- Parameter - Player: the new main player
+- Cancellable: false
+- Example:
 ```kt
-getMinecraftClient().addGameEvent("onRespawn", fun(newPlayer) {
+onRespawnEvent = new GameEvent("onRespawn", fun(player) {
     // Code
-}); 
+});
 ```
 
-### `onDropItem`
+### `"onEat"`
 
-- This event gets called when the Player drops items
-- Parsed Parameter - ItemStack: the ItemStack that is being dropped
-- Example: 
+- This event gets called when you eat something
+- Parameter - ItemStack: the item you ate
+- Cancellable: false
+- Example:
 ```kt
-getMinecraftClient().addGameEvent("onDropItem", fun(item) {
+onEatEvent = new GameEvent("onEat", fun(itemStack) {
     // Code
-}); 
+});
 ```
 
-### `onEat`
-
-- This event gets called when you eat
-- Parsed Parameter - ItemStack: the ItemStack being eaten
-- Example: 
-```kt
-getMinecraftClient().addGameEvent("onEat", fun(item) {
-    // Code
-}); 
-```
-
-### `onInteractItem`
-
-- This event gets called when you interact with an item
-- Parsed Parameter - ItemStack: the ItemStack that is being interacted with
-- Example: 
-```kt
-getMinecraftClient().addGameEvent("onInteractItem", fun(item) {
-    // Code
-}); 
-```
-
-### `onInteractBlock`
-
-- This event gets called when you interact with a block
-- Parsed Parameter - Block: the Block that is being interacted with
-- Example: 
-```kt
-getMinecraftClient().addGameEvent("onInteractBlock", fun(block) {
-    // Code
-}); 
-```
-
-### `onInteractEntity`
-
-- This event gets called when you interact with an entity
-- Parsed Parameter - Entity: the Entity that is being interacted with
-- Example: 
-```kt
-getMinecraftClient().addGameEvent("onInteractEntity", fun(entity) {
-    // Code
-}); 
-```
-
-### `onSendMessage`
-
-- This event gets called when you send a message
-- Parsed Parameter - String: the message being sent
-- Example: 
-```kt
-getMinecraftClient().addGameEvent("onSendMessage", fun(message) {
-    // Code
-}); 
-```
-
-### `onReceiveMessage`
-
-- This event gets called when you receive a message
-- Parsed Parameter - String: the message being received
-	- Example: `"<senseiwells> o/"`
-- Example: 
-```kt
-getMinecraftClient().addGameEvent("onReceiveMessage", fun(message) {
-    // Code
-}); 
-```
-
-### `onGamemodeChange`
+### `"onGamemodeChange"`
 
 - This event gets called when you change gamemode
-- Parsed Parameter - String: the name of the gamemode
-	- Examples: `"survival"`, `"creative"`
-- Example: 
+- Parameter - String: the gamemode
+- Cancellable: false
+- Example:
 ```kt
-getMinecraftClient().addGameEvent("onGamemodeChange", fun(gamemode) {
+onGamemodeChangeEvent = new GameEvent("onGamemodeChange", fun(newGamemode) {
     // Code
-}); 
+});
 ```
 
-### `onClickSlot`
-
-- This event gets called when you click on a slot
-- Parsed Parameter - Number: the slot number being clicked
-- Example: 
-```kt
-getMinecraftClient().addGameEvent("onClickSlot", fun(slotNum) {
-    // Code
-}); 
-```
-
-### `onBlockBroken`
+### `"onBlockBroken"`
 
 - This event gets called when you break a block
-- Pareed Parameters - Block: the block being broken
-- Example: 
+- Parameter - Block: the block being broken (contains the position)
+- Cancellable: false
+- Example:
 ```kt
-getMinecraftClient().addGameEvent("onBlockBroken", fun(block) {
+onBlockBrokenEvent = new GameEvent("onBlockBroken", fun(block) {
     // Code
-}); 
+});
 ```
 
-### `onDimensionChange`
+### `"onDimensionChange"`
 
-- This event gets called for when you change dimensions
-- Parsed Parameter - World: the new world you are joining
-- Example: 
+- This event gets called when you change dimension
+- Parameter - World: the new world you are in
+- Cancellable: false
+- Example:
 ```kt
-getMinecraftClient().addGameEvent("onDimensionChange", fun(newWorld) {
+onDimensionChangeEvent = new GameEvent("onDimensionChange", fun(newWorld) {
     // Code
-}); 
+});
 ```
 
-### `onPlayerJoin`
+### `"onPlayerJoin"`
 
-- This event gets called when another player joins
-- Parsed Parameter - String: the name of the player
-	- Example: `"sensewells"`
-- Example: 
+- This event gets called when another player joins the game
+- Parameter - String: the name of the player
+- Cancellable: false
+- Example:
 ```kt
-getMinecraftClient().addGameEvent("onPlayerJoin", fun(playerName) {
+onPlayerJoinEvent = new GameEvent("onPlayerJoin", fun(name) {
     // Code
-}); 
+});
 ```
 
-### `onPlayerLeave`
+### `"onPlayerLeave"`
 
-- This event gets called when another player leaves
-- Parsed Parameter - String: the name of the player
-	- Example: `"sensewells"`
-- Example: 
+- This event gets called when another player leaves the game
+- Parameter - String: the name of the player
+- Cancellable: false
+- Example:
 ```kt
-getMinecraftClient().addGameEvent("onPlayerLeave", fun(playerName) {
+onPlayerLeaveEvent = new GameEvent("onPlayerLeave", fun(name) {
     // Code
-}); 
+});
 ```
 
-### `onFishBite`
+### `"onAttack"`
 
-- This event gets called when a fish bites on your fishing rod
-- Parsed Parameter - Entity: the fishing bobber entity
-- Example: 
+- This event gets called when you attack
+- Cancellable: true
+- Example:
 ```kt
-getMinecraftClient().addGameEvent("onFishBite", fun(bobber) {
+onAttackEvent = new GameEvent("onAttack", fun() {
     // Code
-}); 
+}, true);
 ```
+
+### `"onUse"`
+
+- This event gets called when you use
+- Cancellable: true
+- Example:
+```kt
+onUseEvent = new GameEvent("onUse", fun() {
+    // Code
+}, true);
+```
+
+### `"onKeyPress"`
+
+- This event gets called when you press a key
+- Parameter - String: key you pressed
+- Cancellable: true
+- Example:
+```kt
+onKeyPressEvent = new GameEvent("onKeyPress", fun(key) {
+    // Code
+}, true);
+```
+
+### `"onKeyRelease"`
+
+- This event gets called when you release a key
+- Parameter - String: key you released
+- Cancellable: true
+- Example:
+```kt
+onKeyReleaseEvent = new GameEvent("onKeyRelease", fun(key) {
+    // Code
+}, true);
+```
+
+### `"onDropItem"`
+
+- This event gets called when you drop an item
+- Parameter - ItemStack: the item you dropped
+- Cancellable: true
+- Example:
+```kt
+onDropItemEvent = new GameEvent("onDropItem", fun(itemStack) {
+    // Code
+}, true);
+```
+
+### `"onInteractItem"`
+
+- This event gets called when you iteract with an item
+- Parameter - ItemStack: the itemStack you interacted with
+- Cancellable: true
+- Example:
+```kt
+onInteractItemEvent = new GameEvent("onInteractItem", fun(itemStack) {
+    // Code
+}, true);
+```
+
+### `"onInteractEntity"`
+
+- This event gets called when you interact with an entity
+- Parameter - Entity, ItemStack: the entity you interacted with, the player's hand item
+- Cancellable: true
+- Example:
+```kt
+onInteractEntityEvent = new GameEvent("onInteractEntity", fun(entity, itemStack) {
+    // Code
+}, true);
+```
+
+### `"onSendMessage"`
+
+- This event gets called when you send a message
+- Parameter - String: the message you sent
+- Cancellable: true
+- Example:
+```kt
+onSendMessageEvent = new GameEvent("onSendMessage", fun(message) {
+    // Code
+}, true);
+```
+
+### `"onReceiveMessage"`
+
+- This event gets called when you receive a message
+- Parameter - String: message
+- Cancellable: true
+- Example:
+```kt
+onReceieveMessage = new GameEvent("onReceiveMessage", fun(message) {
+    // Code
+}, true);
+```
+
+### `"onClickSlot"`
+
+- This event gets called when you click a slot
+- Parameter - Number: the slot number
+- Cancellable: true
+- Example:
+```kt
+onClickSlotEvent = new GameEvent("onClickSlot", fun(slotNum) {
+    // Code
+}, true);
+```
+
+### `"onAttackBlock"`
+
+- This event gets called when you attack a block
+- Parameter - Block: the block you attacked (contains pos)
+- Cancellable: true
+- Example:
+```kt
+onAttackBlockEvent = new GameEvent("onAttackBlock", fun(block) {
+    // Code
+}, true);
+```
+
+### `"onAttackEntity"`
+
+- This event gets called when you attack an entity
+- Parameter - Entity: the entity you are attacking
+- Cancellable: true
+- Example:
+```kt
+onAttackEntityEvent = new GameEvent("onAttackEntity", fun(entity) {
+    // Code
+}, true);
+```
+
