@@ -8,7 +8,7 @@
 > 
 > [HardCoded's Syntax Highlighter](https://github.com/Kariaro/ArucasHighlighter/releases)
 > 
-> [ClientScript GitHub Page](https://github.com/senseiwells/clients
+> [ClientScript GitHub Page](https://github.com/senseiwells/clientscript)
 
 ## What is it?
 
