@@ -1,3 +1,4 @@
+
 # EssentialClient
 
 [![Discord](https://badgen.net/discord/online-members/7R9SfktZxH?icon=discord&label=Discord&list=what)](https://discord.gg/7R9SfktZxH)
@@ -90,10 +91,15 @@ This toggles whether a background will be rendered for the chunk debug minimap
 * Type: `Boolean`
 * Default Value: `true`
 
-## clientScriptFilename
-This allows you to choose the file you want to use for your script
-* Type: `String`
-* Default Value: `clientscript`
+## chunkDebugShowUnloadedChunks
+This will display unloaded chunks in ChunkDebug, these will disappear once you refresh or close and reopen the Map
+* Type: `Boolean`
+* Default Value: `false`
+
+## clientScriptAnnouncements
+This announces whether a script has started or finished in chat
+* Type: `Boolean`
+* Default Value: `true`
 
 ## commandAlternateDimension
 This command will give you the coordinates of your position in the alternate dimension (nether or overworld), you can click on the coordinates to teleport there (must have permissions)
@@ -107,6 +113,13 @@ you can also use Mojang formatting, use `&` instead of `§`
 * Default Value: `false`
 * Extra Info:
   * `/clientnick set [playername] [replacementname]`, `/clientnick delete [playername]`, `/clientnick get [playername]`
+
+## commandClientScript
+This allows you download ClientScripts from the [clientscript repo](), as well as run scripts from a command
+* Type: `N/A`
+* Default Value: `true`
+* Extra Info:
+	* `/clientscript run [scriptName] [scriptContent]`, `/clientscript download [category] [scriptName]`
 
 ## commandMusic
 This command allows you to manipulate the current music
@@ -159,6 +172,11 @@ This command will try and download the latest jar of EssentialClient, you will h
 
 ## customClientCape
 This allows you to choose a Minecraft cape to apply to your player. This will only render for **your** client
+* Type: `Cycle`
+* Default Value: `None`
+
+## disableArmourRendering
+This stops armour from rendering on certain selected Entities, you can choose between none, you (only your player), all players, or all entities
 * Type: `Cycle`
 * Default Value: `None`
 
@@ -234,13 +252,6 @@ This will display how long you have had your current client open for in the corn
 * Default Value: `false`
 * Extra Info:
     * Now you can see how much time you've ~~wasted~~ been productive
-
-## enableScriptOnJoin
-This will automatically run your clientscript when you join a world
-* Type: `Boolean`
-* Default Value `false`
-* Extra Info:
-  * This may impact performance while the world is loading
 
 ## essentialClientButton
 This renders the Essential Client Button on the pause menu and the main menu
@@ -341,6 +352,11 @@ This allows for shulkers with items to stack only in your inventory
 * Default Value: `false`
 * Extra Info:
   * This requires [stackableShulkersInPlayerInventories](#stackableshulkersinplayerinventories)
+
+## startSelectedScriptsOnJoin
+This will start all of your selected ClientScripts when you join a world
+* Type: `Boolean`
+* Default Value: `false`
 
 ## switchToTotem
 This will switch to a totem (if you have one), under a set amount of health
