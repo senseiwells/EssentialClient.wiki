@@ -3,12 +3,12 @@
 ## Useful Links
 
 > [Arucas' GitHub Page](https://github.com/senseiwells/Arucas)
-
+> 
 > [Arucas' Wiki Page](https://github.com/senseiwells/Arucas/wiki)
-
+> 
 > [HardCoded's Syntax Highlighter](https://github.com/Kariaro/ArucasHighlighter/releases)
-
-> [ClientScript GitHub Page](https://github.com/senseiwells/clientscript)
+> 
+> [ClientScript GitHub Page](https://github.com/senseiwells/clients
 
 ## What is it?
 
