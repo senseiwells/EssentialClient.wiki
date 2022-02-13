@@ -81,11 +81,6 @@ This is the same as accurate block placement in tweakeroo, it allows you to plac
 * Extra info
 	* This may not work on servers with strong anticheat
 
-## betterPingDisplay
-This will show the ping in milliseconds in the tab list
-* Type: `Boolean`
-* Default Value: `false`
-
 ## chunkDebugMinimapBackground
 This toggles whether a background will be rendered for the chunk debug minimap
 * Type: `Boolean`
