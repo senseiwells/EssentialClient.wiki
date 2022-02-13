@@ -142,11 +142,11 @@ onFishBiteEvent = new GameEvent("onFishBite", fun(fishBobber) {
 ### `"onDeath"`
 
 - This event gets called when you die
-- Parameter - Entity / Null, String: the entity that killed you, null if none, the name of the source that killed you
+- Parameter - Entity / Null, Text: the entity that killed you, null if none, the message that will print
 - Cancellable: false
 - Example:
 ```kt
-onDeathEvent = new GameEvent("onDeath", fun(entity, source) {
+onDeathEvent = new GameEvent("onDeath", fun(entity, message) {
     // Code
 });
 ```
