@@ -165,6 +165,11 @@ This command will try and download the latest jar of EssentialClient, you will h
 * Extra Info:
     * Usage: `/updateclient`
 
+## craftingHax
+When enabled if you hold control and click on a recipe it will drop crafted items, hold shift also to drop stacks of crafted items
+* Type: `Boolean`
+* Default Value: `false`
+
 ## customClientCape
 This allows you to choose a Minecraft cape to apply to your player. This will only render for **your** client
 * Type: `Cycle`
