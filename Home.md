@@ -78,8 +78,15 @@ This will auto walk after you have held your key for set amount of ticks
 This is the same as accurate block placement in tweakeroo, it allows you to place blocks in different orientations when holding a keybind. This does not need server side support, everything is handled on the client
 * Type: `Boolean`
 * Default Value: `false`
-* Extra info
+* Extra info:
 	* This may not work on servers with strong anticheat
+
+## carpetAlwaysSetDefault
+This makes it so whenever you set a carpet rule it automatically sets it to default
+* Type: `Boolean`
+* Default Value: `false`
+* Extra info:
+	* This works both in the Carpet Options GUI and when executing the `/carpet` command
 
 ## chunkDebugMinimapBackground
 This toggles whether a background will be rendered for the chunk debug minimap
@@ -150,13 +157,6 @@ This command allows you to determine the region you are in or the region at set 
 This makes the command suggestor suggest the correct commands even if you type extra spaces
 * Type: `Boolean`
 * Default Value: `false`
-
-## commandTravel
-This command allows you to travel to a set location
-* Type: `Boolean`
-* Default Value: `false`
-* Extra Info:
-  * Usage: `/travel start [x] [y]`, `/travel stop`
 
 ## commandUpdateClient
 This command will try and download the latest jar of EssentialClient, you will have to delete the old one manually and then restart your game
