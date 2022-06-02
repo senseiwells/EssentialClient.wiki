@@ -6,13 +6,13 @@
 
 EssentialClient is a client side only mod originally forked from [Carpet Client for 1.15.2](https://github.com/gnembon/carpet-client) that implements new client side features.
 
-This mod is currently supporting 1.17.1, and 1.18.1  
+This mod is currently supporting 1.17.1, and 1.18.2, and 1.19
   
 1.16.5 requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) v0.35.1+ and [Carpet Mod](https://www.curseforge.com/minecraft/mc-mods/carpet) v1.4.44+.  
   
-1.17.1 requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) v0.40.1+ and [Carpet Mod](https://www.curseforge.com/minecraft/mc-mods/carpet) v1.4.57+.  
+1.17.1 requires [Carpet Mod](https://www.curseforge.com/minecraft/mc-mods/carpet) v1.4.57+.  
   
-1.18.1 requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) v0.44.0+ and [Carpet Mod](https://www.curseforge.com/minecraft/mc-mods/carpet) v1.4.57+.
+1.18.2 requires [Carpet Mod](https://www.curseforge.com/minecraft/mc-mods/carpet) v1.4.69+.
 
 To access the Essential Client menu you must join a world, then it will be accessible to you when you press
 `ESC`, you can enable menu access from the title screen by enabling [essentialClientButton](#essentialclientbutton).
@@ -24,23 +24,29 @@ Feel free to contribute by adding as many features as you want!
 
 # Features
 
-## clientScript
-This is a mini scripting language that allows you to make simple scripts directly in minecraft without any external programs.
+## clientscript
+This feature provides an API for the Minecraft allowing for scripts to be run while playing the game. The API uses Arucas a programming language made by myself.
 
-Documentation and how to use can be found: [here](https://github.com/senseiwells/EssentialClient/wiki/ClientScript)
+Documentation and how to use can be found: [here](https://github.com/senseiwells/clientscript/blob/main/docs/v1.1.5/Full.md)
 
-## chunkDebug
-ChunkDebug allows you to monitor currently loaded chunks in the world. See the [ChunkDebug wiki](https://github.com/senseiwells/ChunkDebug/wiki) for more information.
+![Imgur](https://imgur.com/1aPjhMp.gif)
+
+## ChunkDebug
+ChunkDebug is a useful tool allowing you to monitor currently loaded chunks in the world. See the [ChunkDebug wiki](https://github.com/senseiwells/ChunkDebug/wiki) for more information.
 
 
 ![2021-12-28_00 16 50](https://user-images.githubusercontent.com/66843746/147515139-4c2d4bbb-d8e4-416c-9933-eecc2a957a91.png)
 ![2021-12-28_00 17 04](https://user-images.githubusercontent.com/66843746/147515143-7b08b16f-e5de-412e-a31f-b2c7f60af582.png)
 
-## carpetClient
-CarpetClient allows you to modify Carpet rules with a GUI. This only works if you have carpet installed on the server you are playing on.
+## CarpetClient
+CarpetClient allows you to modify Carpet rules with a GUI. This only works if you have carpet installed on the server you are playing on and you have the appropriate permissions, descriptions of rules are provided through Crec0's rule database which can be found [here](https://carpet-rules.crec.dev/).
 
-## gameruleScreen
-This is a GUI that allows you to modify gamerules in singleplayer, it is accessible from the Essential Client menu.
+![Image](https://cdn.discordapp.com/attachments/967529963106492448/981711993574674432/2022-06-02_01.11.39.png)
+
+## GameruleScreen
+This is a GUI that allows you to modify gamerules in singleplayer, and on servers (with EssentialAddons installed), it is accessible from the Essential Client menu.
+
+![Image](![](https://cdn.discordapp.com/attachments/967529963106492448/981711992995856414/2022-06-02_01.11.56.png)
 
 # Client Rules:
 
@@ -116,20 +122,6 @@ you can also use Mojang formatting, use `&` instead of `§`
 * Extra Info:
   * `/clientnick set [playername] [replacementname]`, `/clientnick delete [playername]`, `/clientnick get [playername]`
 
-## commandClientScript
-This allows you download ClientScripts from the [clientscript repo](), as well as run scripts from a command
-* Type: `N/A`
-* Default Value: `true`
-* Extra Info:
-	* `/clientscript run [scriptName] [scriptContent]`, `/clientscript download [category] [scriptName]`
-
-## commandMusic
-This command allows you to manipulate the current music
-* Type: `Boolean`
-* Default Value: `false`
-* Extra Info:
-  * Usage: `/music skip`, `/music play [musictype]`, `music volume [percent]`
-
 ## commandPlayerClient
 This command allows you to save /player... commands and execute them
 * Type `Boolean`
@@ -158,13 +150,6 @@ This makes the command suggestor suggest the correct commands even if you type e
 * Type: `Boolean`
 * Default Value: `false`
 
-## commandUpdateClient
-This command will try and download the latest jar of EssentialClient, you will have to delete the old one manually and then restart your game
-* Type: `N/A`
-* Default Value: `true`
-* Extra Info:
-    * Usage: `/updateclient`
-
 ## craftingHax
 When enabled if you hold control and click on a recipe it will drop crafted items, hold shift also to drop stacks of crafted items
 * Type: `Boolean`
@@ -190,10 +175,10 @@ This disables boss bars from rendering
 * Type: `Boolean`
 * Default Value: `false`
 * 
-## disableFovChangeInWater
+## waterFovMultiplier
 This stops the FOV changing when you are submerged in water
-* Type: `Boolean`
-* Default Value: `false`
+* Type: `Double`
+* Default Value: `0`
 
 ## disableHotbarScrolling
 This will prevent you from scrolling in your hotbar
@@ -208,7 +193,12 @@ This will prevent join/leave messages from displaying
 * Default Value: `false`
 
 ## disableMapRendering
-This stops all item frames with maps in them from rendering, good for preventing lag around huge maps.
+This stops all item frames with maps in them from rendering, good for preventing lag around huge maps
+* Type: `Boolean`
+* Default Value: `false`
+
+## disableNameTags
+This stops all player's name tags from rendering
 * Type: `Boolean`
 * Default Value: `false`
 
@@ -229,6 +219,11 @@ This will prevent system messages from displaying
 
 ## disableRecipeNotifications
 Disables the recipe toast from showing
+* Type: `Boolean`
+* Default Value: `false`
+
+## disableScreenshotMessage
+Disables the message in chat after you take a screenshot
 * Type: `Boolean`
 * Default Value: `false`
 
@@ -260,8 +255,13 @@ This renders the Essential Client Button on the pause menu and the main menu
 * Extra Info:
   * This may conflict with other mods so you are able to disable this. You can also oppen the menu by setting a keybind.
 
+## forceTitleTextDown
+This forces the minecraft version and Mojang copyright text back down to the bottom if you have essentialClientButton enabled
+* Type: `Boolean`
+* Default Value: `false`
+
 ## highlightLavaSource
-Highlights lava sources, credit to [plusls](https://github.com/plusls) for the original code for this in [their mod](https://github.com/plusls/oh-my-minecraft-client)
+Highlights lava sources, credit to [plusls](https://github.com/plusls) for the original code for this in [their mod](https://github.com/plusls/oh-my-minecraft-client), this requires you to have Fabric API installed.
 * Type: `Boolean`
 * Default Value: `false`
 
@@ -274,31 +274,15 @@ Increases the sensitivity at which you can scroll to go faster in spectator
 
 ## increaseSpectatorScrollSpeed
 Increases the limit at which you can scroll to go faster in spectator
-* Type: `Boolean`
-* Default Value: `false`
-* Extra Info:
-  * You can now go faster than ever before!
-
-## missingTools
-Adds client functionality to missingTools from Carpet for the client
-* Type: `Boolean`
-* Default Value: `false`
-* Extra Info:
-  * This is implemented to fix any desync issues with servers, doesn't work if server doesn't have this rule enabled
-
-## musicInterval
-The amount of ticks between each soundtrack that is played
 * Type: `Integer`
 * Default Value: `0`
 * Extra Info:
-  * 0 = (Vanilla Behaviour) random
+  * You can now go faster than ever before!
 
-## musicTypes
-This allows you to select what music types play
-* Type: `Cycle`
-* Default Value: `Default`
-* Extra Info:
-  * Current Options: `Default`, `Overworld`, `Nether`, `Overworld + Nether`, `End`, `Creative`, `Menu`, `Credits`, and `Any`
+## openScreenshotDirectory
+This makes the screenshot message link open your screenshot directory instead of opening the screenshot itself
+* Type: `Boolean`
+* Default Value: `false`
 
 ## overrideCreativeWalkSpeed
 This allows you to override the vanilla walk speed in creative mode
@@ -358,6 +342,11 @@ This will start all of your selected ClientScripts when you join a world
 * Type: `Boolean`
 * Default Value: `false`
 
+## survivalInventoryInCreative
+This lets you open a survival inventory while you are in creative mode
+* Type: `Boolean`
+* Default Value: `false`
+
 ## switchToTotem
 This will switch to a totem (if you have one), under a set amount of health
 * Type: `Integer`
@@ -371,13 +360,12 @@ This will make tab a toggle instead of a press to activate
 * Default Value: `false`
 
 ## unlockAllRecipesOnJoin
-Unlocks every recipe when joining a world.
+Unlocks every recipe when joining a world
 * Type: `Boolean`
 * Default Value: `false`
 
 ##  waterFovMultiplier
 
 Determines the percentage of Fov scaling when fully submerged in water
-
 * Type: `Integer`
 * Default Value: `0`
