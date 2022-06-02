@@ -46,7 +46,7 @@ CarpetClient allows you to modify Carpet rules with a GUI. This only works if yo
 ## GameruleScreen
 This is a GUI that allows you to modify gamerules in singleplayer, and on servers (with EssentialAddons installed), it is accessible from the Essential Client menu.
 
-![Image](![](https://cdn.discordapp.com/attachments/967529963106492448/981711992995856414/2022-06-02_01.11.56.png)
+![Image](https://cdn.discordapp.com/attachments/967529963106492448/981711992995856414/2022-06-02_01.11.56.png)
 
 # Client Rules:
 
