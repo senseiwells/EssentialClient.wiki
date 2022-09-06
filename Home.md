@@ -6,7 +6,7 @@
 
 EssentialClient is a client side only mod originally forked from [Carpet Client for 1.15.2](https://github.com/gnembon/carpet-client) that implements new client side features.
 
-This mod is currently supporting 1.17.1, and 1.18.2, and 1.19
+This mod is currently supporting 1.17.1, and 1.18.2, and 1.19.3
   
 1.16.5 requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) v0.35.1+ and [Carpet Mod](https://www.curseforge.com/minecraft/mc-mods/carpet) v1.4.44+.  
   
@@ -14,7 +14,7 @@ This mod is currently supporting 1.17.1, and 1.18.2, and 1.19
   
 1.18.2 requires [Carpet Mod](https://www.curseforge.com/minecraft/mc-mods/carpet) v1.4.69+.
 
-1.19.0 requires [Carpet Mod](https://www.curseforge.com/minecraft/mc-mods/carpet) v1.4.78+
+1.19.3 requires [Carpet Mod](https://www.curseforge.com/minecraft/mc-mods/carpet) v1.4.78+
 
 To access the Essential Client menu you must join a world, then it will be accessible to you when you press
 `ESC`, you can enable menu access from the title screen by enabling [essentialClientButton](#essentialclientbutton).
