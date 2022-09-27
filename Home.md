@@ -29,7 +29,7 @@ Feel free to contribute by adding as many features as you want!
 ## clientscript
 This feature provides an API for the Minecraft allowing for scripts to be run while playing the game. The API uses Arucas a programming language made by myself.
 
-Documentation and how to use can be found: [here](https://github.com/senseiwells/clientscript/blob/main/docs/v1.1.5/Full.md)
+Documentation and how to use can be found: [here](https://github.com/senseiwells/EssentialClient/blob/main/docs/Full.md)
 
 ![Imgur](https://imgur.com/1aPjhMp.gif)
 
