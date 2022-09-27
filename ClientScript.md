@@ -14,4 +14,4 @@ Each script can have a dedicated keybind to toggle it on or off.
 
 If you don't want to make your own scripts that's fine, there are people who have already written scripts and who are sharing them. You can download these by navigating to the Client Script screen and in the top right hitting the download button, a list of available scripts will then be displayed for download.
 
-For the full documentation visit here: https://github.com/senseiwells/clientscript/blob/main/docs/v1.2.0/Full.md
+For the full documentation visit here: https://github.com/senseiwells/EssentialClient/blob/main/docs/Full.md
