@@ -1,17 +1,18 @@
-
 # EssentialClient
 
 [![Discord](https://badgen.net/discord/online-members/7R9SfktZxH?icon=discord&label=Discord&list=what)](https://discord.gg/7R9SfktZxH)
 [![GitHub downloads](https://img.shields.io/github/downloads/senseiwells/essentialclient/total?label=Github%20downloads&logo=github)](https://github.com/senseiwells/essentialclient/releases)
 
-EssentialClient is a client side only mod originally forked from [Carpet Client for 1.15.2](https://github.com/gnembon/carpet-client) that implements new client side features.
+EssentialClient is a client side only mod originally forked
+from [Carpet Client for 1.15.2](https://github.com/gnembon/carpet-client) that implements new client side features.
 
 This mod is currently supporting 1.17.1, and 1.18.2, and 1.19.2
-  
-1.16.5 requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) v0.35.1+ and [Carpet Mod](https://www.curseforge.com/minecraft/mc-mods/carpet) v1.4.44+.  
-  
-1.17.1 requires [Carpet Mod](https://www.curseforge.com/minecraft/mc-mods/carpet) v1.4.57+.  
-  
+
+1.16.5 requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) v0.35.1+
+and [Carpet Mod](https://www.curseforge.com/minecraft/mc-mods/carpet) v1.4.44+.
+
+1.17.1 requires [Carpet Mod](https://www.curseforge.com/minecraft/mc-mods/carpet) v1.4.57+.
+
 1.18.2 requires [Carpet Mod](https://www.curseforge.com/minecraft/mc-mods/carpet) v1.4.69+.
 
 1.19.2 requires [Carpet Mod](https://www.curseforge.com/minecraft/mc-mods/carpet) v1.4.78+
@@ -19,355 +20,366 @@ This mod is currently supporting 1.17.1, and 1.18.2, and 1.19.2
 To access the Essential Client menu you must join a world, then it will be accessible to you when you press
 `ESC`, you can enable menu access from the title screen by enabling [essentialClientButton](#essentialclientbutton).
 
-Feel free to contribute by adding as many features as you want!
-
 ## Here is a link to my YouTube video about the mod
+
 [![Image](https://cdn.discordapp.com/attachments/559400132710236160/899739577995108372/EssentialClient480.jpg)](https://youtu.be/lmMkC102T24)
 
 # Features
 
-## clientscript
-This feature provides an API for the Minecraft allowing for scripts to be run while playing the game. The API uses Arucas a programming language made by myself.
+## Client Scripting
+
+This feature provides an API for the Minecraft allowing for scripts to be run while playing the game. The API uses
+Arucas a programming language made by myself.
 
 Documentation and how to use can be found: [here](https://github.com/senseiwells/EssentialClient/blob/main/docs/Full.md)
 
 ![Imgur](https://imgur.com/1aPjhMp.gif)
 
 ## ChunkDebug
-ChunkDebug is a useful tool allowing you to monitor currently loaded chunks in the world. See the [ChunkDebug wiki](https://github.com/senseiwells/ChunkDebug/wiki) for more information.
 
+ChunkDebug is a useful tool allowing you to monitor currently loaded chunks in the world. See
+the [ChunkDebug wiki](https://github.com/senseiwells/ChunkDebug/wiki) for more information.
 
 ![2021-12-28_00 16 50](https://user-images.githubusercontent.com/66843746/147515139-4c2d4bbb-d8e4-416c-9933-eecc2a957a91.png)
 ![2021-12-28_00 17 04](https://user-images.githubusercontent.com/66843746/147515143-7b08b16f-e5de-412e-a31f-b2c7f60af582.png)
 
 ## CarpetClient
-CarpetClient allows you to modify Carpet rules with a GUI. This only works if you have carpet installed on the server you are playing on and you have the appropriate permissions, descriptions of rules are provided through Crec0's rule database which can be found [here](https://carpet-rules.crec.dev/).
+
+CarpetClient allows you to modify Carpet rules with a GUI. This only works if you have carpet installed on the server
+you are playing on, and you have the appropriate permissions, descriptions of rules are provided through Crec0's rule
+database which can be found [here](https://carpet-rules.crec.dev/).
 
 ![Image](https://cdn.discordapp.com/attachments/967529963106492448/981711993574674432/2022-06-02_01.11.39.png)
 
 ## GameruleScreen
-This is a GUI that allows you to modify gamerules in singleplayer, and on servers (with EssentialAddons installed), it is accessible from the Essential Client menu.
+
+This is a GUI that allows you to modify gamerules in singleplayer, and on servers (with EssentialAddons installed), it
+is accessible from the Essential Client menu.
 
 ![Image](https://cdn.discordapp.com/attachments/967529963106492448/981711992995856414/2022-06-02_01.11.56.png)
 
-# Client Rules:
+## Client Rules:
+# afkLogout
+Number of ticks until client will disconnect you from world (must be >= 200 to be active)
+- Category: Utility
+- Type: Integer
+- Default Value: 0
 
-For commands any value inside [ ] are variables and should be replaced with real values when using the command
+# announceAFK
+This announces when you become afk after a set amount of time (ticks)
+- Category: Utility
+- Type: Integer
+- Default Value: 0
 
-## afkLogout
-This will disconnect you after you have been afk for a set number of ticks
-* Type: `Integer`
-* Default Value: `0`
-* Extra Info: value must be `>=200` to be enabled
-
-## announceAFK
-This announces when you become afk after a set amount of time (ticks), 
-* Type: `Integer`
-* Default Value: `0`
-* Extra Info: 
-  * This is judges by weather your player position is constant
-  * Prints the message determined by [announceAFKMessage](#announceafkmessage)
-
-## announceAFKMessage
+# announceAFKMessage
 This is the message you announce after you are afk
-* Type: `String`
-* Default Value: `I am now AFK`
-* Extra Info:
-    * Requires [announceAFK](#announceafk)
+- Category: Utility
+- Type: String
+- Default Value: I am now AFK
 
-## autoWalk
+# announceBackMessage
+This is the message you announce after you are back from being afk
+- Category: Utility
+- Type: String
+- Default Value: 
+
+# autoWalk
 This will auto walk after you have held your key for set amount of ticks
-* Type: `Integer`
-* Default Value: `0`
-* Extra Info:
-  * Once auto walking press backwards or forward again to cancel
+- Category: Utility
+- Type: Integer
+- Default Value: 0
 
-## betterAccurateBlockPlacement
-This is the same as accurate block placement in tweakeroo, it allows you to place blocks in different orientations when holding a keybind. This does not need server side support, everything is handled on the client
-* Type: `Boolean`
-* Default Value: `false`
-* Extra info:
-	* This may not work on servers with strong anticheat
+# betterAccurateBlockPlacement
+This is the same as accurate block placement for tweakeroo but handled all client side, see controls...
+- Category: Utility
+- Type: Boolean
+- Default Value: false
 
-## carpetAlwaysSetDefault
+# carpetAlwaysSetDefault
 This makes it so whenever you set a carpet rule it automatically sets it to default
-* Type: `Boolean`
-* Default Value: `false`
-* Extra info:
-	* This works both in the Carpet Options GUI and when executing the `/carpet` command
+- Category: Utility
+- Type: Boolean
+- Default Value: false
 
-## chunkDebugMinimapBackground
-This toggles whether a background will be rendered for the chunk debug minimap
-* Type: `Boolean`
-* Default Value: `true`
+# chunkDebugMinimapBackground
+This renders a box showing the bounds of the chunk debug minimap
+- Category: Rendering
+- Type: Boolean
+- Default Value: true
 
-## chunkDebugShowUnloadedChunks
-This will display unloaded chunks in ChunkDebug, these will disappear once you refresh or close and reopen the Map
-* Type: `Boolean`
-* Default Value: `false`
+# chunkDebugShowUnloadedChunks
+This shows you unloaded chunks in ChunkDebug
+- Category: Rendering
+- Type: Boolean
+- Default Value: false
 
-## clientScriptAnnouncements
-This announces whether a script has started or finished in chat
-* Type: `Boolean`
-* Default Value: `true`
+# clientScriptAnnouncements
+This messages in chat when a script starts and finishes
+- Category: Miscellaneous
+- Type: Boolean
+- Default Value: true
 
-## commandAlternateDimension
-This command will give you the coordinates of your position in the alternate dimension (nether or overworld), you can click on the coordinates to teleport there (must have permissions)
-* Type: `Boolean`
-* Default Value: `false`
+# commandAlternateDimension
+This command calculates the coordinates of the alternate dimension
+- Category: Commands
+- Type: Boolean
+- Default Value: false
 
-## commandClientNick
-This allows you to nickname other players using, this is only on the client, this can be any string (with spaces and special characters),
-you can also use Mojang formatting, use `&` instead of `§` 
-* Type: `Boolean`
-* Default Value: `false`
-* Extra Info:
-  * `/clientnick set [playername] [replacementname]`, `/clientnick delete [playername]`, `/clientnick get [playername]`
+# commandClientNick
+This allows you to rename player names on the client
+- Category: Commands
+- Type: Boolean
+- Default Value: false
 
-## commandPlayerClient
+# commandPlayerClient
 This command allows you to save /player... commands and execute them
-* Type `Boolean`
-* Default Value: `false`
-* Extra Info:
-  * Requires `commandPlayer` (from carpet) on server/singeplayer to be `true`
-  * Documentation on how to use: [here](https://github.com/senseiwells/EssentialClient/wiki/CommandPlayerClient)
+- Category: Commands
+- Type: Boolean
+- Default Value: false
 
-## commandPlayerList
-This command allows you to execute /player... commands in one command
-* Type: `Boolean`
-* Default Value: `false`
-* Extra Info:
-  * Requires [commandPlayerClient](#commandplayerclient)
-  * Documentation on how to use: [here](https://github.com/senseiwells/EssentialClient/wiki/CommandPlayerList)
+# commandPlayerList
+This command allows you to execute /player... commands in one command (requires commandPlayerClient)
+- Category: Commands
+- Type: Boolean
+- Default Value: false
 
-## commandRegion
+# commandRegion
 This command allows you to determine the region you are in or the region at set coords
-* Type: `Boolean`
-* Default Value: `false`
-* Extra Info:
-  * Usage: `/region get`, `/region get [x] [y]`
+- Category: Commands
+- Type: Boolean
+- Default Value: false
 
-## commandSuggestorIgnoresSpaces
-This makes the command suggestor suggest the correct commands even if you type extra spaces
-* Type: `Boolean`
-* Default Value: `false`
+# commandSuggesterIgnoresSpaces
+This makes the command suggester ignore spaces
+- Category: Utility
+- Type: Boolean
+- Default Value: false
 
-## craftingHax
-When enabled if you hold control and click on a recipe it will drop crafted items, hold shift also to drop stacks of crafted items
-* Type: `Boolean`
-* Default Value: `false`
+# craftingHax
+This allows you to craft items with the mouse
+- Category: Utility
+- Type: Boolean
+- Default Value: false
 
-## customClientCape
-This allows you to choose a Minecraft cape to apply to your player. This will only render for **your** client
-* Type: `Cycle`
-* Default Value: `None`
+# customClientCape
+This allows you to select a Minecraft cape to wear, this only appears client side
+- Category: null
+- Type: Cycle
+- Default Value: None
 
-## disableArmourRendering
-This stops armour from rendering on certain selected Entities, you can choose between none, you (only your player), all players, or all entities
-* Type: `Cycle`
-* Default Value: `None`
+# disableArmourRendering
+This allows you to disable armour rendering for entities
+- Category: null
+- Type: Cycle
+- Default Value: None
 
-## disableBobViewWhenHurt
+# disableBobViewWhenHurt
 Disables the camera bobbing when you get hurt
-* Type: `Boolean`
-* Default Value: `false`
+- Category: Utility
+- Type: Boolean
+- Default Value: false
 
-## disableBossBar
-This disables boss bars from rendering
-* Type: `Boolean`
-* Default Value: `false`
-* 
-## waterFovMultiplier
-This stops the FOV changing when you are submerged in water
-* Type: `Double`
-* Default Value: `0`
+# disableBossBar
+This will disable the boss bar from rendering
+- Category: Rendering
+- Type: Boolean
+- Default Value: false
 
-## disableHotbarScrolling
-This will prevent you from scrolling in your hotbar
-* Type: `Boolean`
-* Default Value: `false`
-* Extra Info:
-  * Learn to use hotkeys :)
+# disableHotbarScrolling
+This will prevent you from scrolling in your hotbar, learn to use hotkeys :)
+- Category: Utility
+- Type: Boolean
+- Default Value: false
 
-## disableJoinLeaveMessages
+# disableJoinLeaveMessages
 This will prevent join/leave messages from displaying
-* Type: `Boolean`
-* Default Value: `false`
+- Category: Rendering
+- Type: Boolean
+- Default Value: false
 
-## disableMapRendering
-This stops all item frames with maps in them from rendering, good for preventing lag around huge maps
-* Type: `Boolean`
-* Default Value: `false`
+# disableMapRendering
+This disables maps rendering in item frames
+- Category: Rendering
+- Type: Boolean
+- Default Value: false
 
-## disableNameTags
-This stops all player's name tags from rendering
-* Type: `Boolean`
-* Default Value: `false`
+# disableNameTags
+This disables all name tags from rendering
+- Category: Rendering
+- Type: Boolean
+- Default Value: false
 
-## disableNarrator
+# disableNarrator
 Disables cycling narrator when pressing CTRL + B
-* Type: `Boolean`
-* Default Value: `false`
+- Category: Miscellaneous
+- Type: Boolean
+- Default Value: false
 
-## disableNightVisionFlash
+# disableNightVisionFlash
 Disables the flash that occurs when night vision is about to run out
-* Type: `Boolean`
-* Default Value: `false`
+- Category: Rendering
+- Type: Boolean
+- Default Value: false
 
-## disableOpMessages
+# disableOpMessages
 This will prevent system messages from displaying
-* Type: `Boolean`
-* Default Value: `false`
+- Category: Rendering
+- Type: Boolean
+- Default Value: false
 
-## disableRecipeNotifications
+# disableRecipeNotifications
 Disables the recipe toast from showing
-* Type: `Boolean`
-* Default Value: `false`
+- Category: Rendering
+- Type: Boolean
+- Default Value: false
 
-## disableScreenshotMessage
-Disables the message in chat after you take a screenshot
-* Type: `Boolean`
-* Default Value: `false`
+# disableScreenshotMessage
+Disables the message that pops up when you take a screenshot
+- Category: Rendering
+- Type: Boolean
+- Default Value: false
 
-## disableTutorialNotifications
+# disableTutorialNotifications
 Disables the tutorial toast from showing
-* Type: `Boolean`
-* Default Value: `false`
-* Extra Info:
-  * Useful for when switching versions when using vanilla launcher
+- Category: Rendering
+- Type: Boolean
+- Default Value: false
 
-## displayRuleType
+# displayRuleType
 This allows you to choose the order you want rules to be displayed
-* Type: `Cycle`
-* Default Value: `Alphabetical`
-* Extra Info: 
-  * Current options: `Alphabetical` and `RuleType`
+- Category: null
+- Type: Cycle
+- Default Value: Alphabetical
 
-## displayTimePlayed
+# displayTimePlayed
 This will display how long you have had your current client open for in the corner of the pause menu
-* Type: `Boolean`
-* Default Value: `false`
-* Extra Info:
-    * Now you can see how much time you've ~~wasted~~ been productive
+- Category: Miscellaneous
+- Type: Boolean
+- Default Value: false
 
-## essentialClientButton
-This renders the Essential Client Button on the pause menu and the main menu
-* Type: `Boolean`
-* Default Value: `true`
-* Extra Info:
-  * This may conflict with other mods so you are able to disable this. You can also oppen the menu by setting a keybind.
+# essentialClientButton
+This renders the Essential Client Menu on the main menu screen, and pause screen
+- Category: Utility
+- Type: Boolean
+- Default Value: true
 
-## forceTitleTextDown
-This forces the minecraft version and Mojang copyright text back down to the bottom if you have essentialClientButton enabled
-* Type: `Boolean`
-* Default Value: `false`
+# highlightLavaSources
+Highlights lava sources, credit to plusls for the original code for this
+- Category: Rendering
+- Type: Boolean
+- Default Value: false
 
-## highlightLavaSource
-Highlights lava sources, credit to [plusls](https://github.com/plusls) for the original code for this in [their mod](https://github.com/plusls/oh-my-minecraft-client), this requires you to have Fabric API installed.
-* Type: `Boolean`
-* Default Value: `false`
+# highlightWaterSources
+highlights water sources
+- Category: Rendering
+- Type: Boolean
+- Default Value: false
 
-## increaseSpectatorScrollSensitivity
+# increaseSpectatorScrollSensitivity
 Increases the sensitivity at which you can scroll to go faster in spectator
-* Type: `Boolean`
-* Default Value: `false`
-* Extra Info:
-  * Couples nicely with [increaseSpectatorScrollSpeed](#increasespectatorscrollspeed)
+- Category: Utility
+- Type: Integer
+- Default Value: 0
 
-## increaseSpectatorScrollSpeed
+# increaseSpectatorScrollSpeed
 Increases the limit at which you can scroll to go faster in spectator
-* Type: `Integer`
-* Default Value: `0`
-* Extra Info:
-  * You can now go faster than ever before!
+- Category: Utility
+- Type: Boolean
+- Default Value: false
 
-## openScreenshotDirectory
-This makes the screenshot message link open your screenshot directory instead of opening the screenshot itself
-* Type: `Boolean`
-* Default Value: `false`
+# openScreenshotDirectory
+This opens the screenshot directory instead of directly opening the screenshot
+- Category: Utility
+- Type: Boolean
+- Default Value: false
 
-## overrideCreativeWalkSpeed
+# overrideCreativeWalkSpeed
 This allows you to override the vanilla walk speed in creative mode
-* Type: `Double`
-* Default Value: `0.0`
-* Extra Info:
-  * Limited to creative mode, stop thinking of cheating
+- Category: Utility
+- Type: Double
+- Default Value: 0.0
 
-## permanentChatHud
-This prevents chat from being cleared, this also prevents chat from being cleared when leaving worlds/servers
-* Type: `Boolean`
-* Default Value: `false`
-* Extra Info:
-  * This means you can swap worlds and still have the same chat :)
+# permanentChatHud
+This prevents the chat from being cleared, also applies when changing worlds/servers
+- Category: Rendering
+- Type: Boolean
+- Default Value: false
 
-## permanentTime
-This sets the time to a set value and visually the time will not change on the client
-* Type: `Integer`
-* Default Value: `-1`
-* Extra Info:
-	* This works on in-game time, so between 0 - 23999 is an appropriate value
+# permanentTime
+This forces your client to set a time of day
+- Category: Rendering
+- Type: Slider
+- Default Value: -1
 
-## quickLockRecipe
-When you middle click a recipe it searches it essentially locking it inplace, middle click empty space or another recipe to change it
-* Type: `Boolean`
-* Default Value: `false`
+# quickLockRecipe
+If you middle click a recipe it will put the name of the item in the search bar stopping you from craftin the wrong recipe
+- Category: Utility
+- Type: Boolean
+- Default Value: false
 
-## removeWarnReceivedPassengers
-"This removes the 'Received passengers for unknown entity' warning on the client
-* Type: `Boolean`
-* Default Value: `false`
-* Extra Info:
-  * This warning just clogs up logs when arround Minecarts
+# removeWarnReceivedPassengers
+This removes the 'Received passengers for unknown entity' warning on the client
+- Category: Miscellaneous
+- Type: Boolean
+- Default Value: false
 
-## soulSpeedFovMultiplier
-
+# soulSpeedFovMultiplier
 Determines the percentage of Fov scaling when walking on soil soul or soul sand
-* Type: `Integer`
-* Default Value: `0`
+- Category: Rendering
+- Type: Slider
+- Default Value: 0.0
 
-## stackableShulkersInPlayerInventories
+# stackableShulkersInPlayerInventories
 This allows for shulkers to stack only in your inventory
-* Type: `Boolean`
-* Default Value: `false`
-* Extra Info:
-  * This only works if the server has [EssentialAddons](https://github.com/Super-Santa/EssentialAddons) installed with `stackableShulkersInPlayerInventories` enabled
+- Category: Utility
+- Type: Boolean
+- Default Value: false
 
-## stackableShulkersWithItems
+# stackableShulkersWithItems
 This allows for shulkers with items to stack only in your inventory
-* Type: `Boolean`
-* Default Value: `false`
-* Extra Info:
-  * This requires [stackableShulkersInPlayerInventories](#stackableshulkersinplayerinventories)
+- Category: Utility
+- Type: Boolean
+- Default Value: false
 
-## startSelectedScriptsOnJoin
-This will start all of your selected ClientScripts when you join a world
-* Type: `Boolean`
-* Default Value: `false`
+# startSelectedScriptsOnJoin
+This will enable your selected scripts when you join a world automatically
+- Category: Miscellaneous
+- Type: Boolean
+- Default Value: false
 
-## survivalInventoryInCreative
-This lets you open a survival inventory while you are in creative mode
-* Type: `Boolean`
-* Default Value: `false`
+# survivalInventoryInCreative
+This lets you open the survival inventory in creative mode
+- Category: Utility
+- Type: Boolean
+- Default Value: false
 
-## switchToTotem
+# switchToTotem
 This will switch to a totem (if you have one), under a set amount of health
-* Type: `Integer`
-* Default Value: `0`
-* Extra Info:
-  * Health is out of 20
+- Category: Utility
+- Type: Integer
+- Default Value: 0
 
-## toggleTab
-This will make tab a toggle instead of a press to activate
-* Type: `Boolean`
-* Default Value: `false`
+# titleTextToTop
+Forces the Minecraft version and Mojang text to the top of the screen
+- Category: Rendering
+- Type: Boolean
+- Default Value: false
 
-## unlockAllRecipesOnJoin
+# toggleTab
+This allows you to toggle tab instead of holding to see tab
+- Category: Utility
+- Type: Boolean
+- Default Value: false
+
+# unlockAllRecipesOnJoin
 Unlocks every recipe when joining a world
-* Type: `Boolean`
-* Default Value: `false`
+- Category: Utility
+- Type: Boolean
+- Default Value: false
 
-##  waterFovMultiplier
-
+# waterFovMultiplier
 Determines the percentage of Fov scaling when fully submerged in water
-* Type: `Integer`
-* Default Value: `0`
+- Category: Rendering
+- Type: Slider
+- Default Value: 0.0
+
